@@ -95,7 +95,7 @@ As of the current `BENCHMARKS-2080TI.md`, that yields exactly six rows:
 |---|---|
 | Qwen2.5-Coder-1.5B `q2_k` | ahead in both columns |
 | Qwen2.5-Coder-1.5B `iq3_xxs` | ahead in both columns |
-| Ornith-1.5-35B-A3B | ahead in both columns |
+| Ornith-1.5-35B-A3B | ahead in both columns (prefill +0.5%, decode +2.7%) |
 | Inkling-2-Mini `iq2_xxs` | ahead in both columns (prefill +35.8%, decode +6.1%); baseline is a non-mainline llama.cpp tree |
 | Qwen3.8-27B EXL3 `1.60bpw` | ahead in both columns (prefill +1.3%, decode +26.0%) |
 | Ternary-Bonsai-2-27B `pq2_0` | ahead in both columns; the prefill margin is inside the fork's spread |

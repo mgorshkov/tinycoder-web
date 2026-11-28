@@ -928,7 +928,7 @@
       <div class="card">
         <div class="ico" aria-hidden="true">🎮</div>
         <h3>Turing and newer</h3>
-        <p>Turing and Ampere run native SASS (<code>sm_75</code> / <code>sm_86</code>); Ada (<code>sm_89</code>) runs <code>sm_86</code> SASS or embedded PTX JIT, and Blackwell (<code>sm_120</code>) runs PTX JIT — <code>sm_86</code> SASS does not load across a major version. <code>sm_75</code> is the floor. The reference box is an RTX 2080 Ti with 11 GB — the MoE path streams experts through a layer arena, so the 34.4 GB Ornith-1.5-35B-A3B checkpoint runs on it.</p>
+        <p>Turing and Ampere run native SASS (<code>sm_75</code> / <code>sm_86</code>); Ada (<code>sm_89</code>) runs <code>sm_86</code> SASS or embedded PTX JIT, and Blackwell (<code>sm_120</code>) runs PTX JIT — <code>sm_86</code> SASS does not load across a major version. <code>sm_75</code> is the floor. The reference box is an RTX 2080 Ti with 11 GB — the MoE path splits each layer between a pinned, per-layer staged slice computed on the GPU and the rest streamed by the CPU, so the 34.4 GB Ornith-1.5-35B-A3B checkpoint runs on it.</p>
         <div class="tags">
           <span class="tag g">sm_75</span><span class="tag">sm_86</span><span class="tag">sm_89</span><span class="tag">sm_120</span><span class="tag">PTX JIT</span>
         </div>
@@ -1188,14 +1188,14 @@ curl -s http://localhost:8080/v1/chat/completions \
             <td class="base">262.2</td>
           </tr>
           <tr>
-            <th scope="row">Ornith-1.5-35B-A3B <code>q8_0</code> → <code>q4_k</code> experts
-              <span class="model-sub">34.4 GB · hybrid only (experts in RAM) · layer arena</span>
+            <th scope="row">Ornith-1.5-35B-A3B <code>q8_0</code> (native experts)
+              <span class="model-sub">34.4 GB · hybrid · Q8_0 experts in RAM, per-layer CPU/GPU split · prefill +0.5%, decode +2.7% (interleaved)</span>
             </th>
             <td class="engine">llama.cpp <code>-ncmoe 99</code></td>
-            <td class="win">133.4</td>
-            <td class="base">132.2</td>
-            <td class="win">24.10</td>
-            <td class="base">17.1</td>
+            <td class="win">141.2</td>
+            <td class="base">140.5</td>
+            <td class="win">22.5</td>
+            <td class="base">21.9</td>
           </tr>
           <tr>
             <th scope="row">Inkling-2-Mini <code>iq2_xxs</code>
