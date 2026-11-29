@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Engine — kernels, EXL3 and native GPU support | TinyCoder</title>
+<meta name="description" content="Every kernel in the tree: GGUF and EXL3 dequantisation, the int8 stream-K MMA GEMM, warp flash attention, gated-delta-net recurrence, and native SASS for sm_75 through sm_120.">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg"></div>
+<div class="grid-overlay"></div>
+<div class="aurora"></div>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="media/tinycoder.jpg" alt="TinyCoder logo" width="38" height="38">
+      <span>Tiny<b>Coder</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="engine.html" aria-current="page">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+    </div>
+    <details class="nav-more">
+      <summary>Menu</summary>
+      <div class="nav-more-panel">
+        <a href="index.html">Home</a>
+      <a href="engine.html" aria-current="page">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      </div>
+    </details>
+    <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back-link" href="index.html">← Home</a>
+    <div class="kicker">Engine</div>
+    <h1>Every kernel is in the tree</h1>
+    <p class="lead">A from-scratch C++20/CUDA inference engine for GGUF and EXL3. The kernels are the product: there is no llama.cpp, ggml, Candle, PyTorch or ExLlamaV3 underneath.</p>
+  </div>
+</header>
+<section id="what">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">What it is</div>
+<h2>An inference engine, not a wrapper around one</h2>
+<p>TinyCoder is a from-scratch C++20/CUDA inference library for NVIDIA GPUs. The kernels are the product — there is no llama.cpp, ggml, Candle, PyTorch or ExLlamaV3 underneath.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div aria-hidden="true" class="ico">⚙️</div>
+<h3>Every kernel in the tree</h3>
+<p>GGUF and EXL3 dequantisation, the int8 <code>mma.s8.m8n8k16</code> stream-K GEMM, warp flash attention, the gated-delta-net recurrent kernels and the samplers are implemented in this repository. No inference library is linked, embedded or called.</p>
+<div class="tags">
+<span class="tag g">C++20</span><span class="tag">CUDA</span><span class="tag">from scratch</span>
+</div>
+</div>
+<div class="card">
+<div aria-hidden="true" class="ico">🧱</div>
+<h3>cuBLAS is only a GEMM</h3>
+<p>cuBLAS appears as a plain GEMM and nothing else. Prefill has two paths: cuBLAS fp16 tensor cores, and the in-tree int8 stream-K MMA that quantises activations to Q8_0 and reads GGUF blocks straight from VRAM.</p>
+<div class="tags">
+<span class="tag p">cuBLAS</span><span class="tag g">int8 MMA</span><span class="tag">Q8_0</span>
+</div>
+</div>
+<div class="card">
+<div aria-hidden="true" class="ico">🧩</div>
+<h3>Two first-class formats</h3>
+<p><strong>GGUF v3</strong> — K-quants Q2_K to Q6_K, Q5_0/Q5_1/Q8_0, the IQ series (IQ1_S/M, IQ2_XXS/S/XS, IQ3_XXS/S, IQ4_NL/XS), NVFP4/Q2_0 and Prism <code>pq2_0</code> ternary. <strong>EXL3</strong> — exllamav3's trellis format, read directly from a Hugging Face checkpoint directory. <code>Model::load</code> sniffs the format; both share the same kernels, KV cache and offload path.</p>
+<div class="tags">
+<span class="tag g">GGUF</span><span class="tag p">EXL3</span><span class="tag">IQ-series</span><span class="tag">NVFP4</span><span class="tag">PQ2_0</span>
+</div>
+</div>
+<div class="card">
+<div aria-hidden="true" class="ico">🧠</div>
+<h3>Model families</h3>
+<p>Qwen2.5, Qwen3.6 and Qwen3.8 — dense <code>qwen35</code> and mixture-of-experts <code>qwen35moe</code> — plus Ornith, Gemma 4, Inkling-2-Mini (looped MoE, <code>inkling2_loop</code>) and Prism Ternary-Bonsai.</p>
+<div class="tags">
+<span class="tag">Qwen</span><span class="tag">Ornith</span><span class="tag">Gemma 4</span><span class="tag">Inkling</span><span class="tag p">Prism</span>
+</div>
+</div>
+<div class="card">
+<div aria-hidden="true" class="ico">🎮</div>
+<h3>Turing to Blackwell</h3>
+<p>Turing, Ampere, Ada and Blackwell run native SASS (<code>sm_75</code> / <code>sm_86</code> / <code>sm_89</code> / <code>sm_120</code>). <code>./scripts/build.sh</code> detects the GPU it is building on and adds that architecture; <code>sm_120</code> needs CUDA ≥ 12.8 (verified with 13.2). The reference box is an RTX 2080 Ti with 11 GB — the MoE path splits each layer between a pinned, per-layer staged slice computed on the GPU and the rest streamed by the CPU, so the 34.4 GB Ornith-1.5-35B-A3B checkpoint runs on it.</p>
+<div class="tags">
+<span class="tag g">sm_75</span><span class="tag">sm_86</span><span class="tag">sm_89</span><span class="tag g">sm_120</span><span class="tag">native SASS</span>
+</div>
+</div>
+<div class="card">
+<div aria-hidden="true" class="ico">🖥️</div>
+<h3>A CPU path that actually ships</h3>
+<p>Runtime SIMD dispatch picks AMX, AVX-512, AVX2 or a scalar fallback, with OpenMP across cores. Each loaded model gets its own CPU thread pool, so a small model can run beside a large one without borrowing its workers. Without CUDA it still runs — several times to orders of magnitude slower, and a model that does not fit in RAM will not run at all.</p>
+<div class="tags">
+<span class="tag">AMX</span><span class="tag">AVX-512</span><span class="tag">AVX2</span><span class="tag g">OpenMP</span>
+</div>
+</div>
+</div>
+<div class="format-card">
+<div>
+<div class="kicker">New · context · 11 GB card</div>
+<h3>Context windows sized by memory</h3>
+<p>The window is planned, not fixed: <code>--ctx N</code> or <code>model.setContextLength(N)</code> asks for N tokens, and the planner grants the largest window that fits the measured free VRAM/RAM after the weights and the session's scratch, switching to an int8 K/V store when that is what makes it fit.</p>
+<p class="muted">The default stays 2048. A window below 1024 tokens refuses the load rather than silently truncating, and the grant is a capacity, not an accuracy claim beyond the checkpoint's trained length.</p>
+</div>
+<div class="format-stats">
+<div class="fs"><span class="num">196,352</span><span class="unit">tokens · Ornith-1.5-9B q4_k_m</span></div>
+<div class="fs"><span class="num">64,256</span><span class="unit">tokens · Ternary-Bonsai-2-27B</span></div>
+<div class="fs"><span class="num">12,288</span><span class="unit">tokens · Qwen3.8-27B EXL3</span></div>
+</div>
+</div>
+<div class="pipeline">
+<div class="pipe-step"><span class="dot g"></span><b>Load</b>GGUF or EXL3 — format sniffed by Model::load</div>
+<div class="pipe-step"><span class="dot b"></span><b>Prefill</b>cuBLAS fp16 GEMM, or in-tree int8 stream-K MMA</div>
+<div class="pipe-step"><span class="dot p"></span><b>Decode</b>on-the-fly dequant GEMV · int8 KV pool</div>
+<div class="pipe-step"><span class="dot o"></span><b>Attention</b>warp flash attention + gated-delta-net recurrence</div>
+<div class="pipe-step"><span class="dot g"></span><b>Sample</b>top-k / top-p / temperature / repetition penalty</div>
+</div>
+</div>
+</section>
+<section id="exl3">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">New · EXL3</div>
+<h2>A second first-class format — and a measured win in both columns</h2>
+<p>EXL3 is exllamav3's trellis-quantised checkpoint format. TinyCoder loads it natively, alongside GGUF, and is faster than the reference implementation on both prefill and decode.</p>
+</div>
+<div class="exl3-layout">
+<div class="exl3-copy">
+<h3>What EXL3 is</h3>
+<p>EXL3 stores weights as a trellis code over 16×16 (k,n) tiles in a Hugging Face safetensors directory — <code>config.json</code>, <code>*.safetensors</code>, <code>tokenizer.json</code> — rather than in a GGUF file. At <code>1.60bpw</code>, a 27B checkpoint is 8.6 GB.</p>
+<h3>Why native support matters</h3>
+<p>Before this, an EXL3 checkpoint meant running exllamav3: PyTorch, a JIT-compiled CUDA extension, Python per token. Now the same engine runs both formats — one loader, one KV cache, one offload path, and no conversion pass.</p>
+<ul class="checks">
+<li><code>Model::load</code> detects the format and selects <code>EXL3Loader</code> automatically.</li>
+<li>Trellis reconstruction, the EXL3 GEMV and the fused prefill GEMM live in <code>src/cpp/core/cuda/exl3/</code>.</li>
+<li>The autotuned cublasLt path is the default; <code>TINYCODER_EXL3_LT=0</code> pins the older fixed-order k summation bit-for-bit.</li>
+<li>Checkpoint shape and tokenizer are read from the directory — no GGUF conversion step.</li>
+</ul>
+</div>
+<div class="win-panel">
+<div class="win-kicker">Measured · RTX 2080 Ti</div>
+<div class="win-numbers">
+<div class="win-stat"><span class="num">725.8</span><span class="unit">tok/s pp512</span></div>
+<div class="win-stat"><span class="num">29.83</span><span class="unit">tok/s tg128</span></div>
+</div>
+<p class="win-vs">against <strong>exllamav3 1.6.6</strong> at 716.8 tok/s pp512 and 23.67 tok/s tg128 — same checkpoint, <code>Qwen3.8-27B EXL3 1.60bpw</code>, 8.6 GB.</p>
+<p class="win-note">TinyCoder leads both columns: prefill 725.8 against 716.8 (+1.3%, spreads 1.2 and 1.6), and decode 29.83 against 23.67 (+26.0%, spreads 0.06 and 0.07), three alternating interleaved pairs each. The decode margin is the <code>mul1</code> dp4a fold in <code>exl3GemvV3</code>. A repeat session measured 30.77 / 23.63, so the between-session spread on this row is about 3% — larger than the within-session spread, but far below the decode lead. exllamav3's tg128 also includes Python per-token overhead, which makes that figure a floor rather than a best case.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="vscode">
+<div class="wrap">
+<div class="split ext">
+<div>
+<div class="kicker">Downstream integration</div>
+<h2>The VS Code extension is one consumer</h2>
+<p>The TinyCoder extension embeds <code>tinycoder_core</code> through its own N-API bridge — the engine's <code>FetchContent</code> path exists for exactly this. It adds a chat panel and editor commands on top, and it is how many people meet the engine day to day.</p>
+<p>It is not the pitch. The library is the product; the extension is a downstream integration that proves the embedding path works.</p>
+<a class="btn btn-ghost" href="https://github.com/mgorshkov/tinycoder" rel="noopener noreferrer" target="_blank">
+          TinyCoder extension
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+</div>
+<div class="embed-card">
+<div class="ec-head">How it embeds</div>
+<ol class="steps">
+<li><b>FetchContent</b> pulls the engine and links <code>tinycoder_core</code>.</li>
+<li>The extension adds an <b>N-API bridge</b> over the C++ <code>Model</code>.</li>
+<li><b>VS Code</b> renders chat and commands over that bridge.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="page-next">
+      <a href="api.html">API and gateway →</a>
+      <a href="quickstart.html">Build and run →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">
+      <img src="media/icon.svg" alt="" width="26" height="26">
+      <span>Tiny<b>Coder</b></span>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
+      <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="LICENSE">MIT License</a>
+    </div>
+    <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>
+    <p>Static HTML. No trackers, no external requests — every page works offline.</p>
+  </div>
+</footer>
+
+</body>
+</html>

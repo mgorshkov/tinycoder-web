@@ -3,8 +3,9 @@
 The marketing site for the [TinyCoder inference engine](https://github.com/mgorshkov/tinycoder-inference) — a
 from-scratch C++20/CUDA engine for GGUF and EXL3 checkpoints.
 
-This repository is **only** the static site. It has no build step, no framework, no package manager and no
-external requests: `index.html` and `media/` are the whole thing, and the page works offline.
+This repository is **a static, multi-page site**: plain HTML, one shared stylesheet, no build step, no
+framework, no package manager, no JavaScript and no external requests. Every page works offline from this
+directory.
 
 ## Preview locally
 
@@ -13,148 +14,92 @@ cd tinycoder-web
 python3 -m http.server
 ```
 
-Open <http://localhost:8000>.
+Open <http://localhost:8000>. Any static file server works; opening `index.html` directly with `file://` also
+renders and follows the local links, but serving it is closer to production and avoids browser restrictions
+on local assets.
 
-Any static file server works. Opening `index.html` directly with `file://` also renders, but serving it is
-closer to production and avoids browser restrictions on local assets.
-
-## Layout
+## Pages
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole page — hand-written HTML, CSS in a single `<style>` block, no JavaScript. |
-| `media/tinycoder.jpg` | Logo, used in the nav and hero. |
-| `media/icon.svg` | Favicon and footer mark. |
-| `media/icon.png` | `apple-touch-icon`. |
-| `LICENSE` | MIT. |
+| `index.html` | Home: the short pitch, what is new in 1.0.8, engine highlights, benchmark card links, CTA. |
+| `engine.html` | The engine deep dive: kernels, cuBLAS, formats, model families, native GPU support, EXL3, the VS Code embedding. |
+| `api.html` | Embedding `tinycoder_core` and the OpenAI-compatible TinyCoder OpenAI gateway. |
+| `quickstart.html` | Build (one-shot and CMake), GPU support, run commands, formats and the fail-loud GPU behaviour. |
+| `whats-new.html` | The 1.0.8 changes: native RTX 4090/5090, the issue-16 dead-GPU-path fix, per-card benchmarks, the CUDA 13.2 occupancy audit. |
+| `benchmarks.html` | Benchmark hub: the four cards, the measurement method and the publication rules. |
+| `bench-2080ti.html` | The published RTX 2080 Ti table, 11 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
+| `bench-3090.html` | The RTX 3090 reported table from one rented session, explicitly **reported, not published**. |
+| `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
+| `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context and publication rules; **no numbers yet**. |
 
-Do not delete or rename anything in `media/`; the page references those exact filenames.
+Assets live in `assets/site.css` (one shared stylesheet) and `media/` (logo, favicon, touch icon). Do not
+delete or rename anything in `media/`; the pages reference those exact filenames.
 
-## Repository map
+The top navigation is repeated in every page for the desktop links and for the CSS-only mobile menu. The
+footer is repeated too. If a top-level page is added, update the nav (desktop and mobile), the footer and this
+table in the same change.
 
-Every outbound link on the page points at one of the three product repositories below — including the deep
-links to the per-card benchmark files inside the engine repository — plus the local `LICENSE` file. The page
-never links to its own repository: a site does not need to cite itself, and the footer points outward only.
+## Benchmark pages
 
-| Repo | URL | Role on the page |
-|---|---|---|
-| `tinycoder-inference` | <https://github.com/mgorshkov/tinycoder-inference> | Hero primary CTA; engine links in "What it is" and EXL3; the full per-card benchmark tables. |
-| `tinycoder-openai` | <https://github.com/mgorshkov/tinycoder-openai> | The OpenAI-compatible gateway: the API section's link and the endpoint table's source of truth. |
-| `tinycoder` | <https://github.com/mgorshkov/tinycoder> | The VS Code extension — a downstream consumer, deliberately secondary. |
+**One page per card, one baseline per card.** Numbers are never carried between cards.
 
-The page does not link to this repository (`tinycoder-web`): it is where the site lives, not something the
-site advertises.
+- **RTX 2080 Ti** — the current `BENCHMARKS-2080TI.md` table. It is the full published table, not a
+  winners-only selection: bold marks the faster engine in each column, including the rows the baseline wins.
+  Copy the figures verbatim from the engine file; do not retype or round them.
+- **RTX 3090** — the §1 table from `BENCHMARKS-3090.md`, explicitly **reported from a rented stand**, not
+  published. The page must keep that label; the engine file's rules still require a reproduced receipt before
+  any row is called published.
+- **RTX 4090 / RTX 5090** — card specifications, the publication rules and the receipt command, with **no
+  rows**. The pages stay empty until a session on that card passes the text gate, checks the native cubin and
+  clears the physics check. Do not add estimates.
 
-Link, don't embed: no badges, no remote images, no scripts that fetch at view time. Every repository URL
-above was checked with `curl -sI` and returns `200`.
+The per-card files in the engine repository are the source of truth:
 
-The "complete table" links point at the engine's default branch (`main`). The engine's benchmark tables are
-split per card **and per backend**, under `benchmarks/gpu/`: `benchmarks/gpu/BENCHMARKS-2080TI.md` is the
-published table on this page, and `benchmarks/gpu/BENCHMARKS-3090.md` is the Ampere file (it currently
-publishes no rows); the CPU table is `benchmarks/cpu/BENCHMARKS-2X-XEON-E5-2686-V4.md`, added by the same
-change. The old root-level `BENCHMARKS.md`, and the `benchmarks/BENCHMARKS-*.md` paths it was split into, were
-moved into `benchmarks/gpu/`, so links to those older paths return `404`; do not reintroduce them. The two
-URLs below only resolve once the branch that introduced the `gpu/` layout is merged into `main` — verify them
-after that merge, and expect `404` on a tree that predates it:
+- <https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md>
+- <https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md>
+- the 4090/5090 files were added on the engine's Ada/Blackwell branch; the site links the
+  [`benchmarks/gpu/` directory](https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu)
+  until those files land on `main`, then switch the card-page links to the files.
+
+Before adding a row to a page: run `scripts/text_gate.sh` on the checkpoint, confirm the binary carries the
+card's native cubin, run three interleaved runs with the baseline, and check implied GB/s and TFLOPS against
+the card's measured roofs. A row that fails a gate stays off the page.
+
+## Editing
+
+- **Static only.** No build step, no bundler, no JavaScript framework, no CDN fonts, analytics or remote
+  scripts. Content must be visible without script execution.
+- **One stylesheet.** Shared styles live in `assets/site.css`; page-specific additions belong there too, not
+  in inline `<style>` blocks.
+- **Adding a nav item or page:** update every page's desktop nav, every page's mobile `<details>` menu, the
+  footer, and the table above. Flat filenames keep the relative links simple and `file://`-friendly.
+- **Adding a card page:** copy `bench-4090.html`, update the title/description/page-head/specs/rules/receipt
+  architecture, add a `bench-card` tile to `benchmarks.html` (and optionally the home page), and add the
+  footer link if it should be promoted.
+- **Adding a benchmark table:** reuse the existing `table.bench` markup and the `.win` / `.base` classes for
+  the winner. The 2080 Ti table is generated from the engine markdown table; keep the same column order
+  (model, baseline, pp512 TinyCoder/baseline, tg128 TinyCoder/baseline).
+- **No claim the benchmark pages do not show.** "Faster", "runs on" and "supported" claims come from the
+  engine README, the per-card files or the source, not from memory.
+- **No self-link.** The site links the engine, the OpenAI gateway and the VS Code extension; it does not
+  advertise its own repository.
+
+## External links
+
+Every outbound link points at one of the product repositories, the issue that documents the 1.0.8 GPU fix,
+or a benchmark/model URL already cited by the engine's per-card files. Re-check a link before changing it:
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" \
   https://raw.githubusercontent.com/mgorshkov/tinycoder-inference/main/benchmarks/gpu/BENCHMARKS-2080TI.md
-
-curl -s -o /dev/null -w "%{http_code}\n" \
-  https://raw.githubusercontent.com/mgorshkov/tinycoder-inference/main/benchmarks/gpu/BENCHMARKS-3090.md
 ```
 
-A `200` means the link target exists; a `404` means the branch or path changed again (or that the `gpu/`
-layout has not reached `main` yet).
-
-## Updating the benchmark numbers
-
-**The single source of truth is the per-card file
-`tinycoder-inference/benchmarks/gpu/BENCHMARKS-2080TI.md`** for the table on this page. Never edit a benchmark
-number in `index.html` by hand, and never retype one from memory or from a chat transcript.
-
-1. Read the current table in `tinycoder-inference/benchmarks/gpu/BENCHMARKS-2080TI.md`.
-2. Copy the figures **verbatim** — same digits, same decimal places, same thousands separators. `15.24` is
-   not `15.2`; `10,149.8` is not `10150`.
-3. Keep the selection rule below, and keep the protocol line in sync with the per-card file.
-4. Check that every figure on the page still appears verbatim in the per-card file.
-
-The `benchmarks/gpu/BENCHMARKS-3090.md` file is **not** a source for the page while it publishes no rows. Its
-§1.1 numbers are *reported* from a rented stand, not reproduced in the repository, and the file says they
-must not be quoted as published. The page may link the file and say it publishes no rows; it must not show
-any of its figures.
-
-### Selection rule
-
-The benchmark table on the page is titled **"Where TinyCoder is faster"** and is explicitly a *selection*,
-not the full survey. A row is included only if TinyCoder is ahead in **both** columns (pp512 and tg128).
-As of the current `BENCHMARKS-2080TI.md`, that yields exactly six rows:
-
-| Row | Why it qualifies |
-|---|---|
-| Qwen2.5-Coder-1.5B `q2_k` | ahead in both columns |
-| Qwen2.5-Coder-1.5B `iq3_xxs` | ahead in both columns |
-| Ornith-1.5-35B-A3B | ahead in both columns (prefill +0.5%, decode +2.7%) |
-| Inkling-2-Mini `iq2_xxs` | ahead in both columns (prefill +35.8%, decode +6.1%); baseline is a non-mainline llama.cpp tree |
-| Qwen3.8-27B EXL3 `1.60bpw` | ahead in both columns (prefill +1.3%, decode +26.0%) |
-| Ternary-Bonsai-2-27B `pq2_0` | ahead in both columns; the prefill margin is inside the fork's spread |
-
-Rows where the engine loses a column are deliberately excluded (`Qwen2.5-Coder-7B iq2_s` wins prefill only;
-`Qwen2.5-Coder-7B iq3_xxs`, `Ornith-1.5-9B` and Ternary-Bonsai `ptq1_0` lose decode or both). That is
-allowed *only* because the page says it is a selection and links the complete table directly under it. If
-that pointer is ever removed, the filtered table becomes misleading — do not remove it.
-
-### Formats without a baseline
-
-`Ternary-Bonsai-2-27B pq2_0` has no *upstream* llama.cpp baseline: llama.cpp has no loader for the Prism
-ternary format. Prism's own llama.cpp fork does load it, and `BENCHMARKS-2080TI.md` publishes that run (three
-alternating interleaved pairs, means reported): 878.5 tok/s pp512 and 50.36 tok/s tg128 against TinyCoder's
-880.6 and 51.73. So the row is a real comparison, but the baseline is a fork rather than upstream llama.cpp
-and must be labelled as one wherever it is shown — the wins table therefore carries a **Baseline engine**
-column, so every row names the engine it is measured against instead of saying it once in a caption.
-
-The row does belong in the wins table: TinyCoder leads decode by 2.7% (51.73 against 50.36) and prefill by
-2.1 tok/s, and that prefill margin is inside the fork's 1.5 tok/s spread, which the row's sub-line says
-plainly rather than hiding behind a bold number. The "Formats the other engines can't run" block keeps the
-format-breadth argument, with the fork numbers cited instead of dashes.
-
-Inkling-2-Mini is the same shape of caveat for a different reason: the *checkpoint*, not the format, needs a
-non-mainline engine. Unsloth's expanded `inkling2` layout cannot be loaded by stock llama.cpp mainline, so its
-baseline is the Unsloth `inkling2-loop-legacy-layout` tree (`dd330cc` plus the looped-layer fix), labelled in
-the Baseline engine column and explained in the table note. The figures are `1200.0 / 47.0` against
-`883.6 / 44.3` — prefill +35.8%, decode +6.1% — all four from one `scripts/inkling_ab.sh` session (three
-alternating pairs, text gate first), so the row carries the same interleaved protocol as the rest of the
-table and no cross-session pairing.
-
-The same block must keep the EXL3 distinction: EXL3 is also a format llama.cpp does not load, but it *does*
-have a baseline (exllamav3 1.6.6). TinyCoder leads it on both columns — prefill +1.3% (725.8 against 716.8)
-and decode +26.0% (29.83 against 23.67), both measured interleaved with `scripts/exl3_ab_bench.sh`. State
-the between-session spread (`30.77 / 23.63` on a repeat session, about 3%) alongside the lead, and do not
-lump a measured win in with an unmeasured capability.
-
-## Copy rules
-
-- **No claim of a win the benchmark table does not show.** If the 2080 Ti file does not have the row, the page
-  does not have the claim. This applies to speed, memory, tokens-per-second and "runs on X" statements.
-- **No invented API surface.** The engine repository ships a library (`tinycoder_core`), not an HTTP server.
-  The OpenAI-compatible endpoints documented on the page are the ones implemented in the separate
-  `tinycoder-openai` gateway — verify against that source before changing the endpoint table or the
-  "what it is not" list.
-- **No unverified model names, flags, versions or hardware claims.** Take them from the engine's README,
-  the per-card benchmark files and source, not from memory.
-- Keep the honest notes: the EXL3 between-session-spread caveat, the Bonsai prefill-within-spread caveat,
-  the text-gate rule, and the fact that llama.cpp wins configurations in the full table.
+A `200` means the target exists; a `404` means the path moved or the branch has not reached `main` yet.
 
 ## Constraints
 
-- Static HTML only. No build step, no JavaScript framework, no bundler.
-- No external CDN dependencies — no web fonts, no analytics, no remote scripts or styles. Everything must
-  render offline from this directory.
-- Real headings, alt text on images, visible focus styles, and a colour palette with sufficient contrast.
-- The page currently contains no JavaScript at all. Keep it that way unless there is a compelling reason;
-  content must never depend on script execution to become visible.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+- Dark theme, real headings, alt text on images, visible focus styles and a skip link. Keep the contrast of
+  the existing palette.
+- No analytics, no trackers, no remote images. The site works offline.
+- MIT — see [LICENSE](LICENSE).

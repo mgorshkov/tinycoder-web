@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>What's new in TinyCoder 1.0.8</title>
+<meta name="description" content="TinyCoder 1.0.8: native RTX 4090/5090 support, the issue-16 dead-GPU-path fix, per-card benchmark pages, and CUDA 13.2 occupancy.">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg"></div>
+<div class="grid-overlay"></div>
+<div class="aurora"></div>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="media/tinycoder.jpg" alt="TinyCoder logo" width="38" height="38">
+      <span>Tiny<b>Coder</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html" aria-current="page">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+    </div>
+    <details class="nav-more">
+      <summary>Menu</summary>
+      <div class="nav-more-panel">
+        <a href="index.html">Home</a>
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html" aria-current="page">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      </div>
+    </details>
+    <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back-link" href="index.html">← Home</a>
+    <div class="kicker">Release</div>
+    <h1>What's new in 1.0.8</h1>
+    <p class="lead">Native Ada and Blackwell code, a GPU path that can no longer report numbers it did not compute, and one benchmark page per card.</p>
+    <div class="status-row"><span class="status version">Version 1.0.8</span><span class="status published">Verified on RTX 2080 Ti</span></div>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="updates">
+
+      <article class="update">
+        <div class="kicker">GPU support</div>
+        <h2>RTX 4090 and 5090 are native targets, not a JIT fallback</h2>
+        <p>The build now emits native SASS for <code>sm_89</code> (RTX 4090) and <code>sm_120</code> (RTX 5090), alongside Turing and Ampere. <code>./scripts/build.sh</code> reads the compute capability of the GPU it is building on and appends that architecture when nvcc supports it; <code>--arch=</code> overrides the list.</p>
+        <ul>
+          <li>When built with CUDA ≥ 12.8, a 5090 no longer needs the driver to JIT-compile <code>compute_86</code> PTX — the binary carries <code>sm_120</code> code.</li>
+          <li><code>sm_120</code> needs CUDA ≥ 12.8. CUDA 13.2.51 was verified here: three native cubins in one binary, still running on the 2080 Ti.</li>
+          <li>The CUDA 13.2 audit also caught a register-allocation change that halved occupancy on the Ada path; launch bounds restored 3 blocks/SM for the EXL3 V1 kernel and 8 for the GDN scan, and <code>arch_check</code> is clean for <code>sm_75</code>, <code>sm_89</code> and <code>sm_120</code>.</li>
+        </ul>
+        <a class="text-link" href="bench-5090.html">The RTX 5090 page →</a>
+      </article>
+
+      <article class="update" id="issue-16">
+        <div class="kicker">Defect · issue #16</div>
+        <h2>A dead GPU path can no longer report a throughput number</h2>
+        <p>A user's RTX 5090 reported <strong>2,184 tok/s</strong> decode on a <strong>15.7 GB</strong> model — about <strong>19×</strong> the card's memory roof. The run had executed no kernel: the driver rejected the PTX, the launch errors were cleared by per-call fallbacks, and the forward returned success with an untouched logits buffer.</p>
+        <div class="callout">
+          <h3>What changed</h3>
+          <p>A kernel self-test launches before any weights are uploaded. Fatal launch errors (missing image, rejected PTX, illegal launch) are latched for the process, and a forward cannot return success after one. <code>tinycoder_bench</code> prints the compute path, and <code>--gpu</code> exits instead of publishing CPU numbers.</p>
+          <p>The diagnostic names the device, the driver and runtime CUDA versions, and the architectures the binary carries — so the next occurrence is a message, not a mystery.</p>
+        </div>
+        <a class="text-link" href="https://github.com/mgorshkov/tinycoder-inference/issues/16" target="_blank" rel="noopener noreferrer">Read issue #16 →</a>
+      </article>
+
+      <article class="update">
+        <div class="kicker">Benchmarks</div>
+        <h2>One page per GPU, and empty until measured</h2>
+        <p>The single long benchmark section is now a hub plus four card pages. The 2080 Ti table is published; the 3090 table is reported from a rented stand; the 4090 and 5090 pages carry the card specifications, the publication rules and the receipt command, but no numbers.</p>
+        <p>Every row still has to clear the same gates: a text gate on the same checkpoint, a native cubin for the card, three serial runs with the baseline, and a physics check against the card's memory and tensor roofs. A row that fails any gate stays out of the table.</p>
+        <a class="text-link" href="benchmarks.html">Benchmarks by GPU →</a>
+      </article>
+
+      <article class="update">
+        <div class="kicker">Verify</div>
+        <h2>Reproduce it on your card</h2>
+        <p>Build for the card's own architecture, then run the card receipt. It refuses a binary without the card's cubin, audits the static kernel budgets, runs the self-test, the text gate and the parity probes, benchmarks three times and checks the implied bandwidth.</p>
+        <div class="code">
+          <div class="code-head"><span>shell</span><span>4090 / 5090</span></div>
+<pre><code>./scripts/build.sh
+
+# card receipt: 89 for the RTX 4090, 120 for the RTX 5090
+scripts/ada_blackwell_receipt.sh 120</code></pre>
+        </div>
+        <p class="muted" style="color: var(--text-2); font-size: .88rem; margin-top: 12px;">The receipt writes its artefacts next to the run. If the card cannot execute the binary, the session stops at the self-test — it does not produce a row.</p>
+      </article>
+
+    </div>
+
+    <div class="page-next">
+      <a href="benchmarks.html">All benchmark pages →</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">Engine repository →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">
+      <img src="media/icon.svg" alt="" width="26" height="26">
+      <span>Tiny<b>Coder</b></span>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
+      <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="LICENSE">MIT License</a>
+    </div>
+    <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>
+    <p>Static HTML. No trackers, no external requests — every page works offline.</p>
+  </div>
+</footer>
+
+</body>
+</html>

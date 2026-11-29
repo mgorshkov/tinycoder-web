@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>RTX 2080 Ti benchmarks | TinyCoder</title>
+<meta name="description" content="The published TinyCoder RTX 2080 Ti table: pp512 and tg128 for GGUF and EXL3 checkpoints against llama.cpp, the Prism fork and exllamav3.">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg"></div>
+<div class="grid-overlay"></div>
+<div class="aurora"></div>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="media/tinycoder.jpg" alt="TinyCoder logo" width="38" height="38">
+      <span>Tiny<b>Coder</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+    </div>
+    <details class="nav-more">
+      <summary>Menu</summary>
+      <div class="nav-more-panel">
+        <a href="index.html">Home</a>
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      </div>
+    </details>
+    <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back-link" href="benchmarks.html">← All benchmarks</a>
+    <div class="kicker">Benchmarks</div>
+    <h1>RTX 2080 Ti</h1>
+    <p class="lead">11 GB · sm_75 · the reference box. The published table: pp512 is prefill, tg128 is decode, and every row is text-gated on the same checkpoint.</p>
+    <div class="status-row"><span class="status published">Published</span></div>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="table-scroll">
+      <table class="bench">
+<caption>pp512 is prefill, tg128 is decode, values in tok/s. Bold marks the faster engine in each column. Warm mean-of-reps, RTX 2080 Ti.</caption>
+<thead>
+<tr>
+<th rowspan="2" scope="col">Model</th>
+<th rowspan="2" scope="col">Baseline engine</th>
+<th colspan="2" scope="colgroup">pp512 (tok/s)</th>
+<th colspan="2" scope="colgroup">tg128 (tok/s)</th>
+</tr>
+<tr>
+<th scope="col">TinyCoder</th>
+<th scope="col">Baseline</th>
+<th scope="col">TinyCoder</th>
+<th scope="col">Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-1.5B-Instruct-Q2_K.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-1.5B</a> <code>q2_k</code>
+    <span class="model-sub">0.7 GB · full offload</span>
+  </th>
+  <td class="engine">llama.cpp</td>
+  <td class="win">12,274.6</td>
+  <td class="base">7,708.6</td>
+  <td class="win">347.4</td>
+  <td class="base">321.5</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/ggml-org/Qwen2.5-Coder-1.5B-IQ3_XXS-GGUF/resolve/main/qwen2.5-coder-1.5b-iq3_xxs-imat.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-1.5B</a> <code>iq3_xxs</code>
+    <span class="model-sub">0.9 GB · full offload</span>
+  </th>
+  <td class="engine">llama.cpp</td>
+  <td class="win">12,243.4</td>
+  <td class="base">10,007.0</td>
+  <td class="win">273.8</td>
+  <td class="base">262.2</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/LocalScribe/Qwen3.5-4B-Q4_K_M.gguf/resolve/main/Qwen3.5-4B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">Qwen3.5-4B</a> <code>Q4_K_M</code>
+    <span class="model-sub">2.6 GB · full offload</span>
+  </th>
+  <td class="engine">llama.cpp</td>
+  <td class="win">4,212.5</td>
+  <td class="base">4,123.2</td>
+  <td class="win">135.6</td>
+  <td class="base">133.6</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/ThomasBaruzier/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-IQ2_S.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-7B</a> <code>iq2_s</code>
+    <span class="model-sub">2.4 GB · full offload</span>
+  </th>
+  <td class="engine">llama.cpp</td>
+  <td class="win">2,765.7</td>
+  <td class="base">2,482.0</td>
+  <td class="base">87.7</td>
+  <td class="win">96.5</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/ThomasBaruzier/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-IQ3_XXS.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-7B</a> <code>iq3_xxs</code>
+    <span class="model-sub">2.9 GB · full offload</span>
+  </th>
+  <td class="engine">llama.cpp</td>
+  <td class="win">3,060.5</td>
+  <td class="base">2,938.0</td>
+  <td class="base">93.5</td>
+  <td class="win">97.4</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/main/Ternary-Bonsai-2-27B-PQ2_0.gguf" target="_blank" rel="noopener noreferrer">Ternary-Bonsai-2-27B (Prism)</a> <code>pq2_0</code>
+    <span class="model-sub">6.7 GB · full offload</span>
+  </th>
+  <td class="engine">PrismML llama.cpp (fork)</td>
+  <td class="base">880.0</td>
+  <td class="base">880.7</td>
+  <td class="win">54.36</td>
+  <td class="base">50.56</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/main/Ternary-Bonsai-2-27B-PTQ1_0.gguf" target="_blank" rel="noopener noreferrer">Ternary-Bonsai-2-27B (Prism)</a> <code>ptq1_0</code>
+    <span class="model-sub">5.5 GB · full offload</span>
+  </th>
+  <td class="engine">PrismML llama.cpp (fork)</td>
+  <td class="win">880.8</td>
+  <td class="base">859.2</td>
+  <td class="base">54.41</td>
+  <td class="win">65.02</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/bartowski/Ornith-1.5-9B-GGUF/resolve/main/Ornith-1.5-9B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">Ornith-1.5-9B</a> <code>q4_k_m</code>
+    <span class="model-sub">5.9 GB · full offload</span>
+  </th>
+  <td class="engine">llama.cpp</td>
+  <td class="base">2,575.7</td>
+  <td class="win">2,652.0</td>
+  <td class="win">85.8</td>
+  <td class="base">84.2</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/AtomicChat/Ornith-1.5-35B-A3B-GGUF/resolve/main/Ornith-1.5-35B-A3B-Q8_0.gguf" target="_blank" rel="noopener noreferrer">Ornith-1.5-35B-A3B (native, staged FFNs)</a> <code>q8_0</code>
+    <span class="model-sub">34.4 GB · hybrid (Q8_0 experts in RAM; per-layer CPU/GPU split)</span>
+  </th>
+  <td class="engine">llama.cpp <code>-ncmoe 99</code></td>
+  <td class="win">141.2</td>
+  <td class="base">140.5</td>
+  <td class="win">22.5</td>
+  <td class="base">21.9</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-IQ2_XXS.gguf" target="_blank" rel="noopener noreferrer">Inkling-2-Mini</a> <code>iq2_xxs</code>
+    <span class="model-sub">8.5 GB · full offload</span>
+  </th>
+  <td class="engine">llama.cpp CUDA (<code>-ngl 99</code>, ctx 2048)</td>
+  <td class="win">1200.0</td>
+  <td class="base">883.6</td>
+  <td class="win">47.0</td>
+  <td class="base">44.3</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/turboderp/Qwen3.8-27B-exl3/tree/SC_1.60bpw_H3" target="_blank" rel="noopener noreferrer">Qwen3.8-27B EXL3</a> <code>1.60bpw</code>
+    <span class="model-sub">8.6 GB · full offload</span>
+  </th>
+  <td class="engine">exllamav3 1.6.6</td>
+  <td class="win">725.8</td>
+  <td class="base">716.8</td>
+  <td class="win">29.83</td>
+  <td class="base">23.67</td>
+</tr>
+</tbody>
+</table>
+    </div>
+    <p class="table-note">TinyCoder: <code>tinycoder_bench --n-prompts 512 --n-gen 128 --threads 36</code>. Baselines: <code>llama-bench -p 512 -n 128 -t 36 -r 1</code>, interleaved with the TinyCoder run — three alternating pairs, means reported — and exllamav3 1.6.6 measured with the same pp512/tg128 protocol. The 35B row adds <code>-ncmoe 99</code>. The Inkling row's baseline is <strong>llama.cpp CUDA</strong> from the Unsloth <code>inkling2-loop-legacy-layout</code> tree — stock llama.cpp mainline cannot load this checkpoint — run with <code>-ngl 99</code> and a 2048-token context, interleaved by <code>./scripts/inkling_ab.sh</code> over the same three pairs. The Bonsai row's baseline is <strong>PrismML's llama.cpp fork</strong>, the only engine with a loader for the Prism ternary format: same interleaved protocol, same <code>llama-bench -p 512 -n 128 -t 36 -r 1</code> flags. A TinyCoder figure is printed only if that checkpoint passes the text gate (<code>./scripts/text_gate.sh</code>).</p>
+    <p class="table-note">The complete table — every configuration, including the rows where llama.cpp is faster and the one with no upstream baseline — lives in <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md" rel="noopener noreferrer" target="_blank">BENCHMARKS-2080TI.md in the engine repository</a>, under the same protocol.</p>
+    <div class="format-card">
+<div>
+<div class="kicker">Format breadth</div>
+<h3>Formats the other engines can't run</h3>
+<p>Prism's <strong>Ternary-Bonsai-2-27B</strong> <code>pq2_0</code> checkpoint — a 6.7 GB ternary model — runs fully offloaded on the same 11 GB card.</p>
+<p class="muted">Upstream llama.cpp has no loader for the <code>pq2_0</code> ternary format, so there is no upstream baseline. The comparable run is Prism's own llama.cpp fork, which does load it: 880.7 tok/s pp512 and 50.56 tok/s tg128, against TinyCoder's 880.0 and 54.36 — three alternating interleaved pairs, means reported.</p>
+</div>
+<div class="format-stats">
+<div class="fs"><span class="num">880.0</span><span class="unit">tok/s pp512</span></div>
+<div class="fs"><span class="num">54.36</span><span class="unit">tok/s tg128</span></div>
+<div class="fs"><span class="num">6.7 GB</span><span class="unit">checkpoint</span></div>
+</div>
+</div>
+    <div class="note">
+<strong>EXL3 is not in this category.</strong> It is also a format llama.cpp does not load, but it does have a baseline — exllamav3 1.6.6 — and TinyCoder leads it on both columns: 725.8 / 29.83 against 716.8 / 23.67. Prefill is +1.3% and decode +26.0%, measured over interleaved pairs; the between-session spread on this row is about 3%, so the decode lead is far outside it. That is kept separate from an unmeasured capability.
+    </div>
+    <div class="page-next">
+      <a href="bench-3090.html">Next: RTX 3090 →</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md" target="_blank" rel="noopener noreferrer">Full file in the engine repo →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">
+      <img src="media/icon.svg" alt="" width="26" height="26">
+      <span>Tiny<b>Coder</b></span>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
+      <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="LICENSE">MIT License</a>
+    </div>
+    <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>
+    <p>Static HTML. No trackers, no external requests — every page works offline.</p>
+  </div>
+</footer>
+
+</body>
+</html>
