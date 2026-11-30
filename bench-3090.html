@@ -56,7 +56,7 @@
     <a class="back-link" href="benchmarks.html">← All benchmarks</a>
     <div class="kicker">Benchmarks</div>
     <h1>RTX 3090</h1>
-    <p class="lead">24 GB · sm_86 · reported from a rented stand. The full comparison, including the rows the baseline wins, because one card is not a portability claim.</p>
+    <p class="lead">24 GB · sm_86 · reported from a rented stand. The full comparison, including the rows the baseline wins, because one card is not a portability claim. Ampere now runs the engine's defaults: int8 tensor-core prefill for Q4_K/Q5_K and the IQ types.</p>
     <div class="status-row"><span class="status reported">Reported, not published</span></div>
   </div>
 </header>
@@ -65,22 +65,19 @@
   <div class="wrap wrap-wide">
     <div class="table-scroll">
       <table class="bench bench-3090">
-<caption>Same pp512/tg128 protocol, 32 threads (the stand's ceiling), three alternating pairs — except the Inkling TinyCoder cell, which is one run. Bold marks the faster engine in each column. The two right-hand columns are the reason this table exists: decode is resident bytes × tg128 / 889 GB/s and prefill is 2·params·pp512 / 245 TOPS, against roofs measured in that session. Reported, not published.</caption>
+<caption>Same pp512/tg128 protocol, 32 threads (the stand's ceiling), three alternating pairs, all baselines measured on the same card in the same session. TinyCoder runs its defaults: the int8 tensor-core GEMM for Q4_K/Q5_K and for the IQ prefill types on sm_86. Bold marks the faster value in each column; it is not a significance claim, because llama.cpp's prefill moved 8–32% between pairs. Reported, not published.</caption>
 <thead>
 <tr>
 <th rowspan="2" scope="col">Model</th>
 <th rowspan="2" scope="col">Baseline engine</th>
 <th colspan="2" scope="colgroup">pp512 (tok/s)</th>
 <th colspan="2" scope="colgroup">tg128 (tok/s)</th>
-<th colspan="2" scope="colgroup">% of measured roof</th>
 </tr>
 <tr>
 <th scope="col">TinyCoder</th>
 <th scope="col">Baseline</th>
 <th scope="col">TinyCoder</th>
 <th scope="col">Baseline</th>
-<th scope="col">decode</th>
-<th scope="col">prefill</th>
 </tr>
 </thead>
 <tbody>
@@ -89,24 +86,22 @@
 <span class="model-sub">0.68 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="win">14,872</td><td class="base">12,773</td>
-<td class="win">440.2</td><td class="base">396.2</td>
-<td class="base">33.5%</td><td class="base">18.7%</td>
+<td class="win">14,872</td><td class="base">12,771</td>
+<td class="win">449.5</td><td class="base">397.5</td>
 </tr>
 <tr>
 <th scope="row">Qwen2.5-Coder-1.5B <code>iq3_xxs</code>
 <span class="model-sub">0.67 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">14,895</td><td class="win">15,837</td>
-<td class="win">417.4</td><td class="base">360.5</td>
-<td class="base">31.4%</td><td class="base">18.7%</td>
-</tr><tr>
+<td class="win">14,842</td><td class="base">14,227</td>
+<td class="win">431.5</td><td class="base">361.8</td>
+</tr>
+<tr>
 <th scope="row">Qwen3.5-4B <code>Q4_K_M</code>
 <span class="model-sub">2.6 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">—</td><td class="base">—</td>
 <td class="base">—</td><td class="base">—</td>
 <td class="base">—</td><td class="base">—</td>
 </tr>
@@ -115,79 +110,71 @@
 <span class="model-sub">2.6 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">3,847</td><td class="win">4,500</td>
-<td class="win">188.1</td><td class="base">180.1</td>
-<td class="base">54.9%</td><td class="base">23.9%</td>
+<td class="base">4,820</td><td class="win">5,097</td>
+<td class="win">189.0</td><td class="base">180.7</td>
 </tr>
 <tr>
 <th scope="row">Qwen2.5-Coder-7B <code>iq3_xxs</code>
 <span class="model-sub">3.1 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">4,461</td><td class="win">5,306</td>
-<td class="win">175.0</td><td class="base">174.2</td>
-<td class="base">61.3%</td><td class="base">27.7%</td>
+<td class="win">5,536</td><td class="base">5,395</td>
+<td class="win">177.4</td><td class="base">174.3</td>
 </tr>
 <tr>
 <th scope="row">Ternary-Bonsai-2-27B <code>pq2_0</code>
 <span class="model-sub">7.2 GB · full offload</span>
 </th>
 <td class="engine">PrismML llama.cpp (fork)</td>
-<td class="base">1,430</td><td class="win">1,644</td>
-<td class="base">69.1</td><td class="win">85.9</td>
-<td class="base">56.0%</td><td class="base">31.3%</td>
+<td class="base">1,430</td><td class="win">1,645</td>
+<td class="base">77.4</td><td class="win">86.0</td>
 </tr>
 <tr>
 <th scope="row">Ternary-Bonsai-2-27B <code>ptq1_0</code>
 <span class="model-sub">5.9 GB · full offload · 7.2 GB resident PQ2 layout</span>
 </th>
 <td class="engine">PrismML llama.cpp (fork)</td>
-<td class="base">1,429</td><td class="win">1,712</td>
-<td class="base">68.1</td><td class="win">96.3</td>
-<td class="base">55.2%</td><td class="base">31.3%</td>
+<td class="base">1,430</td><td class="win">1,719</td>
+<td class="base">77.4</td><td class="win">97.8</td>
 </tr>
 <tr>
 <th scope="row">Ornith-1.5-9B <code>q4_k_m</code>
 <span class="model-sub">5.9 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">4,051</td><td class="win">4,703</td>
-<td class="base">114.6</td><td class="win">126.1</td>
-<td class="base">76.2%</td><td class="base">29.6%</td>
+<td class="base">4,053</td><td class="win">5,113</td>
+<td class="base">124.8</td><td class="win">126.4</td>
 </tr>
 <tr>
 <th scope="row">Ornith-1.5-35B-A3B <code>q8_0</code>
-<span class="model-sub">36.9 GB · GPU-resident experts (stand's Q4_K requant)</span>
+<span class="model-sub">36.9 GB · CPU experts + staged slice</span>
 </th>
 <td class="engine">llama.cpp <code>-ncmoe 99</code></td>
-<td class="base">162.9</td><td class="win">205.8</td>
-<td class="win">35.0</td><td class="base">9.2</td>
-<td class="base">—</td><td class="base">—</td>
+<td class="base">148.4</td><td class="win">202</td>
+<td class="base">15.7</td><td class="win">20.6</td>
 </tr>
 <tr>
 <th scope="row">Inkling-2-Mini <code>iq2_xxs</code>
-<span class="model-sub">8.5 GB · full offload · one run, scratch-arena fix</span>
+<span class="model-sub">8.5 GB · re-measure pending after the GPU load fix</span>
 </th>
 <td class="engine">llama.cpp (Unsloth branch)</td>
-<td class="win">1,671</td><td class="base">1,410</td>
-<td class="base">60.6</td><td class="win">61.9</td>
-<td class="base">57.9%</td><td class="base">35.5%</td>
+<td class="base">—</td><td class="base">1,436</td>
+<td class="base">—</td><td class="base">61.9</td>
 </tr>
 <tr>
 <th scope="row">Qwen3.8-27B EXL3 <code>1.60bpw</code>
 <span class="model-sub">9.0 GB · full offload</span>
 </th>
 <td class="engine">exllamav3 1.6.6</td>
-<td class="base">936</td><td class="win">1,214</td>
-<td class="base">35.0</td><td class="win">59.6</td>
-<td class="base">35.4%</td><td class="base">20.6%</td>
+<td class="base">936</td><td class="win">1,209</td>
+<td class="base">37.2</td><td class="win">59.1</td>
 </tr>
 </tbody>
 </table>
     </div>
-    <p class="table-note"><strong>Reported, not published.</strong> These 3090 figures are one rented session on a different machine and are not reproduced in the engine repository; they stay in its reported section until the card's receipt is reproduced. The stand's text check passed 9 of 10 rows — EXL3 answered correctly but in one token, below the stand's five-token rule. llama.cpp's own prefill moved 12–32% between pairs on the small models, so those prefill orderings are not established to better than that spread. The 35B row is not like-for-like: the stand's build kept requantised Q4_K experts on the 24 GB card while llama.cpp kept native Q8_0 experts on the CPU, and that path is not in the current tree. Inkling is a single run on a build with the scratch-arena fix; stock llama.cpp measured 1,634 / 66.7 and the Unsloth branch 1,410 / 61.9. The Bonsai PTQ1_0 decode percentage uses the 7.2 GB resident PQ2 layout, not its 5.9 GB file. The 3090 file's §1.2 has the full provenance, including the card-selection and spread corrections.</p>
-    <p class="table-note">Qwen3.5-4B was on the stand's row list but was not run in that session; its cells are empty.</p>
-    <p class="table-note">The engine also keeps a separate <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md" rel="noopener noreferrer" target="_blank">RTX 3090 (sm_86) file</a>; the reported table above is its §1, and its file's own rules still require a reproduced receipt before any of it is called published.</p>
+    <p class="table-note"><strong>Reported, not published.</strong> These 3090 figures come from a rented stand on a different machine and are not reproduced in the engine repository, so they stay reported until the card's receipt is reproduced there. The session behind this table is the 2026-11-29/30 run; the 7B rows are the 2026-11-30 re-measure after the IQ2_XS int8 wiring, the rest are the 2026-11-29 session, and each row's baseline was measured on the same card in the same session. Only the two 7B rows were answer-gated in that run (both answered "The capital of France is Paris."); the others were not, so none of this is a published claim. llama.cpp's own prefill moved 12–32% between pairs on the small models and ±8% here on the 7B rows, so prefill orderings closer than that spread are not established. The 35B row is not like-for-like: TinyCoder keeps native Q8_0 experts on the CPU with a per-layer staged slice on the GPU, llama.cpp keeps them on the CPU without the staged slice, and the file does not fit the card either way. Inkling-2-Mini's TinyCoder cell is blank: a GPU load-path regression refused its IQ4_XS embedding table, the fix has landed and the row is waiting for its re-measure. The Bonsai <code>ptq1_0</code> row reads the 7.2 GB transcoded PQ2 layout, not its 5.9 GB file.</p>
+    <p class="table-note">Qwen3.5-4B is on the card's row list but was not run in this session; its cells are empty.</p>
+    <p class="table-note">The engine also keeps a separate <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md" rel="noopener noreferrer" target="_blank">RTX 3090 (sm_86) file</a>; this page is that file's table, and its own rules still require a reproduced receipt before any of it is called published.</p>
     <div class="page-next">
       <a href="bench-4090.html">Next: RTX 4090 →</a>
       <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md" target="_blank" rel="noopener noreferrer">Full file in the engine repo →</a>
