@@ -32,9 +32,14 @@ on local assets.
 | `bench-3090.html` | The RTX 3090 reported table from one rented session, explicitly **reported, not published**. |
 | `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
 | `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context and publication rules; **no numbers yet**. |
+| `LICENSE.html` | The MIT License, served on the site. The footers link here; `LICENSE` remains the canonical plain-text file. |
 
 Assets live in `assets/site.css` (one shared stylesheet) and `media/` (logo, favicon, touch icon). Do not
 delete or rename anything in `media/`; the pages reference those exact filenames.
+
+The site is published as root-level `*.html` files plus the `assets/` and `media/` directories, so anything
+the pages link to must be an HTML page (a text file such as `LICENSE` is not copied to the web root — that is
+why the footer links to `LICENSE.html`). Keep `LICENSE.html` in step with `LICENSE`.
 
 The top navigation is repeated in every page for the desktop links and for the CSS-only mobile menu. The
 footer is repeated too. If a top-level page is added, update the nav (desktop and mobile), the footer and this
@@ -102,4 +107,5 @@ A `200` means the target exists; a `404` means the path moved or the branch has 
 - Dark theme, real headings, alt text on images, visible focus styles and a skip link. Keep the contrast of
   the existing palette.
 - No analytics, no trackers, no remote images. The site works offline.
-- MIT — see [LICENSE](LICENSE).
+- MIT — see [LICENSE](LICENSE) for the canonical text and [`LICENSE.html`](LICENSE.html) for the page the
+  site serves.
