@@ -4,8 +4,8 @@ The marketing site for the [TinyCoder inference engine](https://github.com/mgors
 from-scratch C++20/CUDA engine for GGUF and EXL3 checkpoints.
 
 This repository is **a static, multi-page site**: plain HTML, one shared stylesheet, no build step, no
-framework, no package manager, no JavaScript and no external requests. Every page works offline from this
-directory.
+framework, no package manager and no external requests. The only script is a ~15-line inline theme switcher.
+Every page works offline from this directory.
 
 ## Preview locally
 
@@ -44,6 +44,24 @@ why the footer links to `LICENSE.html`). Keep `LICENSE.html` in step with `LICEN
 The top navigation is repeated in every page for the desktop links and for the CSS-only mobile menu. The
 footer is repeated too. If a top-level page is added, update the nav (desktop and mobile), the footer and this
 table in the same change.
+
+## Themes
+
+Light is the default. Every page carries a switch at the top right of the nav (`#theme-toggle`); the dark
+choice is stored in `localStorage` under `tc-theme` and applied before first paint by the inline `<head>`
+script, so a returning reader never sees a flash of light. Light values are the tokens in `:root`; the dark
+values live in one block:
+
+```css
+html[data-theme="dark"],
+html:has(#theme-toggle:checked) { ... }
+```
+
+The `:has()` half is what makes the switch work with scripts disabled — the theme changes, it just is not
+remembered between pages. No `prefers-color-scheme` query is used: light wins until the reader picks dark.
+
+When adding a component, use tokens, never a raw colour. Every token must exist in both blocks; a colour
+that only exists in one theme is invisible or unreadable in the other.
 
 ## Benchmark pages
 
