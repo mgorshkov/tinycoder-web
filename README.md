@@ -38,6 +38,10 @@ on local assets.
 Assets live in `assets/site.css` (one shared stylesheet) and `media/` (logo, favicon, touch icon). Do not
 delete or rename anything in `media/`; the pages reference those exact filenames.
 
+The tab and touch icons are `media/icon-color-32.png` and `media/icon-color-180.png`, derived from
+`media/tinycoder.jpg` with transparent corners. Regenerate both from that tile if the logo changes;
+`media/icon.svg` and `media/icon.png` are the earlier monochrome marks, kept for reference.
+
 The site is published as root-level `*.html` files plus the `assets/` and `media/` directories, so anything
 the pages link to must be an HTML page (a text file such as `LICENSE` is not copied to the web root — that is
 why the footer links to `LICENSE.html`). Keep `LICENSE.html` in step with `LICENSE`.
