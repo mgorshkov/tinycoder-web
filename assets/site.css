@@ -306,7 +306,7 @@
 
 
   /* ---------- hero ---------- */
-  header.hero { padding: 92px 0 60px; text-align: center; }
+  header.hero { padding: 64px 0 48px; text-align: center; }
   .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -868,7 +868,7 @@
   }
 
   @media (max-width: 640px) {
-    header.hero { padding: 60px 0 42px; }
+    header.hero { padding: 40px 0 32px; }
     section { padding: 52px 0; }
     .pipeline { grid-template-columns: 1fr; }
     .pipe-step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%); }
@@ -913,7 +913,7 @@
   @media (max-width: 900px) { .nav-more { display: block; } }
 
   /* ---------- sub-page header ---------- */
-  header.page-head { padding: 74px 0 6px; text-align: center; }
+  header.page-head { padding: 40px 0 6px; text-align: center; }
   .page-head h1 { font-size: clamp(2rem, 4.4vw, 3.05rem); max-width: 940px; margin: 0 auto 14px; }
   .page-head p.lead { max-width: 780px; margin: 0 auto; color: var(--text-1); font-size: 1.06rem; }
   .status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
