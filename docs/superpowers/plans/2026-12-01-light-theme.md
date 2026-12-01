@@ -4,9 +4,9 @@
 
 **Goal:** Ship a light theme that every page opens in by default, with a keyboard-accessible switch in the top-right of the nav that remembers the reader's dark choice.
 
-**Architecture:** Light colour values live in `:root`; dark values move into one override block selected by `html[data-theme="dark"]` and by `html:has(#theme-toggle:checked)`. A native checkbox is the switch, so it works with scripts off; ~15 lines of inline JS in `<head>` restore a saved `localStorage` choice before first paint and save it on change.
+**Architecture:** Light colour values live in `:root`; dark values move into one override block selected by `html:is([data-theme="dark"], :has(#theme-toggle:checked))` — forgiving, so the attribute path survives where `:has()` is unsupported. A native checkbox is the switch, so it works with scripts off; two short inline scripts (one pre-paint in `<head>`, one wiring the control) restore and save a `localStorage` choice.
 
-**Tech Stack:** Plain HTML, one shared CSS file, one inline script. No build step, no framework, no new requests.
+**Tech Stack:** Plain HTML, one shared CSS file, two short inline scripts. No build step, no framework, no new requests.
 
 **Spec:** [`docs/superpowers/specs/2026-12-01-light-theme-design.md`](../specs/2026-12-01-light-theme-design.md)
 
@@ -134,7 +134,7 @@ git commit -m "CSS: tokenize the dark palette, no visual change"
 
 **Interfaces:**
 - Consumes: Task 1's tokens and `.check/site.mjs`.
-- Produces: `html[data-theme="dark"]` / `html:has(#theme-toggle:checked)` contract, `#theme-toggle`, `tc-theme` storage key.
+- Produces: `html:is([data-theme="dark"], :has(#theme-toggle:checked))` contract, `#theme-toggle`, `tc-theme` storage key.
 
 - [ ] **Step 1: Extend the checker with the failing tests**
 
@@ -147,7 +147,9 @@ Add checks:
 - `script-before-css`: index of the theme `<script>` < index of `assets/site.css` in `<head>`, in all eleven.
 - `meta`: `content="light dark"` exactly once per page, and no `data-theme` attribute hardcoded.
 - `storage-guarded`: the script text contains `try {` before each `localStorage.` access.
-- `has-selector-pair`: `assets/site.css` contains `html[data-theme="dark"]` and `html:has(#theme-toggle:checked)` in one selector list.
+- `forgiving-dark-selector`: the dark block keeps `[data-theme="dark"]` reachable without `:has()` — either
+  `html:is([data-theme="dark"], :has(#theme-toggle:checked))`, or a split rule behind `@supports selector(:has(...))`.
+  (A plain selector list is a defect: an unsupported selector invalidates the whole list.)
 - `mobile-guard`: a `@media (max-width: 640px)` block sets `.theme-switch` width ≤ 40px.
 - `publish-links`: build the published set (root `*.html` + `assets/` + `media/`) in `.check/site/`, then assert every relative `href`/`src` resolves.
 
@@ -178,8 +180,7 @@ Expected: FAIL on every new check except `publish-links`.
   --switch-border:#7f8899; --switch-track:#eef1f7; --switch-knob:#ffffff;
   color-scheme: light;
 }
-html[data-theme="dark"],
-html:has(#theme-toggle:checked) {
+html:is([data-theme="dark"], :has(#theme-toggle:checked)) {
   /* Task 1's dark values, unchanged */
   color-scheme: dark;
 }
@@ -295,3 +296,13 @@ git commit -m "Site: light theme by default, dark via a switch in the nav"
 ## Handoff
 
 Execution method is still open. Recommended: **Native** — the two tasks share one stylesheet and one token contract, and the checker must be extended between them, so splitting across agents would cost more than it saves.
+
+## Deviations shipped (post-review)
+
+- Two `<script>` blocks instead of one: the `<head>` script only sets the pre-paint attribute, and a second
+  block immediately after the switch syncs `checked` and attaches the listener, removing the window where
+  the page was dark but the switch showed light.
+- The switch markup carries sun/moon SVGs inside the knob, and `html[data-theme="dark"]` mirrors drive the
+  knob/icon so the control matches the page before scripts wire up.
+- `--chip-base`, `--hairline-elevated`, `--shadow-card-hover`, `--shadow-cta`, `--on-solid`, `--switch-icon`
+  and `--bg-2` removal were added in the fix passes; see the spec's Post-review amendments.

@@ -1,7 +1,7 @@
 # Light theme, light by default, switch in the top-right corner
 
 Date: 2026-12-01
-Status: waiting for approval
+Status: implemented 2026-12-01 (amended after review — see Post-review amendments)
 
 ## Intent and why
 
@@ -71,18 +71,20 @@ script is the smallest thing that buys it while keeping A as the no-script behav
 2. `assets/site.css` holds the light tokens in `:root` and the dark overrides under
 
    ```css
-   html[data-theme="dark"],
-   html:has(#theme-toggle:checked) { ... }
+   html:is([data-theme="dark"], :has(#theme-toggle:checked)) { ... }
    ```
 
-   The second selector is the no-JavaScript path: the checkbox alone switches the theme.
-3. One inline `<script>` in `<head>`, after the `color-scheme` meta and before the stylesheet link:
-   - before paint, read `localStorage["tc-theme"]`; if `"dark"`, set `data-theme="dark"` (wrapped in
-     `try/catch`, because storage can throw in private modes);
-   - on `DOMContentLoaded`, set the checkbox's `checked` to match and attach a `change` listener that
-     sets/removes `data-theme` and writes `tc-theme`.
-
-   The pre-paint part runs before the parser reaches the nav, so a dark reader never sees light.
+   The `:has()` argument is the no-JavaScript path: the checkbox alone switches the theme. `:is()` is
+   forgiving, so a browser without `:has()` drops that argument and keeps the `data-theme` path.
+3. Two inline `<script>` blocks:
+   - one in `<head>`, after the `color-scheme` meta and before the stylesheet link: read
+     `localStorage["tc-theme"]`; if `"dark"`, set `data-theme="dark"` (wrapped in `try/catch`, because
+     storage can throw in private modes). It runs before the parser reaches the nav, so a dark reader
+     never sees light;
+   - one immediately after the switch markup: sync `checked` from `data-theme` and attach the `change`
+     listener that sets/removes the attribute and writes `tc-theme`. Running at parse time leaves no
+     window where the page is dark but the switch shows light, and no click can be reverted by a later
+     sync.
 4. `<meta name="color-scheme" content="light dark">` on every page; CSS sets `color-scheme: light` in
    `:root` and `color-scheme: dark` in the dark block, so scrollbars and form controls follow.
 
@@ -94,7 +96,10 @@ Markup, repeated as the last child of `nav .wrap`, after the GitHub link:
 <span class="theme">
   <input class="theme-toggle" type="checkbox" id="theme-toggle" role="switch" aria-label="Dark theme">
   <label class="theme-switch" for="theme-toggle" aria-hidden="true">
-    <span class="knob"></span>
+    <span class="knob">
+      <svg class="theme-icon sun" viewBox="0 0 24 24" aria-hidden="true">…</svg>
+      <svg class="theme-icon moon" viewBox="0 0 24 24" aria-hidden="true">…</svg>
+    </span>
   </label>
 </span>
 ```
@@ -136,12 +141,13 @@ Dark stays frozen: every dark token keeps today's literal (`#05060f`, `#0a0d1e`,
 To stop a new component from breaking one theme, the ~35 ad-hoc literals become a small set of
 semantic tokens and `color-mix()` tints:
 
-- surfaces: `--surface`, `--surface-2`, `--surface-inset` (the `rgba(5,6,15,0.45)` inset tiles);
+- surfaces: `--surface-2`, `--surface-3`, `--surface-inset` (the `rgba(5,6,15,0.45)` inset tiles);
 - edges: `--panel-border`, `--hairline`;
 - elevation: `--shadow-1`, `--shadow-2` (today's black alphas become a navy alpha in light);
 - inverted surfaces: `--solid-bg` / `--solid-fg` (the white CTA button, which must invert on white);
 - hover text: `--hover-text` (today's `#fff` in `.text-link:hover`, `.page-next a:hover`, `.gh-link:hover`);
-- code: `--code-bg`, `--code-fg`, `--code-comment`, `--code-string`, `--code-keyword`;
+- code: `--code-bg`, `--code-fg`, `--code-inline-bg`, `--code-inline-fg`, `--code-string` (comments use
+  `--text-2`, keywords `--accent`);
 - chrome: `--nav-bg`, `--menu-bg`, `--selection-bg`, `--selection-fg`;
 - atmosphere: `--glow-a`, `--glow-b`, `--glow-c`, `--grid-line` for `.bg`, `.aurora`, `.grid-overlay`;
 - tints: `color-mix(in srgb, var(--accent) 10%, transparent)` and siblings replace the hand-written
@@ -181,3 +187,16 @@ semantic tokens and `color-mix()` tints:
 - Exact glow alphas for `.aurora` and `.bg` on white; the values above are a starting point and must
   be eyeballed for "white, not washed-out grey".
 - Whether the pill is 44×24 at all widths or 40×22 below 640px.
+
+## Post-review amendments (shipped)
+
+The review pass changed four things from the text above; the code is the authority:
+
+- The dark rule is `html:is([data-theme="dark"], :has(#theme-toggle:checked))`. `:is()` is forgiving, so the
+  `data-theme` path survives browsers without `:has()` (Chrome < 105, Firefox < 121, Safari < 15.4), where a
+  plain selector list would have invalidated both.
+- Chips that carry text or icons paint `color-mix(..., var(--chip-base))`, with `--chip-base` `transparent`
+  in dark and `#ffffff` in light. That keeps them opaque over the hero glow without moving a dark pixel.
+- `--hairline-elevated` (0.08), `--switch-icon` and a 1px knob ring keep the stat borders at their original
+  dark alpha and the switch thumb at 3:1 or better.
+- A `@media (max-width: 360px)` guard trims the nav so the switch is not clipped at 320–360px.

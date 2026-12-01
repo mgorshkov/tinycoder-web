@@ -4,7 +4,8 @@ The marketing site for the [TinyCoder inference engine](https://github.com/mgors
 from-scratch C++20/CUDA engine for GGUF and EXL3 checkpoints.
 
 This repository is **a static, multi-page site**: plain HTML, one shared stylesheet, no build step, no
-framework, no package manager and no external requests. The only script is a ~15-line inline theme switcher.
+framework, no package manager and no external requests. The only JavaScript is two inline `<script>` blocks
+that implement one theme switcher: one restores the saved theme before paint, the other wires the switch.
 Every page works offline from this directory.
 
 ## Preview locally
@@ -53,15 +54,17 @@ script, so a returning reader never sees a flash of light. Light values are the 
 values live in one block:
 
 ```css
-html[data-theme="dark"],
-html:has(#theme-toggle:checked) { ... }
+html:is([data-theme="dark"], :has(#theme-toggle:checked)) { ... }
 ```
 
 The `:has()` half is what makes the switch work with scripts disabled — the theme changes, it just is not
-remembered between pages. No `prefers-color-scheme` query is used: light wins until the reader picks dark.
+remembered between pages. It is wrapped in `:is()`, which is forgiving: a browser without `:has()` drops
+only that argument and keeps the `data-theme` path, so a stored dark choice still applies. No
+`prefers-color-scheme` query is used: light wins until the reader picks dark.
 
-When adding a component, use tokens, never a raw colour. Every token must exist in both blocks; a colour
-that only exists in one theme is invisible or unreadable in the other.
+When adding a component, use tokens, never a raw colour. Every colour token must exist in both blocks
+(layout and font tokens are theme-independent); a colour that only exists in one theme is invisible or
+unreadable in the other.
 
 ## Benchmark pages
 
@@ -122,8 +125,8 @@ A `200` means the target exists; a `404` means the path moved or the branch has 
 
 ## Constraints
 
-- Dark theme, real headings, alt text on images, visible focus styles and a skip link. Keep the contrast of
-  the existing palette.
+- Light and dark themes (light is the default), real headings, alt text on images, visible focus styles and
+  a skip link. Keep the contrast of the palette in both themes.
 - No analytics, no trackers, no remote images. The site works offline.
 - MIT — see [LICENSE](LICENSE) for the canonical text and [`LICENSE.html`](LICENSE.html) for the page the
   site serves.
