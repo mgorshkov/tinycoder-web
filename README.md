@@ -30,9 +30,9 @@ on local assets.
 | `whats-new.html` | The 1.0.8 changes: native RTX 4090/5090, the issue-16 dead-GPU-path fix, per-card benchmarks, the CUDA 13.2 occupancy audit. |
 | `benchmarks.html` | Benchmark hub: the four cards, the measurement method and the publication rules. |
 | `bench-2080ti.html` | The published RTX 2080 Ti table, 11 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
-| `bench-3090.html` | The RTX 3090 reported table from one rented session, explicitly **reported, not published**. |
+| `bench-3090.html` | The RTX 3090 reported table from the 2026-12-02 rented session, explicitly **reported, not published**. |
 | `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
-| `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context and publication rules; **no numbers yet**. |
+| `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context, publication rules, and **two reported rows, not published**. |
 | `LICENSE.html` | The MIT License, served on the site. The footers link here; `LICENSE` remains the canonical plain-text file. |
 
 Assets live in `assets/site.css` (one shared stylesheet) and `media/` (logo, favicon, touch icon). Do not
@@ -78,11 +78,15 @@ unreadable in the other.
   winners-only selection: bold marks the faster engine in each column, including the rows the baseline wins.
   Copy the figures verbatim from the engine file; do not retype or round them.
 - **RTX 3090** — the §1 table from `BENCHMARKS-3090.md`, explicitly **reported from a rented stand**, not
-  published. The page must keep that label; the engine file's rules still require a reproduced receipt before
-  any row is called published.
-- **RTX 4090 / RTX 5090** — card specifications, the publication rules and the receipt command, with **no
-  rows**. The pages stay empty until a session on that card passes the text gate, checks the native cubin and
-  clears the physics check. Do not add estimates.
+  published. The current table is the 2026-12-02 locked-clock session; the page must keep that label, and the
+  engine file's rules still require a reproduced receipt before any row is called published.
+- **RTX 4090** — card specifications, the publication rules and the receipt command, with **no rows**. The
+  page stays empty until a session on that card passes the text gate, checks the native cubin and clears the
+  physics check. Do not add estimates.
+- **RTX 5090** — the same specification and rules page, plus **two reported rows** from a 2026-12-02
+  contributor session (Ornith-1.5-9B and Qwen3.8-27B EXL3). They are explicitly **reported, not published**:
+  no baseline was measured, and the missing clocks, measured roof and explicit self-test are named on the
+  page. The remaining rows stay empty until a published session.
 
 The per-card files in the engine repository are the source of truth:
 
@@ -92,9 +96,11 @@ The per-card files in the engine repository are the source of truth:
   [`benchmarks/gpu/` directory](https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu)
   until those files land on `main`, then switch the card-page links to the files.
 
-Before adding a row to a page: run `scripts/text_gate.sh` on the checkpoint, confirm the binary carries the
-card's native cubin, run three interleaved runs with the baseline, and check implied GB/s and TFLOPS against
-the card's measured roofs. A row that fails a gate stays off the page.
+Before adding a **published** row to a page: run `scripts/text_gate.sh` on the checkpoint, confirm the binary
+carries the card's native cubin, run three interleaved runs with the baseline, and check implied GB/s and
+TFLOPS against the card's measured roofs. A row that fails a gate is not published. A **reported** row may be
+tabulated only when the card and protocol are known, labelled reported with its missing gates named, and never
+given a Published badge.
 
 ## Editing
 

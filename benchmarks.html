@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Benchmarks by GPU | TinyCoder</title>
-<meta name="description" content="TinyCoder benchmarks, one page per card: RTX 2080 Ti (published), RTX 3090 (reported), RTX 4090 and RTX 5090 (awaiting their first published session).">
+<meta name="description" content="TinyCoder benchmarks, one page per card: RTX 2080 Ti (published), RTX 3090 (reported), RTX 4090 (awaiting first session), RTX 5090 (two reported rows, not published).">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -100,8 +100,8 @@
         <div class="status-row" style="margin:0"><span class="status reported">Reported</span></div>
         <h3>RTX 3090</h3>
         <div class="meta">24 GB · sm_86 · reported</div>
-        <div class="headline"><div><b>936</b><span>pp512 · 27B EXL3</span></div><div><b>37.2</b><span>tg128 · 27B EXL3</span></div></div>
-        <p>Two rented sessions with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,536 pp512 and 7B <code>iq2_s</code> 4,820. Reported, not published, until the card's receipt is reproduced.</p>
+        <div class="headline"><div><b>933</b><span>pp512 · 27B EXL3</span></div><div><b>37</b><span>tg128 · 27B EXL3</span></div></div>
+        <p>One rented 2026-12-02 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,540 pp512 and 7B <code>iq2_s</code> 4,823. Reported, not published, until the card's receipt is reproduced.</p>
         <span class="go">Open the table →</span>
       </a>
       <a class="bench-card" href="bench-4090.html">
@@ -113,11 +113,11 @@
         <span class="go">Open the table →</span>
       </a>
       <a class="bench-card" href="bench-5090.html">
-        <div class="status-row" style="margin:0"><span class="status awaiting">Awaiting first session</span></div>
+        <div class="status-row" style="margin:0"><span class="status reported">Reported rows</span></div>
         <h3>RTX 5090</h3>
         <div class="meta">32 GB · sm_120 · Blackwell</div>
-        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
-        <p>Native sm_120 with CUDA ≥ 12.8. The card that exposed the false-benchmark defect; the self-test now stops it.</p>
+        <div class="headline"><div><b>2,039</b><span>pp512 · 27B EXL3</span></div><div><b>81.8</b><span>tg128 · 27B EXL3</span></div></div>
+        <p>Two reported rows from a contributor session: Ornith-1.5-9B <code>q4_k_m</code> 10,078 / 185.4 and 27B EXL3 2,039 / 81.8. No baseline was measured and several gates are still open, so they stay reported, not published.</p>
         <span class="go">Open the table →</span>
       </a>
     </div>
@@ -131,11 +131,11 @@
 </div>
 <div class="measure-item">
 <h3>Per card, same session</h3>
-<p>Each GPU gets its own page and its own baseline measured on that card in the same session. Numbers are never carried between cards. The 3090 page is reported from a rented stand until its receipt is reproduced; the 4090 and 5090 pages stay empty until their first session.</p>
+<p>Each GPU gets its own page and its own baseline measured on that card in the same session. Numbers are never carried between cards. The 3090 page is reported from a rented stand until its receipt is reproduced; the 4090 page stays empty until its first session; the 5090 page carries two reported rows that are not published.</p>
 </div>
 <div class="measure-item">
 <h3>Text before speed</h3>
-<p>A throughput number is only printed if the checkpoint passes the text gate. A skipped test counts as a failure, so a row cannot pass by omission.</p>
+<p>A <strong>published</strong> throughput number is only printed if the checkpoint passes the text gate. A skipped test counts as a failure, so a published row cannot pass by omission.</p>
 </div>
 <div class="measure-item">
 <h3>One process at a time</h3>
@@ -148,7 +148,7 @@
 </div>
 </div>
 
-    <div class="notice" style="margin-top:26px">A number measured on another machine is <strong>reported</strong>, never published. The 3090 page keeps that distinction; the 4090 and 5090 pages have no row at all until their first receipt runs in the repository.</div>
+    <div class="notice" style="margin-top:26px">A number measured on another machine is <strong>reported</strong>, never published. The 3090 page keeps that distinction; the 4090 page has no row at all until its first receipt runs in the repository, and the 5090 page's two rows stay labelled reported until the missing gates close.</div>
 
     <div class="page-next">
       <a href="https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu" target="_blank" rel="noopener noreferrer">Per-card files in the engine repository →</a>

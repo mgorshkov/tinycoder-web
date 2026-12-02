@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>RTX 5090 benchmarks | TinyCoder</title>
-<meta name="description" content="TinyCoder RTX 5090 (sm_120) benchmark page: card specifications, the issue-16 fix and publication rules. No published rows yet.">
+<meta name="description" content="TinyCoder RTX 5090 (sm_120) benchmarks: card specifications, publication rules, and two reported rows from a 2026-12-02 contributor session. No published rows yet.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -82,8 +82,8 @@
   <div class="wrap">
     <a class="back-link" href="benchmarks.html">← All benchmarks</a>
     <h1>RTX 5090</h1>
-    <p class="lead">32 GB · sm_120 · Blackwell. Native SASS needs CUDA ≥ 12.8; the table waits for the first published session.</p>
-    <div class="status-row"><span class="status awaiting">Awaiting first published session</span></div>
+    <p class="lead">32 GB · sm_120 · Blackwell. Native SASS needs CUDA ≥ 12.8. Two rows are reported from a contributor session; the rest of the table waits for a published session.</p>
+    <div class="status-row"><span class="status reported">Reported rows, not published</span></div>
   </div>
 </header>
 
@@ -91,7 +91,50 @@
   <div class="wrap">
     <div class="spec-grid"><div class="spec"><span class="num">32 GB</span><span class="unit">GDDR7</span></div><div class="spec"><span class="num">1792 GB/s</span><span class="unit">nominal memory</span></div><div class="spec"><span class="num">96 MB</span><span class="unit">L2</span></div><div class="spec"><span class="num">170</span><span class="unit">SMs</span></div><div class="spec"><span class="num">sm_120</span><span class="unit">native SASS</span></div><div class="spec"><span class="num">48</span><span class="unit">warps / SM</span></div><div class="spec"><span class="num">99 KB</span><span class="unit">shared / block, opt-in</span></div><div class="spec"><span class="num">m16n8k32</span><span class="unit">int8 MMA</span></div></div>
 
-    <div class="notice"><strong>No published rows yet — deliberately.</strong> This page carries the card's specifications and the rules a row must satisfy. It will get numbers only when the same tree, checkpoint and baseline pass the gates below on this card, in one session. There are no estimates here.</div>
+    <div class="notice"><strong>No published rows yet.</strong> Two rows are reported from a 2026-12-02 contributor session, and they are not published: the run lacks per-run clocks and temperature, a measured roof, an explicit self-test step and a baseline measured on the card. The gaps are named below; the rest of the table is open. There are no estimates here.</div>
+
+    <h2 class="sub-h" style="margin-top:34px">Reported rows</h2>
+    <p>Both rows are medians of three runs. No baseline engine was measured in that session, so the baseline columns are empty; the roof percentages are not shown until the card's delivered bandwidth and int8 tensor roof are measured.</p>
+    <div class="table-scroll">
+      <table class="bench">
+<caption>pp512 is prefill, tg128 is decode, values in tok/s. Contributor session of 2026-12-02, median of three runs; every baseline cell is empty because no baseline engine was measured on the card. Reported, not published.</caption>
+<thead>
+<tr>
+<th rowspan="2" scope="col">Model</th>
+<th rowspan="2" scope="col">Baseline engine</th>
+<th colspan="2" scope="colgroup">pp512 (tok/s)</th>
+<th colspan="2" scope="colgroup">tg128 (tok/s)</th>
+</tr>
+<tr>
+<th scope="col">TinyCoder</th>
+<th scope="col">Baseline</th>
+<th scope="col">TinyCoder</th>
+<th scope="col">Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Ornith-1.5-9B <code>q4_k_m</code>
+<span class="model-sub">5.9 GB · full offload</span>
+</th>
+<td class="engine">llama.cpp</td>
+<td class="base">10,078</td><td class="base">—</td>
+<td class="base">185.4</td><td class="base">—</td>
+</tr>
+<tr>
+<th scope="row">Qwen3.8-27B EXL3 <code>1.60bpw</code>
+<span class="model-sub">9.0 GB · full offload</span>
+</th>
+<td class="engine">exllamav3 1.6.6</td>
+<td class="base">2,039</td><td class="base">—</td>
+<td class="base">81.8</td><td class="base">—</td>
+</tr>
+</tbody>
+</table>
+    </div>
+    <p class="table-note"><strong>Reported, not published.</strong> Each cell is a median of three runs from the contributor's 2026-12-02 session: 9B <code>q4_k_m</code> pp512 10,092.7 / 10,069.1 / 10,077.6 and tg128 185.43 / 186.19 / 176.92; 27B EXL3 pp512 2,030.0 / 2,043.5 / 2,039.1 and tg128 81.76 / 81.46 / 82.17. Measured at commit <code>aeed8d8</code>; the branch has since been rebased onto <code>8ef1595</code>, whose changes are sm_86 dispatch and tool refactors, so the sm_120 paths are unchanged. RTX 5090 (WSL), driver 610.88, CUDA 13.4.92, <code>tinycoder_bench --n-prompts 512 --n-gen 128 --reps 1 --threads 36 --gpu</code>, serial, GPU0. The 9B checkpoint is HF's current file (5,910,782,848 B, <code>qwen35.block_count = 32</code>); a 33-layer file with the same name is not this row. The session ran on the contributor's machine, not this repository.</p>
+    <p class="table-note"><strong>What is missing for publication.</strong> Per-run SM/memory clocks and temperature (rule 4); the card's measured delivered bandwidth and int8 tensor roof (the physics check uses the nominal 1,792 GB/s, so the roof percentages stay blank); an explicit kernel self-test step (the receipt's <code>03_selftest</code> SKIPped because the small checkpoint was not on the machine; the bench's <code>--gpu</code> upload self-test ran instead); and a baseline engine measured on this card in this session. The same run's gates did pass: text gates on both checkpoints, parity probes (int8 GEMM 36 verified / 12 skipped, GEMV 12 / 0, shape contract 9 / 0), <code>exl3_gpu_parity</code>, <code>tiny_logits_probe</code> id=198, <code>[bench] compute path: GPU</code>, and zero <code>[int8] fallback</code> lines. Physics against the nominal roof: 9B 1,100.5 GB/s implied (61.4% of 1,792), 27B 697.6 GB/s (38.9%), both <code>ok</code>.</p>
+    <p class="table-note">Ornith-1.5-35B-A3B is 36.9 GB and does not fit a 32 GB 5090. Its current default is native Q8_0 experts on the CPU with a per-layer staged slice on the GPU, the same placement as llama.cpp <code>-ncmoe 99</code>; it is a hybrid row, not full offload, and its percentage cells stay blank unless both sides use the same quantisation and residency. The remaining rows wait for a published session.</p>
 
     <div class="callout">
       <h3>This is the card from issue #16</h3>
