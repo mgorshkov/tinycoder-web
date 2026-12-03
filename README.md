@@ -42,9 +42,14 @@ The tab and touch icons are `media/icon-color-32.png` and `media/icon-color-180.
 `media/tinycoder.jpg` with transparent corners. Regenerate both from that tile if the logo changes;
 `media/icon.svg` and `media/icon.png` are the earlier monochrome marks, kept for reference.
 
-The site is published as root-level `*.html` files plus the `assets/` and `media/` directories, so anything
-the pages link to must be an HTML page (a text file such as `LICENSE` is not copied to the web root — that is
-why the footer links to `LICENSE.html`). Keep `LICENSE.html` in step with `LICENSE`.
+`favicon.ico` sits at the repository root, not in `media/`, because clients request `/favicon.ico` by path
+regardless of the icons the pages declare. It holds 16, 32 and 48 px frames downscaled from
+`media/icon-color-180.png` with premultiplied alpha, so it matches the coloured tab and touch icons;
+regenerate it with them if the logo changes.
+
+The site is published from the repository root, so anything the pages link to must be an HTML page — a plain
+text file such as `LICENSE` is served as a download rather than rendered, which is why the footer links to
+`LICENSE.html`. Keep `LICENSE.html` in step with `LICENSE`.
 
 The top navigation is repeated in every page for the desktop links and for the CSS-only mobile menu. The
 footer is repeated too. If a top-level page is added, update the nav (desktop and mobile), the footer and this
