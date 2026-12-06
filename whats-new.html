@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>What's new in TinyCoder 1.0.8</title>
-<meta name="description" content="TinyCoder 1.0.8: native RTX 4090/5090 support, the issue-16 dead-GPU-path fix, per-card benchmark pages, and CUDA 13.2 occupancy.">
+<title>What's new in TinyCoder 1.0.10</title>
+<meta name="description" content="TinyCoder 1.0.10: native datacenter targets from the T4 to the B300, the gpu_receipt evidence script, GigaChat3.1 and Nemotron-3.5-Bolt, and eleven per-card benchmark pages.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -81,9 +81,9 @@
 <header class="page-head">
   <div class="wrap">
     <div class="kicker">Release</div>
-    <h1>What's new in 1.0.8</h1>
-    <p class="lead">Native Ada and Blackwell code, a GPU path that can no longer report numbers it did not compute, and one benchmark page per card.</p>
-    <div class="status-row"><span class="status version">Version 1.0.8</span><span class="status published">Verified on RTX 2080 Ti</span></div>
+    <h1>What's new in 1.0.10</h1>
+    <p class="lead">Native code from Turing to Rubin, a receipt that turns "supported" into evidence, and two model families the engine did not run before: GigaChat3.1 and Nemotron-3.5-Bolt.</p>
+    <div class="status-row"><span class="status version">Version 1.0.10</span><span class="status published">Verified on RTX 2080 Ti</span></div>
   </div>
 </header>
 
@@ -93,48 +93,56 @@
 
       <article class="update">
         <div class="kicker">GPU support</div>
-        <h2>RTX 4090 and 5090 are native targets, not a JIT fallback</h2>
-        <p>The build now emits native SASS for <code>sm_89</code> (RTX 4090) and <code>sm_120</code> (RTX 5090), alongside Turing and Ampere. <code>./scripts/build.sh</code> reads the compute capability of the GPU it is building on and appends that architecture when nvcc supports it; <code>--arch=</code> overrides the list.</p>
+        <h2>The datacenter cards are native targets</h2>
+        <p>The build now emits native SASS from <code>sm_75</code> to <code>sm_121</code>: the T4, A100/A800/A30, A10/A10G/A16/A2/A40, L4/L20/L40/L40S, H100/H200/H800/H20/GH200, B100/B200/GB200, B300/GB300, the RTX PRO 6000 and the GB10 — with Rubin build-ready behind a CUDA 13.4+ toolkit.</p>
         <ul>
-          <li>When built with CUDA ≥ 12.8, a 5090 no longer needs the driver to JIT-compile <code>compute_86</code> PTX — the binary carries <code>sm_120</code> code.</li>
-          <li><code>sm_120</code> needs CUDA ≥ 12.8. CUDA 13.2.51 was verified here: three native cubins in one binary, still running on the 2080 Ti.</li>
-          <li>The CUDA 13.2 audit also caught a register-allocation change that halved occupancy on the Ada path; launch bounds restored 3 blocks/SM for the EXL3 V1 kernel and 8 for the GDN scan, and <code>arch_check</code> is clean for <code>sm_75</code>, <code>sm_89</code> and <code>sm_120</code>.</li>
+          <li><code>./scripts/build.sh</code> adds the GPU it is building on; <code>--arch=datacenter</code> targets H100 / B200 / B300 / RTX PRO 6000.</li>
+          <li>Toolkit floors: <code>sm_100</code> and <code>sm_120</code> need CUDA ≥ 12.8, <code>sm_103</code> ≥ 12.9 and Rubin's <code>sm_107</code> ≥ 13.4. A target the installed toolkit cannot produce is dropped, naming the toolkit that could.</li>
+          <li>The unsupported parts are named as plainly: the minimum is <code>sm_75</code>, so V100 is out, and CUDA 13 removed offline compilation for Pascal.</li>
         </ul>
-        <a class="text-link" href="bench-5090.html">The RTX 5090 page →</a>
+        <a class="text-link" href="engine.html#gpus">The support matrix →</a>
       </article>
 
       <article class="update" id="issue-16">
-        <div class="kicker">Defect · issue #16</div>
-        <h2>A dead GPU path can no longer report a throughput number</h2>
-        <p>A user's RTX 5090 reported <strong>2,184 tok/s</strong> decode on a <strong>15.7 GB</strong> model — about <strong>19×</strong> the card's memory roof. The run had executed no kernel: the driver rejected the PTX, the launch errors were cleared by per-call fallbacks, and the forward returned success with an untouched logits buffer.</p>
+        <div class="kicker">Evidence</div>
+        <h2>A receipt, not a claim</h2>
+        <p>1.0.8 made a dead GPU path impossible to mistake for a fast one: a kernel self-test launches before any weights are uploaded, and a fatal launch error is latched for the whole process. 1.0.10 adds the script that writes the evidence down, for any card the binary carries.</p>
         <div class="callout">
-          <h3>What changed</h3>
-          <p>A kernel self-test launches before any weights are uploaded. Fatal launch errors (missing image, rejected PTX, illegal launch) are latched for the process, and a forward cannot return success after one. <code>tinycoder_bench</code> prints the compute path, and <code>--gpu</code> exits instead of publishing CPU numbers.</p>
-          <p>The diagnostic names the device, the driver and runtime CUDA versions, and the architectures the binary carries — so the next occurrence is a message, not a mystery.</p>
+          <h3>What <code>scripts/gpu_receipt.sh</code> does</h3>
+          <p>It refuses a binary that does not carry the card's cubin (checked with the toolkit's <code>cuobjdump</code>), audits the static kernel budgets, runs the kernel self-test, all four parity probes and the text gate, benches each gated row three times, and checks the implied decode GB/s and prefill TFLOPS against the card's own measured roofs.</p>
+          <p><code>tinycoder_bench --print-caps</code> answers "which card is this binary on" in one line — device, compute capability, SMs, driver, runtime, the architectures it carries, the memory roof and the int8 ceiling. A decode row more than twice above the roof exits <code>3</code>: that is the signature of a forward that skipped work, and no scripted session can record it as a result.</p>
         </div>
-        <a class="text-link" href="https://github.com/mgorshkov/tinycoder-inference/issues/16" target="_blank" rel="noopener noreferrer">Read issue #16 →</a>
+        <a class="text-link" href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/README.md" target="_blank" rel="noopener noreferrer">The per-card rules →</a>
+      </article>
+
+      <article class="update">
+        <div class="kicker">Models · 1.0.9 and 1.0.10</div>
+        <h2>Two architectures the engine did not run before</h2>
+        <p><strong>GigaChat3.1-10B-A1.8B</strong> is the first <code>deepseek2</code> checkpoint the engine loads: MLA attention with a 64-expert MoE, a persistent device KV cache and a resident GPU graph. It passes the text gate, and on the 2080 Ti it measures 2,506.3 tok/s pp512 and 178.7 tok/s tg128 against llama.cpp CUDA at 2,491.0 / 174.5.</p>
+        <p><strong>NVIDIA Nemotron-3.5-Bolt-E4B</strong> is the hardest <code>gemma4</code> shape yet — per-layer input embeddings, per-block sliding-window/full attention, shared-KV blocks and per-layer head widths. On the same card it measures 3,002 / 94.0 against llama.cpp's 5,602.2 / 108.4; its decode runs at a 512-token context while llama-bench runs short, so that column is not like-for-like.</p>
+        <p>Two smaller entries from 1.0.9: <strong>Inkling-2-Mini</strong>'s GPU path is now the default (1,201.7 / 48.0 on the 2080 Ti, +36% prefill over llama.cpp's 883.6; <code>TINYCODER_INKLING_GPU=0</code> forces the CPU path), and <strong>Qwen3.5-4B</strong> joined the table.</p>
+        <a class="text-link" href="bench-2080ti.html">The 2080 Ti table →</a>
       </article>
 
       <article class="update">
         <div class="kicker">Benchmarks</div>
-        <h2>One page per GPU, published only after the gates</h2>
-        <p>The single long benchmark section is now a hub plus four card pages. The 2080 Ti table is published; the 3090 table is reported from a rented stand; the 4090 page carries the card specifications, the publication rules and the receipt command, with no numbers; the 5090 page carries two reported rows, not published, with the missing gates named.</p>
-        <p>Every published row still has to clear the same gates: a text gate on the same checkpoint, a native cubin for the card, three serial runs with the baseline, and a physics check against the card's memory and tensor roofs. A row that fails any gate is not published; a reported row stays labelled with its gaps named.</p>
+        <h2>Eleven cards, one page each</h2>
+        <p>The hub is now eleven pages in two groups. The 2080 Ti table publishes 13 configurations — GigaChat3.1 and Nemotron-3.5-Bolt are new rows. The 3090 table is published from a rented stand, with the stand disclosed and the between-session spread kept visible. The 4090 and the seven datacenter pages carry specs, rules and the receipt command, and no numbers until a session runs on the card. The 5090 keeps its two reported rows, still labelled reported.</p>
         <a class="text-link" href="benchmarks.html">Benchmarks by GPU →</a>
       </article>
 
       <article class="update">
         <div class="kicker">Verify</div>
         <h2>Reproduce it on your card</h2>
-        <p>Build for the card's own architecture, then run the card receipt. It refuses a binary without the card's cubin, audits the static kernel budgets, runs the self-test, the text gate and the parity probes, benchmarks three times and checks the implied bandwidth.</p>
+        <p>Build for the card's own architecture, then run the receipt. It writes the artefacts instead of asking anyone to trust a summary.</p>
         <div class="code">
-          <div class="code-head"><span>shell</span><span>4090 / 5090</span></div>
+          <div class="code-head"><span>shell</span><span>any supported card</span></div>
 <pre><code>./scripts/build.sh
 
-# card receipt: 89 for the RTX 4090, 120 for the RTX 5090
-scripts/ada_blackwell_receipt.sh 120</code></pre>
+# arch: 75 80 86 89 90 100 103 120
+scripts/gpu_receipt.sh 103</code></pre>
         </div>
-        <p class="muted" style="color: var(--text-2); font-size: .88rem; margin-top: 12px;">The receipt writes its artefacts next to the run. If the card cannot execute the binary, the session stops at the self-test — it does not produce a row.</p>
+        <p class="muted" style="color: var(--text-2); font-size: .88rem; margin-top: 12px;">If the card cannot execute the binary, the session stops at the self-test — it does not produce a row.</p>
       </article>
 
     </div>
