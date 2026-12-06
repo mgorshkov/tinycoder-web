@@ -119,17 +119,17 @@
 <div class="card">
 <div aria-hidden="true" class="ico">🧠</div>
 <h3>Model families</h3>
-<p>Qwen2.5, Qwen3.6 and Qwen3.8 — dense <code>qwen35</code> and mixture-of-experts <code>qwen35moe</code> — plus Ornith, Gemma 4, Inkling-2-Mini (looped MoE, <code>inkling2_loop</code>) and Prism Ternary-Bonsai.</p>
+<p>Qwen2.5, Qwen3.5, Qwen3.6 and Qwen3.8 — dense <code>qwen35</code> and mixture-of-experts <code>qwen35moe</code> — plus Ornith, Gemma 4 (including NVIDIA <strong>Nemotron-3.5-Bolt</strong>, with per-layer inputs, sliding-window/full attention and shared-KV blocks), <strong>GigaChat3.1</strong> (<code>deepseek2</code>: MLA attention and a 64-expert MoE), Inkling-2-Mini (looped MoE, <code>inkling2_loop</code>) and Prism Ternary-Bonsai.</p>
 <div class="tags">
-<span class="tag">Qwen</span><span class="tag">Ornith</span><span class="tag">Gemma 4</span><span class="tag">Inkling</span><span class="tag p">Prism</span>
+<span class="tag">Qwen</span><span class="tag">Ornith</span><span class="tag">Gemma 4</span><span class="tag">Nemotron</span><span class="tag">GigaChat3.1</span><span class="tag">Inkling</span><span class="tag p">Prism</span>
 </div>
 </div>
 <div class="card">
 <div aria-hidden="true" class="ico">🎮</div>
-<h3>Turing to Blackwell</h3>
-<p>Turing, Ampere, Ada and Blackwell run native SASS (<code>sm_75</code> / <code>sm_86</code> / <code>sm_89</code> / <code>sm_120</code>). <code>./scripts/build.sh</code> detects the GPU it is building on and adds that architecture; <code>sm_120</code> needs CUDA ≥ 12.8 (verified with 13.2). The reference box is an RTX 2080 Ti with 11 GB — the MoE path splits each layer between a pinned, per-layer staged slice computed on the GPU and the rest streamed by the CPU, so the 34.4 GB Ornith-1.5-35B-A3B checkpoint runs on it.</p>
+<h3>Native from Turing to Rubin</h3>
+<p>From <code>sm_75</code> to <code>sm_121</code>: Turing, Ampere, Ada, Hopper, the datacenter Blackwells and Blackwell Ultra, with Rubin build-ready. <code>./scripts/build.sh</code> adds the GPU it is building on, <code>--arch=datacenter</code> targets H100 / B200 / B300 / RTX PRO 6000, and a target the installed toolkit cannot produce is dropped with the toolkit that could produce it named. The reference box is an RTX 2080 Ti with 11 GB — the MoE path splits each layer between a pinned, per-layer staged slice computed on the GPU and the rest streamed by the CPU, so the 34.4 GB Ornith-1.5-35B-A3B checkpoint runs on it.</p>
 <div class="tags">
-<span class="tag g">sm_75</span><span class="tag">sm_86</span><span class="tag">sm_89</span><span class="tag g">sm_120</span><span class="tag">native SASS</span>
+<span class="tag g">sm_75</span><span class="tag">sm_86</span><span class="tag">sm_89</span><span class="tag">sm_90</span><span class="tag g">sm_100</span><span class="tag">sm_103</span><span class="tag g">sm_120</span><span class="tag">native SASS</span>
 </div>
 </div>
 <div class="card">
@@ -161,6 +161,47 @@
 <div class="pipe-step"><span class="dot o"></span><b>Attention</b>warp flash attention + gated-delta-net recurrence</div>
 <div class="pipe-step"><span class="dot g"></span><b>Sample</b>top-k / top-p / temperature / repetition penalty</div>
 </div>
+</div>
+</section>
+<section id="gpus">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">Native SASS</div>
+<h2>Eleven cards, one engine</h2>
+<p>Compute capability is compiled, not assumed. The build targets the card it runs on, and a binary without the device's code says so before any weights are uploaded — the kernel self-test is the first thing that runs.</p>
+</div>
+<div class="table-scroll">
+<table class="bench endpoint">
+<caption>Native SASS targets from the engine's GPU table. "Receipt pending" means the path is compiled and unit-tested for that compute capability, but no card has run <code>scripts/gpu_receipt.sh</code> here yet.</caption>
+<thead>
+<tr>
+<th scope="col">Part(s)</th>
+<th scope="col">Compute capability</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">RTX 2080 Ti</th><td>sm_75</td><td>Published — the reference box</td></tr>
+<tr><th scope="row">T4</th><td>sm_75</td><td>Native · template page</td></tr>
+<tr><th scope="row">A100 / A800 / A30</th><td>sm_80</td><td>Native · receipt pending</td></tr>
+<tr><th scope="row">RTX 3090</th><td>sm_86</td><td>Published · rented stand</td></tr>
+<tr><th scope="row">A10 / A10G / A16 / A2 / A40</th><td>sm_86</td><td>Native · receipt pending</td></tr>
+<tr><th scope="row">Orin Nano (Jetson)</th><td>sm_87</td><td>Measured</td></tr>
+<tr><th scope="row">RTX 4090</th><td>sm_89</td><td>Native · template page</td></tr>
+<tr><th scope="row">L4 / L20 / L40 / L40S</th><td>sm_89</td><td>Native · receipt pending</td></tr>
+<tr><th scope="row">H100 / H200 / H800 / H20 / GH200</th><td>sm_90</td><td>Native · receipt pending</td></tr>
+<tr><th scope="row">B100 / B200 / GB200</th><td>sm_100</td><td>Native · receipt pending</td></tr>
+<tr><th scope="row">B300 / GB300</th><td>sm_103</td><td>Native · receipt pending</td></tr>
+<tr><th scope="row">RTX 5090</th><td>sm_120</td><td>Two reported rows</td></tr>
+<tr><th scope="row">RTX PRO 6000 Blackwell / B40</th><td>sm_120</td><td>Native · no page yet</td></tr>
+<tr><th scope="row">GB10 (DGX Spark)</th><td>sm_121</td><td>Native · receipt pending</td></tr>
+<tr><th scope="row">Rubin</th><td>sm_107</td><td>Build-ready · needs CUDA ≥ 13.4</td></tr>
+<tr><th scope="row">V100</th><td>sm_70</td><td>Not supported — the minimum is sm_75</td></tr>
+<tr><th scope="row">P100 / P40 / P4 / P6</th><td>sm_60 / sm_61</td><td>Not supported — CUDA 13 dropped offline compilation</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">A requested target the installed toolkit cannot produce is dropped, naming the toolkit that could: <code>sm_100</code> and <code>sm_120</code> need CUDA ≥ 12.8, <code>sm_103</code> ≥ 12.9 and Rubin's <code>sm_107</code> ≥ 13.4. "Receipt pending" is compile-time evidence, not a measurement — the card pages under <a href="benchmarks.html">Benchmarks</a> are where a session turns it into one.</p>
 </div>
 </section>
 <section id="exl3">
