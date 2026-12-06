@@ -23,16 +23,23 @@ on local assets.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: the short pitch, what is new in 1.0.8, engine highlights, benchmark card links, CTA. |
+| `index.html` | Home: the short pitch, what is new in 1.0.10, engine highlights, benchmark card links, Community &amp; Support, CTA. |
 | `engine.html` | The engine deep dive: kernels, cuBLAS, formats, model families, native GPU support, EXL3, the VS Code embedding. |
 | `api.html` | Embedding `tinycoder_core` and the OpenAI-compatible TinyCoder OpenAI gateway. |
 | `quickstart.html` | Build (one-shot and CMake), GPU support, run commands, formats and the fail-loud GPU behaviour. |
-| `whats-new.html` | The 1.0.8 changes: native RTX 4090/5090, the issue-16 dead-GPU-path fix, per-card benchmarks, the CUDA 13.2 occupancy audit. |
-| `benchmarks.html` | Benchmark hub: the four cards, the measurement method and the publication rules. |
-| `bench-2080ti.html` | The published RTX 2080 Ti table, 11 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
-| `bench-3090.html` | The RTX 3090 reported table from the 2026-12-02 rented session, explicitly **reported, not published**. |
+| `whats-new.html` | The 1.0.10 changes: native datacenter targets from the T4 to the B300, the `gpu_receipt.sh` evidence script, GigaChat3.1 and Nemotron-3.5-Bolt, eleven card pages. |
+| `benchmarks.html` | Benchmark hub: eleven cards in consumer and datacenter groups, the measurement method and the publication rules. |
+| `bench-2080ti.html` | The published RTX 2080 Ti table, 13 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
+| `bench-3090.html` | The RTX 3090 table from the 2026-12-02 rented session, **published** with the rent advertised on the page. |
 | `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
 | `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context, publication rules, and **two reported rows, not published**. |
+| `bench-t4.html` | T4 (sm_75) specifications, publication rules and receipt; **no rows** until a session on the card. |
+| `bench-a100.html` | A100 / A800 / A30 (sm_80) template, with the MIG caveat; **no rows**. |
+| `bench-ampere-pro.html` | A10 / A10G / A16 / A2 / A40 (sm_86) template; **no rows**. |
+| `bench-l40s.html` | L40S / L40 / L20 / L4 (sm_89) template; **no rows**. |
+| `bench-h100.html` | H100 / H200 / H800 / H20 / GH200 (sm_90) template; **no rows**. |
+| `bench-b200.html` | B100 / B200 / GB200 (sm_100) template; **no rows**. |
+| `bench-b300.html` | B300 / GB300 (sm_103) template; **no rows**. |
 | `LICENSE.html` | The MIT License, served on the site. The footers link here; `LICENSE` remains the canonical plain-text file. |
 
 Assets live in `assets/site.css` (one shared stylesheet) and `media/` (logo, favicon, touch icon). Do not
@@ -82,28 +89,33 @@ unreadable in the other.
 - **RTX 2080 Ti** — the current `BENCHMARKS-2080TI.md` table. It is the full published table, not a
   winners-only selection: bold marks the faster engine in each column, including the rows the baseline wins.
   Copy the figures verbatim from the engine file; do not retype or round them.
-- **RTX 3090** — the §1 table from `BENCHMARKS-3090.md`, explicitly **reported from a rented stand**, not
-  published. The current table is the 2026-12-02 locked-clock session; the page must keep that label, and the
-  engine file's rules still require a reproduced receipt before any row is called published.
+- **RTX 3090** — the §1 table from `BENCHMARKS-3090.md`, **published**, measured on a rented stand with the
+  stand disclosed and the between-session spread kept visible. The current table is the 2026-12-04
+  locked-clock session; the engine's per-card index lists the file as published.
 - **RTX 4090** — card specifications, the publication rules and the receipt command, with **no rows**. The
   page stays empty until a session on that card passes the text gate, checks the native cubin and clears the
   physics check. Do not add estimates.
+- **Datacenter and pro** — T4, A100, A10/A40, L40S, H100, B200 and B300. Seven template pages in the same
+  shape as the 4090: the card's spec grid from its engine file, the six rules, `scripts/gpu_receipt.sh <arch>`,
+  and a link to the per-card file. No rows until a session on that card. "Receipt pending" in the
+  `engine.html` matrix means compiled and unit-tested, never measured.
 - **RTX 5090** — the same specification and rules page, plus **two reported rows** from a 2026-12-02
   contributor session (Ornith-1.5-9B and Qwen3.8-27B EXL3). They are explicitly **reported, not published**:
   no baseline was measured, and the missing clocks, measured roof and explicit self-test are named on the
   page. The remaining rows stay empty until a published session.
 
-The per-card files in the engine repository are the source of truth:
+The per-card files in the engine repository are the source of truth — one file per card page, linked from
+the bottom of each page:
 
-- <https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md>
-- <https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md>
-- the 4090/5090 files were added on the engine's Ada/Blackwell branch; the site links the
-  [`benchmarks/gpu/` directory](https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu)
-  until those files land on `main`, then switch the card-page links to the files.
+- <https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu> — indexed by
+  [`benchmarks/gpu/README.md`](https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/README.md),
+  which also names the two supported-but-pageless parts (RTX PRO 6000 and GB10) and the unsupported ones
+  (V100, Pascal).
 
 Before adding a **published** row to a page: run `scripts/text_gate.sh` on the checkpoint, confirm the binary
-carries the card's native cubin, run three interleaved runs with the baseline, and check implied GB/s and
-TFLOPS against the card's measured roofs. A row that fails a gate is not published. A **reported** row may be
+carries the card's native cubin (the receipt's `cuobjdump` check), run three interleaved runs with the
+baseline, and check implied GB/s and TFLOPS against the card's measured roofs. `scripts/gpu_receipt.sh <arch>`
+does all of that and writes the artefacts; `tinycoder_bench --print-caps` is the one-line device summary. A row that fails a gate is not published. A **reported** row may be
 tabulated only when the card and protocol are known, labelled reported with its missing gates named, and never
 given a Published badge.
 
@@ -125,11 +137,15 @@ given a Published badge.
   engine README, the per-card files or the source, not from memory.
 - **No self-link.** The site links the engine, the OpenAI gateway and the VS Code extension; it does not
   advertise its own repository.
+- **Community links.** The two Telegram groups (`t.me/tinycoder_news`, `t.me/tinycoder_support`) live in every
+  footer and on the home page, both labelled as Russian-speaking. Keep the footer copies identical on every
+  page when adding one.
 
 ## External links
 
-Every outbound link points at one of the product repositories, the issue that documents the 1.0.8 GPU fix,
-or a benchmark/model URL already cited by the engine's per-card files. Re-check a link before changing it:
+Every outbound link points at one of the product repositories, the issue that documents the 1.0.8 GPU fix, the
+project's two Telegram groups, or a benchmark/model URL already cited by the engine's per-card files. Re-check
+a link before changing it:
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" \

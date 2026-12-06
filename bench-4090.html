@@ -106,12 +106,12 @@
     </ol>
 
     <h2 class="sub-h" style="margin-top:34px">Produce the page</h2>
-    <p>Build for this card's architecture, then run the card receipt. It writes the artefacts instead of asking anyone to trust a summary.</p>
+    <p>Build for this card's architecture, then run the card receipt. It writes the artefacts instead of asking anyone to trust a summary; <code>tinycoder_bench --print-caps</code> names the device, its compute capability and the architectures the binary carries.</p>
     <div class="code">
-      <div class="code-head"><span>shell</span><span>Ada · CUDA 12.4+</span></div>
+      <div class="code-head"><span>shell</span><span>Ada · sm_89</span></div>
 <pre><code>./scripts/build.sh
 
-scripts/ada_blackwell_receipt.sh 89</code></pre>
+scripts/gpu_receipt.sh 89</code></pre>
     </div>
 
     <div class="page-next">
@@ -138,6 +138,8 @@ scripts/ada_blackwell_receipt.sh 89</code></pre>
       <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
       <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="https://t.me/tinycoder_news" target="_blank" rel="noopener noreferrer">Telegram news (RU)</a>
+      <a href="https://t.me/tinycoder_support" target="_blank" rel="noopener noreferrer">Telegram support (RU)</a>
       <a href="LICENSE.html">MIT License</a>
     </div>
     <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>

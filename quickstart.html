@@ -98,19 +98,23 @@ cd tinycoder-inference
 ./scripts/build.sh --no-cuda
 
 # explicit kernel targets (CMake syntax)
-./scripts/build.sh --arch='75;80;86;120'</code></pre>
+./scripts/build.sh --arch='75;89;120'</code></pre>
     </div>
 
-    <p>On an Ada or Blackwell box, <code>build.sh</code> detects the visible GPU and adds its architecture to the portable default list, so a 4090/5090 gets native SASS instead of depending on PTX JIT. <code>sm_120</code> needs CUDA ≥ 12.8; CUDA 13.2 was verified on the reference tree.</p>
+    <p>On any supported box, <code>build.sh</code> detects the visible GPU and adds its architecture to the portable default list, so a 4090, a 5090 or an H100 gets native SASS instead of depending on PTX JIT. <code>--arch=datacenter</code> targets H100 / B200 / B300; the toolkit floors are CUDA ≥ 12.8 for <code>sm_100</code> and <code>sm_120</code>, and ≥ 12.9 for <code>sm_103</code>.</p>
 
     <div class="notice"><strong>If the build has no code for your card</strong>, the engine now says so at upload time: a kernel self-test runs before any weights are transferred, and the message names the device, driver, runtime and architectures. A CUDA build may still fall back to the CPU — but it will say <code>compute path: CPU</code>, and <code>tinycoder_bench --gpu</code> refuses to print CPU numbers.</div>
 
     <h2 class="sub-h" style="margin-top:34px">GPU support</h2>
     <div class="spec-grid">
       <div class="spec"><span class="num">RTX 2080 Ti</span><span class="unit">sm_75 · native SASS</span></div>
+      <div class="spec"><span class="num">T4</span><span class="unit">sm_75 · native SASS</span></div>
+      <div class="spec"><span class="num">A100</span><span class="unit">sm_80 · native SASS</span></div>
       <div class="spec"><span class="num">RTX 3090</span><span class="unit">sm_86 · native SASS</span></div>
       <div class="spec"><span class="num">RTX 4090</span><span class="unit">sm_89 · native SASS</span></div>
+      <div class="spec"><span class="num">H100</span><span class="unit">sm_90 · native SASS</span></div>
       <div class="spec"><span class="num">RTX 5090</span><span class="unit">sm_120 · CUDA ≥ 12.8</span></div>
+      <div class="spec"><span class="num">B300</span><span class="unit">sm_103 · CUDA ≥ 12.9</span></div>
     </div>
 
     <h2 class="sub-h">Manual CMake</h2>
@@ -161,6 +165,8 @@ TINYCODER_MODEL_PATH=/path/to/model.gguf \
       <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
       <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="https://t.me/tinycoder_news" target="_blank" rel="noopener noreferrer">Telegram news (RU)</a>
+      <a href="https://t.me/tinycoder_support" target="_blank" rel="noopener noreferrer">Telegram support (RU)</a>
       <a href="LICENSE.html">MIT License</a>
     </div>
     <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>
