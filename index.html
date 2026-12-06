@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>TinyCoder — a from-scratch inference engine for GGUF and EXL3</title>
-<meta name="description" content="TinyCoder is a from-scratch C++20/CUDA inference engine for NVIDIA GPUs — Turing, Ampere, Ada and Blackwell. Native GGUF and EXL3, its own int8 MMA GEMM, attention and gated-delta-net kernels, and an OpenAI-compatible gateway. MIT licensed.">
+<meta name="description" content="TinyCoder is a from-scratch C++20/CUDA inference engine for NVIDIA GPUs — Turing to Blackwell Ultra, including the datacenter cards. Native GGUF and EXL3, no inference library linked, MIT.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -87,8 +87,8 @@
     <p class="hero-sub">
       Dequantisation, the int8 MMA GEMM, attention and the gated-delta-net kernels are all implemented in the tree.
       Measured at <strong>727.9 tok/s</strong> prefill and <strong>30.1 tok/s</strong> decode on Qwen3.8-27B EXL3, on an
-      <strong>11 GB Turing card</strong> — and now compiled natively for Ada and Blackwell, including the
-      <strong>RTX 4090 and 5090</strong>.
+      <strong>11 GB Turing card</strong> — and now compiled natively from Ada and Blackwell up to the datacenter cards — the
+      <strong>RTX 4090 and 5090</strong>, the <strong>T4</strong> through <strong>B300</strong>, and Rubin build-ready.
     </p>
 
     <div class="cta-row">
@@ -97,14 +97,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn btn-ghost" href="whats-new.html">
-        What's new in 1.0.8
+        What's new in 1.0.10
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
     </div>
 
     <div class="hero-stats">
-      <div class="stat"><b>4 GPU pages</b> 2080 Ti → 5090</div>
-      <div class="stat"><b>sm_75–sm_120</b> native SASS</div>
+      <div class="stat"><b>11 GPU pages</b> 2080 Ti → B300</div>
+      <div class="stat"><b>sm_75–sm_121</b> native SASS</div>
       <div class="stat"><b>GGUF</b> + <b>EXL3</b>, both first-class</div>
       <div class="stat">no <b>inference library</b> linked</div>
     </div>
@@ -114,34 +114,42 @@
 <section id="new">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">New · 1.0.8</div>
-      <h2>Ada and Blackwell are first-class</h2>
-      <p>The engine now emits native code for the RTX 4090 and 5090, and a dead GPU path can no longer report a throughput number. Both are explained in <a href="whats-new.html">What's new</a>.</p>
+      <div class="kicker">New · 1.0.10</div>
+      <h2>Datacenter, pro and consumer on one engine</h2>
+      <p>Native code now spans <code>sm_75</code> to <code>sm_121</code> — the T4 through the B300 — and a receipt turns "supported" into evidence. The two new model families are explained in <a href="whats-new.html">What's new</a>.</p>
     </div>
 
     <div class="grid">
       <div class="card">
         <div class="ico" aria-hidden="true">🎮</div>
-        <h3>Native sm_89 and sm_120</h3>
-        <p><code>./scripts/build.sh</code> detects the GPU it is building on and adds that architecture. When built with a Blackwell toolkit, a 5090 no longer depends on JIT-compiling <code>sm_86</code> PTX; CUDA 13.2 builds native sm_89 and sm_120 cubins, and the card receipt proves them at runtime.</p>
-        <div class="tags"><span class="tag g">RTX 4090</span><span class="tag g">RTX 5090</span><span class="tag">sm_120</span></div>
-        <a class="text-link" href="bench-5090.html">The 5090 page →</a>
+        <h3>Native from sm_75 to sm_121</h3>
+        <p><code>./scripts/build.sh</code> detects the GPU it is building on and adds that architecture; <code>--arch=datacenter</code> targets Hopper and the Blackwells. The datacenter and PCIe cards are native now — T4, A100, A10–A40, L4–L40S, H100, B200, B300, RTX PRO 6000 and GB10 — with Rubin build-ready.</p>
+        <div class="tags"><span class="tag g">T4</span><span class="tag">A100</span><span class="tag">H100</span><span class="tag g">B300</span><span class="tag">sm_103</span></div>
+        <a class="text-link" href="engine.html#gpus">The support matrix →</a>
       </div>
 
       <div class="card">
         <div class="ico" aria-hidden="true">🛑</div>
         <h3>A dead GPU path fails loudly</h3>
-        <p>A kernel self-test runs before any weights upload, and fatal launch errors are latched. The run stops with the device, driver, runtime and architectures instead of printing numbers from launches that never ran.</p>
-        <div class="tags"><span class="tag p">issue #16</span><span class="tag">self-test</span><span class="tag">no fallback numbers</span></div>
+        <p>A kernel self-test runs before any weights upload, and fatal launch errors are latched. <code>gpu_receipt.sh</code> then writes the evidence — cubin, self-test, parity probes, text gate and the physics ceilings — instead of asking anyone to trust a summary.</p>
+        <div class="tags"><span class="tag p">issue #16</span><span class="tag">self-test</span><span class="tag">receipt</span></div>
         <a class="text-link" href="whats-new.html#issue-16">Read the fix →</a>
       </div>
 
       <div class="card">
         <div class="ico" aria-hidden="true">📊</div>
         <h3>One benchmark page per card</h3>
-        <p>The 2080 Ti table is published, the 3090 table is reported, and the 4090 page stays empty until a real session passes the text gate, checks the native cubin and clears the physics roof. The 5090 page now carries two reported rows, not yet published.</p>
-        <div class="tags"><span class="tag g">2080 Ti</span><span class="tag">3090</span><span class="tag">4090</span><span class="tag">5090</span></div>
+        <p>Eleven card pages now. The 2080 Ti table publishes 13 configurations, the 3090 is published from a rented stand with the stand disclosed, the 4090 and seven datacenter pages stay empty until a real session passes the gates, and the 5090 keeps two reported rows.</p>
+        <div class="tags"><span class="tag g">2080 Ti</span><span class="tag">3090</span><span class="tag">5090</span><span class="tag">datacenter</span></div>
         <a class="text-link" href="benchmarks.html">Benchmarks by GPU →</a>
+      </div>
+
+      <div class="card">
+        <div class="ico" aria-hidden="true">🧠</div>
+        <h3>GigaChat3.1 and Nemotron-3.5-Bolt</h3>
+        <p>Two architectures the engine did not run before: <code>deepseek2</code> MLA attention with a 64-expert MoE, and the hardest <code>gemma4</code> shape yet — per-layer inputs, sliding-window/full attention and shared KV. Both pass the text gate and have measured rows.</p>
+        <div class="tags"><span class="tag g">GigaChat3.1</span><span class="tag g">Nemotron</span><span class="tag">deepseek2</span><span class="tag">gemma4</span></div>
+        <a class="text-link" href="whats-new.html">What 1.0.10 adds →</a>
       </div>
     </div>
   </div>
@@ -185,9 +193,9 @@
 <section id="benchmarks">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Benchmarks · four cards</div>
+      <div class="kicker">Benchmarks · eleven cards</div>
       <h2>Where TinyCoder stands</h2>
-      <p>Every GPU gets its own page and its own baseline, measured on that card in the same session. The 3090 numbers are reported from a rented stand; the 4090 page waits for its first published session; the 5090 page carries two reported rows, not yet published.</p>
+      <p>Every GPU gets its own page and its own baseline, measured on that card in the same session. The 2080 Ti and 3090 tables are published, the 3090 with its rented stand disclosed; the 4090 and the seven datacenter pages wait for their first session; the 5090 carries two reported rows.</p>
     </div>
 
     <div class="bench-grid">
@@ -222,6 +230,14 @@
         <div class="headline"><div><b>2,039</b><span>pp512 · 27B EXL3</span></div><div><b>81.8</b><span>tg128 · 27B EXL3</span></div></div>
         <p>Two reported rows from a contributor session: Ornith-1.5-9B <code>q4_k_m</code> 10,078 / 185.4 and 27B EXL3 2,039 / 81.8. No baseline was measured and several gates are still open, so they stay reported, not published.</p>
         <span class="go">Open the table →</span>
+      </a>
+      <a class="bench-card" href="benchmarks.html#datacenter">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Templates</span></div>
+        <h3>Datacenter and pro</h3>
+        <div class="meta">T4 · A100 · L40S · H100 · B200 · B300</div>
+        <div class="headline"><div><b>7</b><span>card pages</span></div><div><b>—</b><span>no numbers yet</span></div></div>
+        <p>Seven datacenter and PCIe pages: specs, the six publication rules and the receipt command, with the cells empty until a session runs on the card.</p>
+        <span class="go">Open the hub →</span>
       </a>
     </div>
 
@@ -264,6 +280,32 @@
           github.com/mgorshkov/tinycoder-inference
         </a>
         <a class="btn btn-ghost" href="quickstart.html">Build and run</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Community &amp; support</div>
+      <h2>Two Telegram groups, in Russian</h2>
+      <p>Project updates land in the news channel; questions, bug reports and hardware troubleshooting get answered in the support group.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico" aria-hidden="true">📣</div>
+        <h3>Telegram news</h3>
+        <p>Project updates, releases and benchmarks.</p>
+        <div class="tags"><span class="tag">Telegram</span><span class="tag">Russian-speaking</span></div>
+        <a class="text-link" href="https://t.me/tinycoder_news" target="_blank" rel="noopener noreferrer">Join the news channel →</a>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">💬</div>
+        <h3>Telegram support</h3>
+        <p>Q&amp;A, feedback and hardware troubleshooting.</p>
+        <div class="tags"><span class="tag">Telegram</span><span class="tag">Russian-speaking</span></div>
+        <a class="text-link" href="https://t.me/tinycoder_support" target="_blank" rel="noopener noreferrer">Ask in the support group →</a>
       </div>
     </div>
   </div>
