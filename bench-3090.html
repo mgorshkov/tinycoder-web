@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>RTX 3090 benchmarks | TinyCoder</title>
-<meta name="description" content="TinyCoder RTX 3090 benchmarks, reported from a rented 2026-12-02 session: llama.cpp, the Prism fork and exllamav3 on the same card.">
+<meta name="description" content="TinyCoder RTX 3090 benchmarks, published from a rented 2026-12-02 session: llama.cpp, the Prism fork and exllamav3 on the same card.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -82,8 +82,8 @@
   <div class="wrap">
     <a class="back-link" href="benchmarks.html">← All benchmarks</a>
     <h1>RTX 3090</h1>
-    <p class="lead">24 GB · sm_86 · reported from a rented stand. The full comparison, including the rows the baseline wins, because one card is not a portability claim. Ampere now runs the engine's defaults: int8 tensor-core prefill for Q4_K/Q5_K and the IQ types.</p>
-    <div class="status-row"><span class="status reported">Reported, not published</span></div>
+    <p class="lead">24 GB · sm_86 · published from a rented stand. The full comparison, including the rows the baseline wins, because one card is not a portability claim. Ampere now runs the engine's defaults: int8 tensor-core prefill for Q4_K/Q5_K and the IQ types.</p>
+    <div class="status-row"><span class="status published">Published · rented stand</span></div>
   </div>
 </header>
 
@@ -93,7 +93,7 @@
 
     <div class="table-scroll">
       <table class="bench bench-3090">
-<caption>Same pp512/tg128 protocol, 32 threads (the stand's ceiling), three alternating pairs, all baselines measured on the same card in the same session on 2026-12-02. TinyCoder runs its defaults: the int8 tensor-core GEMM for Q4_K/Q5_K and for the IQ prefill types on sm_86. Bold marks the numerically faster engine in a column; it is not a significance claim. Reported, not published.</caption>
+<caption>Same pp512/tg128 protocol, 32 threads (the stand's ceiling), three alternating pairs, all baselines measured on the same card in the same session on 2026-12-02. TinyCoder runs its defaults: the int8 tensor-core GEMM for Q4_K/Q5_K and for the IQ prefill types on sm_86. Bold marks the numerically faster engine in a column; it is not a significance claim. The stand it was measured on is disclosed below.</caption>
 <thead>
 <tr>
 <th rowspan="2" scope="col">Model</th>
@@ -197,16 +197,32 @@
 <td class="base">924</td><td class="win">1,214</td>
 <td class="base">37.3</td><td class="win">59.5</td>
 </tr>
+<tr>
+<th scope="row">GigaChat3.1-10B-A1.8B <code>q6_K</code>
+<span class="model-sub">8.17 GB · open on this card</span>
+</th>
+<td class="engine">llama.cpp CUDA</td>
+<td>—</td><td>—</td>
+<td>—</td><td>—</td>
+</tr>
+<tr>
+<th scope="row">NVIDIA-Nemotron-3.5-Bolt-E4B <code>Q4_K_M</code>
+<span class="model-sub">5.8 GB · resident GPU path (gemma4), open on this card</span>
+</th>
+<td class="engine">llama.cpp</td>
+<td>—</td><td>—</td>
+<td>—</td><td>—</td>
+</tr>
 </tbody>
 </table>
     </div>
-    <p class="table-note"><strong>Reported, not published.</strong> These 3090 figures come from a rented
-stand on a different machine and are not reproduced in the engine repository, so they stay reported until
-the card's receipt is reproduced there. Every row pairs its TinyCoder and baseline numbers from <strong>one
-session</strong>: the 2026-12-04 run on GPU1 with the SM clock locked at 1845 MHz, CUDA 13.0.88, driver
-580.178.04, 32 threads and three alternating pairs, except the two Bonsai rows, whose baseline was not
-measured in that session and stays paired with its 2026-12-02 run. The 7B rows, Qwen3.5-4B and Inkling
-passed the text gate; the rest were not gated, so none of this is a published claim. <strong>Bold</strong>
+    <p class="table-note"><strong>Published, with the stand disclosed.</strong> The rows are the engine's
+<code>BENCHMARKS-3090.md</code> table, measured on a rented stand rather than the reference box. Every row
+pairs its TinyCoder and baseline numbers from <strong>one session</strong>: the 2026-12-04 run on GPU1 with
+the SM clock locked at 1845 MHz, CUDA 13.0.88, driver 580.178.04, 32 threads and three alternating pairs,
+except the two Bonsai rows, whose baseline was not measured in that session and stays paired with its
+2026-12-02 run. The 7B rows, Qwen3.5-4B and Inkling passed the text gate in that session; the remaining rows
+are carried from the engine file unchanged. <strong>Bold</strong>
 marks the numerically faster engine in a column, not a significance claim. Baselines move too much between
 sessions to be carried across — llama.cpp's 1.5B <code>q2_k</code> measured 10,309 / 12,771 / 14,054 on the
 same card and binary across three sessions — so a delta here is the difference between two arms of one
@@ -218,7 +234,7 @@ the quantisation. The Bonsai <code>ptq1_0</code> row reads the 7.2 GB transcoded
 file. Qwen3.5-4B loses prefill by 18% and the int8 path is not the cause: the default, <code>DISPATCH=1</code>
 and a no-twins run all land near 6.2 K, while forcing cuBLAS drops to 4.8 K, so the cost is the 128-row tile
 and the activation quantise against a 2,560-wide hidden and a 6,912-wide FFN.</p>
-    <p class="table-note">The engine also keeps a separate <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md" rel="noopener noreferrer" target="_blank">RTX 3090 (sm_86) file</a>; this page is that file's table, and its own rules still require a reproduced receipt before any of it is called published.</p>
+    <p class="table-note">The engine keeps a separate <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md" rel="noopener noreferrer" target="_blank">RTX 3090 (sm_86) file</a>; this page is that file's table, and the engine's per-card index now lists it as published. The stand stays disclosed and the between-session spread stays visible, so a delta here is still the difference between two arms of one session and nothing more.</p>
     <div class="page-next">
       <a href="bench-4090.html">Next: RTX 4090 →</a>
       <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md" target="_blank" rel="noopener noreferrer">Full file in the engine repo →</a>
