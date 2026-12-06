@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Benchmarks by GPU | TinyCoder</title>
-<meta name="description" content="TinyCoder benchmarks, one page per card: RTX 2080 Ti (published), RTX 3090 (reported), RTX 4090 (awaiting first session), RTX 5090 (two reported rows, not published).">
+<meta name="description" content="TinyCoder benchmarks, one page per card — eleven cards from the RTX 2080 Ti to the B300: 2080 Ti and 3090 published, 4090 and the datacenter cards templates, 5090 two reported rows.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -81,12 +81,13 @@
 <header class="page-head">
   <div class="wrap">
     <h1>One page per GPU</h1>
-    <p class="lead">Each card gets its own page and its own baseline, measured on that card in the same session. A row is only a result if the text gate, the native cubin and the physics check all pass.</p>
+    <p class="lead">Each card gets its own page and its own baseline, measured on that card in the same session. Eleven cards, consumer to datacenter. A row is only a result if the text gate, the native cubin and the physics check all pass.</p>
   </div>
 </header>
 
 <section class="section-tight">
   <div class="wrap">
+    <h2 class="sub-h" style="margin-top:8px">Consumer and workstation</h2>
     <div class="bench-grid">
       <a class="bench-card" href="bench-2080ti.html">
         <div class="status-row" style="margin:0"><span class="status published">Published</span></div>
@@ -99,7 +100,7 @@
       <a class="bench-card" href="bench-3090.html">
         <div class="status-row" style="margin:0"><span class="status published">Published · rented stand</span></div>
         <h3>RTX 3090</h3>
-        <div class="meta">24 GB · sm_86 · reported</div>
+        <div class="meta">24 GB · sm_86 · rented stand</div>
         <div class="headline"><div><b>924</b><span>pp512 · 27B EXL3</span></div><div><b>37.3</b><span>tg128 · 27B EXL3</span></div></div>
         <p>One rented 2026-12-02 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,539 pp512 and 7B <code>iq2_s</code> 4,821. Published from a rented stand, with the 2026-12-04 session disclosed on the page.</p>
         <span class="go">Open the table →</span>
@@ -122,6 +123,66 @@
       </a>
     </div>
 
+    <h2 class="sub-h" id="datacenter">Datacenter and pro</h2>
+    <div class="bench-grid">
+      <a class="bench-card" href="bench-t4.html">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Template</span></div>
+        <h3>T4</h3>
+        <div class="meta">16 GB · sm_75 · Turing datacenter</div>
+        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
+        <p>The reference 2080 Ti's compute capability in the datacenter Turing part: 40 SMs and 320 GB/s. No card run yet.</p>
+        <span class="go">Open the page →</span>
+      </a>
+      <a class="bench-card" href="bench-a100.html">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Template</span></div>
+        <h3>A100 · A800 · A30</h3>
+        <div class="meta">40/80 GB · sm_80 · Ampere datacenter</div>
+        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
+        <p>The first datacenter Ampere part, and the 164 KB of shared memory the occupancy model had wrong. Row list and rules fixed; cells wait for a session.</p>
+        <span class="go">Open the page →</span>
+      </a>
+      <a class="bench-card" href="bench-ampere-pro.html">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Template</span></div>
+        <h3>A10 · A10G · A16 · A2 · A40</h3>
+        <div class="meta">24–48 GB · sm_86 · PCIe inference</div>
+        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
+        <p>The RTX 3090's compute capability with 72–84 SMs and 200–696 GB/s. No card run yet.</p>
+        <span class="go">Open the page →</span>
+      </a>
+      <a class="bench-card" href="bench-l40s.html">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Template</span></div>
+        <h3>L40S · L40 · L20 · L4</h3>
+        <div class="meta">24–48 GB · sm_89 · Ada datacenter</div>
+        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
+        <p>The RTX 4090's compute capability in 24–48 GB Ada parts. No card run yet.</p>
+        <span class="go">Open the page →</span>
+      </a>
+      <a class="bench-card" href="bench-h100.html">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Template</span></div>
+        <h3>H100 · H200</h3>
+        <div class="meta">80–141 GB · sm_90 · Hopper</div>
+        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
+        <p>Hopper: the first generation the kernels have never run, only compiled and unit-tested. The receipt is how that changes.</p>
+        <span class="go">Open the page →</span>
+      </a>
+      <a class="bench-card" href="bench-b200.html">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Template</span></div>
+        <h3>B100 · B200 · GB200</h3>
+        <div class="meta">180–192 GB · sm_100 · Blackwell</div>
+        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
+        <p>The first Blackwell datacenter generation; <code>sm_100</code> needs CUDA ≥ 12.8. No card run yet.</p>
+        <span class="go">Open the page →</span>
+      </a>
+      <a class="bench-card" href="bench-b300.html">
+        <div class="status-row" style="margin:0"><span class="status awaiting">Template</span></div>
+        <h3>B300 · GB300</h3>
+        <div class="meta">288 GB · sm_103 · Blackwell Ultra</div>
+        <div class="headline"><div><b>—</b><span>pp512</span></div><div><b>—</b><span>tg128</span></div></div>
+        <p>Blackwell Ultra: <code>sm_103</code>, a compute capability shared with nothing else in the tree. No card run yet.</p>
+        <span class="go">Open the page →</span>
+      </a>
+    </div>
+
     <div class="measure">
 <h3 class="sub-h measure-h">How we measure</h3>
 <div class="measure-grid">
@@ -131,7 +192,7 @@
 </div>
 <div class="measure-item">
 <h3>Per card, same session</h3>
-<p>Each GPU gets its own page and its own baseline measured on that card in the same session. Numbers are never carried between cards. The 3090 page is reported from a rented stand until its receipt is reproduced; the 4090 page stays empty until its first session; the 5090 page carries two reported rows that are not published.</p>
+<p>Each GPU gets its own page and its own baseline measured on that card in the same session. Numbers are never carried between cards. The 2080 Ti and 3090 tables are published, the 3090 with its rented stand disclosed; the 4090 and the datacenter cards stay empty until their first session; the 5090 page carries two reported rows that are not published.</p>
 </div>
 <div class="measure-item">
 <h3>Text before speed</h3>
@@ -142,17 +203,21 @@
 <p>Benchmarks run serially. Two processes on one GPU contend for bandwidth and describe neither run.</p>
 </div>
 <div class="measure-item">
+<h3>Proof, not a summary</h3>
+<p><code>scripts/gpu_receipt.sh &lt;arch&gt;</code> refuses a binary without the card's cubin, runs the kernel self-test, the text gate and the parity probes, benches three times, and checks the implied bandwidth against the card's measured roof. <code>tinycoder_bench --print-caps</code> reports the device, its compute capability and the architectures the binary carries. A decode row above twice the roof exits 3.</p>
+</div>
+<div class="measure-item">
 <h3>Implausible is a bug</h3>
 <p>Before publication, implied TFLOPS and GB/s are checked against the card's peaks. A number above the hardware is skipped work, not a win.</p>
 </div>
 </div>
 </div>
 
-    <div class="notice" style="margin-top:26px">A number measured on another machine is <strong>reported</strong>, never published. The 3090 page keeps that distinction; the 4090 page has no row at all until its first receipt runs in the repository, and the 5090 page's two rows stay labelled reported until the missing gates close.</div>
+    <div class="notice" style="margin-top:26px">A number measured on another machine is <strong>reported</strong>, never published, unless the engine repository carries it as a published row with its session disclosed — which is where the 3090 table now stands. The 4090 page and the seven datacenter pages have no rows at all until their first receipt runs in the repository, and the 5090 page's two rows stay labelled reported until the missing gates close.</div>
 
     <div class="page-next">
       <a href="https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu" target="_blank" rel="noopener noreferrer">Per-card files in the engine repository →</a>
-      <a href="whats-new.html">What changed in 1.0.8 →</a>
+      <a href="whats-new.html">What changed in 1.0.10 →</a>
     </div>
   </div>
 </section>
