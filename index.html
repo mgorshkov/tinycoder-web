@@ -86,7 +86,7 @@
 
     <p class="hero-sub">
       Dequantisation, the int8 MMA GEMM, attention and the gated-delta-net kernels are all implemented in the tree.
-      Measured at <strong>725.8 tok/s</strong> prefill and <strong>29.83 tok/s</strong> decode on Qwen3.8-27B EXL3, on an
+      Measured at <strong>727.9 tok/s</strong> prefill and <strong>30.1 tok/s</strong> decode on Qwen3.8-27B EXL3, on an
       <strong>11 GB Turing card</strong> — and now compiled natively for Ada and Blackwell, including the
       <strong>RTX 4090 and 5090</strong>.
     </p>
@@ -195,16 +195,16 @@
         <div class="status-row" style="margin:0"><span class="status published">Published</span></div>
         <h3>RTX 2080 Ti</h3>
         <div class="meta">11 GB · sm_75 · reference box</div>
-        <div class="headline"><div><b>725.8</b><span>pp512 · 27B EXL3</span></div><div><b>29.83</b><span>tg128 · 27B EXL3</span></div></div>
-        <p>The published table: 11 configurations, text-gated, with the exllamav3 and llama.cpp baselines measured on the same card.</p>
+        <div class="headline"><div><b>727.9</b><span>pp512 · 27B EXL3</span></div><div><b>30.1</b><span>tg128 · 27B EXL3</span></div></div>
+        <p>The published table: 13 configurations, text-gated, with the exllamav3 and llama.cpp baselines measured on the same card.</p>
         <span class="go">Open the table →</span>
       </a>
       <a class="bench-card" href="bench-3090.html">
-        <div class="status-row" style="margin:0"><span class="status reported">Reported</span></div>
+        <div class="status-row" style="margin:0"><span class="status published">Published · rented stand</span></div>
         <h3>RTX 3090</h3>
         <div class="meta">24 GB · sm_86 · reported</div>
-        <div class="headline"><div><b>933</b><span>pp512 · 27B EXL3</span></div><div><b>37</b><span>tg128 · 27B EXL3</span></div></div>
-        <p>One rented 2026-12-02 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,540 pp512 and 7B <code>iq2_s</code> 4,823. Reported, not published, until the card's receipt is reproduced.</p>
+        <div class="headline"><div><b>924</b><span>pp512 · 27B EXL3</span></div><div><b>37.3</b><span>tg128 · 27B EXL3</span></div></div>
+        <p>One rented 2026-12-02 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,539 pp512 and 7B <code>iq2_s</code> 4,821. Published from a rented stand, with the session disclosed on the page.</p>
         <span class="go">Open the table →</span>
       </a>
       <a class="bench-card" href="bench-4090.html">
