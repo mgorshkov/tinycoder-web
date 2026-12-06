@@ -219,6 +219,26 @@
   <td class="win">30.1</td>
   <td class="base">23.7</td>
 </tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B-GGUF" target="_blank" rel="noopener noreferrer">GigaChat3.1-10B-A1.8B</a> <code>q6_K</code>
+    <span class="model-sub">8.17 GB · full offload (resident graph)</span>
+  </th>
+  <td class="engine">llama.cpp CUDA</td>
+  <td class="win">2,506.3</td>
+  <td class="base">2,491.0</td>
+  <td class="win">178.7</td>
+  <td class="base">174.5</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB" target="_blank" rel="noopener noreferrer">NVIDIA-Nemotron-3.5-Bolt-E4B</a> <code>Q4_K_M</code>
+    <span class="model-sub">5.8 GB · resident GPU path (gemma4)</span>
+  </th>
+  <td class="engine">llama.cpp CUDA</td>
+  <td class="base">3,002</td>
+  <td class="win">5,602.2</td>
+  <td class="base">94.0</td>
+  <td class="win">108.4</td>
+</tr>
 </tbody>
 </table>
     </div>
@@ -226,6 +246,7 @@
 The <strong>TinyCoder column was re-measured on 2026-12-03</strong> from a clean build (three runs per row,
 spread ≤1%; the 35B row is one run) — the baselines were not re-measured in that session and remain from the
 earlier interleaved runs, so the deltas are indicative rather than a same-session comparison.</p>
+    <p class="table-note"><strong>Nemotron-3.5-Bolt is not like-for-like in decode.</strong> Its <code>tg128</code> is measured at a 512-token context — the gemma4 path's per-block sliding-window/full attention and shared KV make context length part of the number — while llama-bench runs <code>-n 128</code> at a short context. Its prefill is int8-GEMM-bound rather than bandwidth-bound, which is why it trails the baseline there. GigaChat3.1 is the first <code>deepseek2</code> row: MLA attention with a 64-expert MoE, on the resident GPU graph.</p>
     <p class="table-note">The complete table — every configuration, including the rows where llama.cpp is faster and the one with no upstream baseline — lives in <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md" rel="noopener noreferrer" target="_blank">BENCHMARKS-2080TI.md in the engine repository</a>, under the same protocol.</p>
     <div class="format-card">
 <div>
@@ -241,7 +262,7 @@ earlier interleaved runs, so the deltas are indicative rather than a same-sessio
 </div>
 </div>
     <div class="note">
-<strong>EXL3 is not in this category.</strong> It is also a format llama.cpp does not load, but it does have a baseline — exllamav3 1.6.6 — and TinyCoder leads it on both columns: 725.8 / 29.83 against 716.8 / 23.67. Prefill is +1.3% and decode +26.0%, measured over interleaved pairs; the between-session spread on this row is about 3%, so the decode lead is far outside it. That is kept separate from an unmeasured capability.
+<strong>EXL3 is not in this category.</strong> It is also a format llama.cpp does not load, but it does have a baseline — exllamav3 1.6.6 — and TinyCoder leads it on both columns: 727.9 / 30.1 against 716.8 / 23.7. Prefill is +1.5% and decode +27.2%, measured over interleaved pairs; the between-session spread on this row is about 3%, so the decode lead is far outside it. That is kept separate from an unmeasured capability.
     </div>
     <div class="page-next">
       <a href="bench-3090.html">Next: RTX 3090 →</a>
