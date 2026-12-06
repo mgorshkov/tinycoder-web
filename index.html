@@ -87,8 +87,8 @@
     <p class="hero-sub">
       Dequantisation, the int8 MMA GEMM, attention and the gated-delta-net kernels are all implemented in the tree.
       Measured at <strong>727.9 tok/s</strong> prefill and <strong>30.1 tok/s</strong> decode on Qwen3.8-27B EXL3, on an
-      <strong>11 GB Turing card</strong> — and now compiled natively from Ada and Blackwell up to the datacenter cards — the
-      <strong>RTX 4090 and 5090</strong>, the <strong>T4</strong> through <strong>B300</strong>, and Rubin build-ready.
+      <strong>11 GB Turing card</strong> — and now compiled natively from Turing through the datacenter Blackwells — the
+      <strong>T4</strong> through <strong>B300</strong> and the <strong>GB10</strong>, with Rubin build-ready.
     </p>
 
     <div class="cta-row">
@@ -116,7 +116,7 @@
     <div class="section-head">
       <div class="kicker">New · 1.0.10</div>
       <h2>Datacenter, pro and consumer on one engine</h2>
-      <p>Native code now spans <code>sm_75</code> to <code>sm_121</code> — the T4 through the B300 — and a receipt turns "supported" into evidence. The two new model families are explained in <a href="whats-new.html">What's new</a>.</p>
+      <p>Native code now spans <code>sm_75</code> to <code>sm_121</code> — the T4 through the B300 and the GB10 — and a receipt turns "supported" into evidence. The two new model families are explained in <a href="whats-new.html">What's new</a>.</p>
     </div>
 
     <div class="grid">
@@ -210,9 +210,9 @@
       <a class="bench-card" href="bench-3090.html">
         <div class="status-row" style="margin:0"><span class="status published">Published · rented stand</span></div>
         <h3>RTX 3090</h3>
-        <div class="meta">24 GB · sm_86 · reported</div>
+        <div class="meta">24 GB · sm_86 · rented stand</div>
         <div class="headline"><div><b>924</b><span>pp512 · 27B EXL3</span></div><div><b>37.3</b><span>tg128 · 27B EXL3</span></div></div>
-        <p>One rented 2026-12-02 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,539 pp512 and 7B <code>iq2_s</code> 4,821. Published from a rented stand, with the session disclosed on the page.</p>
+        <p>One rented 2026-12-04 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,539 pp512 and 7B <code>iq2_s</code> 4,821. Published from a rented stand, with the session disclosed on the page.</p>
         <span class="go">Open the table →</span>
       </a>
       <a class="bench-card" href="bench-4090.html">

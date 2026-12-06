@@ -30,7 +30,7 @@ on local assets.
 | `whats-new.html` | The 1.0.10 changes: native datacenter targets from the T4 to the B300, the `gpu_receipt.sh` evidence script, GigaChat3.1 and Nemotron-3.5-Bolt, eleven card pages. |
 | `benchmarks.html` | Benchmark hub: eleven cards in consumer and datacenter groups, the measurement method and the publication rules. |
 | `bench-2080ti.html` | The published RTX 2080 Ti table, 13 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
-| `bench-3090.html` | The RTX 3090 table from the 2026-12-02 rented session, **published** with the rent advertised on the page. |
+| `bench-3090.html` | The RTX 3090 table from the 2026-12-04 rented session, **published** with the rent advertised on the page. |
 | `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
 | `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context, publication rules, and **two reported rows, not published**. |
 | `bench-t4.html` | T4 (sm_75) specifications, publication rules and receipt; **no rows** until a session on the card. |
@@ -109,8 +109,8 @@ the bottom of each page:
 
 - <https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu> — indexed by
   [`benchmarks/gpu/README.md`](https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/README.md),
-  which also names the two supported-but-pageless parts (RTX PRO 6000 and GB10) and the unsupported ones
-  (V100, Pascal).
+  which also names Rubin as build-ready, while the engine README's GPU table carries the other page-less parts
+  (RTX PRO 6000, GB10, Orin) and the unsupported ones (V100, Pascal).
 
 Before adding a **published** row to a page: run `scripts/text_gate.sh` on the checkpoint, confirm the binary
 carries the card's native cubin (the receipt's `cuobjdump` check), run three interleaved runs with the

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Engine — kernels, EXL3 and native GPU support | TinyCoder</title>
-<meta name="description" content="Every kernel in the tree: GGUF and EXL3 dequantisation, the int8 stream-K MMA GEMM, warp flash attention, gated-delta-net recurrence, and native SASS for sm_75 through sm_120.">
+<meta name="description" content="Every kernel in the tree: GGUF and EXL3 dequantisation, the int8 stream-K MMA GEMM, warp flash attention, gated-delta-net recurrence, and native SASS for sm_75 through sm_121.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -167,7 +167,7 @@
 <div class="wrap">
 <div class="section-head">
 <div class="kicker">Native SASS</div>
-<h2>Eleven cards, one engine</h2>
+<h2>Eleven card pages, one engine</h2>
 <p>Compute capability is compiled, not assumed. The build targets the card it runs on, and a binary without the device's code says so before any weights are uploaded — the kernel self-test is the first thing that runs.</p>
 </div>
 <div class="table-scroll">

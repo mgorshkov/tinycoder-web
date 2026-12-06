@@ -81,7 +81,7 @@
 <header class="page-head">
   <div class="wrap">
     <h1>One page per GPU</h1>
-    <p class="lead">Each card gets its own page and its own baseline, measured on that card in the same session. Eleven cards, consumer to datacenter. A row is only a result if the text gate, the native cubin and the physics check all pass.</p>
+    <p class="lead">Each card gets its own page and its own baseline, measured on that card in the same session. Eleven cards, consumer to datacenter — plus the RTX PRO 6000, GB10 and Orin, which have no page yet, and Rubin build-ready. A row is only a result if the text gate, the native cubin and the physics check all pass.</p>
   </div>
 </header>
 
@@ -102,7 +102,7 @@
         <h3>RTX 3090</h3>
         <div class="meta">24 GB · sm_86 · rented stand</div>
         <div class="headline"><div><b>924</b><span>pp512 · 27B EXL3</span></div><div><b>37.3</b><span>tg128 · 27B EXL3</span></div></div>
-        <p>One rented 2026-12-02 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,539 pp512 and 7B <code>iq2_s</code> 4,821. Published from a rented stand, with the 2026-12-04 session disclosed on the page.</p>
+        <p>One rented 2026-12-04 session with llama.cpp, the Prism fork and exllamav3. Ampere now runs int8 prefill by default: 7B <code>iq3_xxs</code> 5,539 pp512 and 7B <code>iq2_s</code> 4,821. Published from a rented stand, with the 2026-12-04 session disclosed on the page.</p>
         <span class="go">Open the table →</span>
       </a>
       <a class="bench-card" href="bench-4090.html">
@@ -213,7 +213,7 @@
 </div>
 </div>
 
-    <div class="notice" style="margin-top:26px">A number measured on another machine is <strong>reported</strong>, never published, unless the engine repository carries it as a published row with its session disclosed — which is where the 3090 table now stands. The 4090 page and the seven datacenter pages have no rows at all until their first receipt runs in the repository, and the 5090 page's two rows stay labelled reported until the missing gates close.</div>
+    <div class="notice" style="margin-top:26px">A number measured on another machine is <strong>reported</strong>, never published — that is the per-card rule. The 3090 table is published because the engine's per-card index carries it as published, with the rented stand and the session disclosed on its page. The 4090 page and the seven datacenter pages have no rows at all until their first receipt runs in the repository, and the 5090 page's two rows stay labelled reported until the missing gates close.</div>
 
     <div class="page-next">
       <a href="https://github.com/mgorshkov/tinycoder-inference/tree/main/benchmarks/gpu" target="_blank" rel="noopener noreferrer">Per-card files in the engine repository →</a>

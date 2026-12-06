@@ -194,8 +194,8 @@
     <span class="model-sub">34.4 GB · hybrid (Q8_0 experts in RAM; per-layer CPU/GPU split)</span>
   </th>
   <td class="engine">llama.cpp <code>-ncmoe 99</code></td>
-  <td class="base">140.5</td>
-  <td class="win">140.5</td>
+  <td>140.5</td>
+  <td>140.5</td>
   <td class="win">22.5</td>
   <td class="base">21.9</td>
 </tr>
@@ -253,11 +253,11 @@ earlier interleaved runs, so the deltas are indicative rather than a same-sessio
 <div class="kicker">Format breadth</div>
 <h3>Formats the other engines can't run</h3>
 <p>Prism's <strong>Ternary-Bonsai-2-27B</strong> <code>pq2_0</code> checkpoint — a 6.7 GB ternary model — runs fully offloaded on the same 11 GB card.</p>
-<p class="muted">Upstream llama.cpp has no loader for the <code>pq2_0</code> ternary format, so there is no upstream baseline. The comparable run is Prism's own llama.cpp fork, which does load it: 880.7 tok/s pp512 and 50.56 tok/s tg128, against TinyCoder's 880.0 and 54.36 — three alternating interleaved pairs, means reported.</p>
+<p class="muted">Upstream llama.cpp has no loader for the <code>pq2_0</code> ternary format, so there is no upstream baseline. The comparable run is Prism's own llama.cpp fork, which does load it: 880.7 tok/s pp512 and 50.56 tok/s tg128, against TinyCoder's 879.7 and 54.30 — three alternating interleaved pairs, means reported.</p>
 </div>
 <div class="format-stats">
-<div class="fs"><span class="num">880.0</span><span class="unit">tok/s pp512</span></div>
-<div class="fs"><span class="num">54.36</span><span class="unit">tok/s tg128</span></div>
+<div class="fs"><span class="num">879.7</span><span class="unit">tok/s pp512</span></div>
+<div class="fs"><span class="num">54.30</span><span class="unit">tok/s tg128</span></div>
 <div class="fs"><span class="num">6.7 GB</span><span class="unit">checkpoint</span></div>
 </div>
 </div>
