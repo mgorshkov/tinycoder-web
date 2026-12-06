@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>H100 · H200 · H800 · H20 · GH200 benchmarks | TinyCoder</title>
+<meta name="description" content="TinyCoder H100/H200 (sm_90) benchmark page: card specifications and publication rules. No published rows yet; the first generation the kernels have never run.">
+<link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="media/icon-color-180.png">
+<script>
+  (function () {
+    var key = "tc-theme";
+    try { if (localStorage.getItem(key) === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg"></div>
+<div class="grid-overlay"></div>
+<div class="aurora"></div>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="media/tinycoder.jpg" alt="TinyCoder logo" width="38" height="38">
+      <span>Tiny<b>Coder</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+    </div>
+    <details class="nav-more">
+      <summary>Menu</summary>
+      <div class="nav-more-panel">
+        <a href="index.html">Home</a>
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      </div>
+    </details>
+    <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <span class="theme">
+      <input class="theme-toggle" type="checkbox" id="theme-toggle" role="switch" aria-label="Dark theme">
+      <label class="theme-switch" for="theme-toggle" aria-hidden="true">
+        <span class="knob">
+          <svg class="theme-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.7v2.1M12 20.2v2.1M1.7 12h2.1M20.2 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M19.2 4.8l-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg>
+          <svg class="theme-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.8A8.8 8.8 0 0 1 9.2 3.5a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </span>
+      </label>
+    </span>
+<script>
+  (function () {
+    var box = document.getElementById("theme-toggle"), root = document.documentElement, key = "tc-theme";
+    if (!box) return;
+    box.checked = root.getAttribute("data-theme") === "dark";
+    box.addEventListener("change", function () {
+      if (box.checked) root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      try { localStorage.setItem(key, box.checked ? "dark" : "light"); } catch (e) {}
+    });
+  })();
+</script>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back-link" href="benchmarks.html">← All benchmarks</a>
+    <h1>H100 · H200 · H800 · H20 · GH200</h1>
+    <p class="lead">80–141 GB · sm_90 · Hopper — the first generation where the tree's kernels have never been run, only compiled and unit-tested.</p>
+    <div class="status-row"><span class="status awaiting">Awaiting first published session</span></div>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="spec-grid"><div class="spec"><span class="num">80–141 GB</span><span class="unit">HBM3 / HBM3e</span></div><div class="spec"><span class="num">3,350–4,800 GB/s</span><span class="unit">nominal memory</span></div><div class="spec"><span class="num">132</span><span class="unit">SMs (SXM)</span></div><div class="spec"><span class="num">sm_90</span><span class="unit">native SASS</span></div><div class="spec"><span class="num">64</span><span class="unit">warps / SM</span></div><div class="spec"><span class="num">227 KB</span><span class="unit">shared / block, opt-in</span></div><div class="spec"><span class="num">m16n8k32</span><span class="unit">int8 MMA</span></div><div class="spec"><span class="num">GH100</span><span class="unit">GPU die</span></div></div>
+
+    <div class="notice"><strong>No published rows yet — deliberately.</strong> This page carries the card's specifications and the rules a row must satisfy. sm_90 is Hopper: the code path compiles for it, the kernel self-test is the first thing that proves whether the card executes it, and this page stays empty until a session on the card runs the receipt. There are no estimates here.</div>
+
+    <h2 class="sub-h" style="margin-top:34px">What a row must satisfy</h2>
+    <ol class="rule-list">
+      <li><strong>The text gate passes</strong> on the same tree and checkpoint. A skipped question counts as a failure.</li>
+      <li><strong>The binary carries this card's native cubin</strong>, checked with the toolkit's <code>cuobjdump</code> — not a PTX-JIT path.</li>
+      <li><strong>The physics check passes</strong>: implied decode GB/s and prefill TFLOPS must sit under the card's measured roofs.</li>
+      <li><strong>Three serial interleaved runs</strong> with the baseline, clocks and spread recorded.</li>
+      <li><strong>No silent fallback</strong>: <code>compute path: GPU</code>, and the resolved kernel per projection recorded.</li>
+      <li><strong>Toolkit and driver recorded</strong>, and the kernel self-test passed.</li>
+    </ol>
+
+    <h2 class="sub-h" style="margin-top:34px">Produce the page</h2>
+    <p>Build for this card's architecture, then run the card receipt. <code>tinycoder_bench --print-caps</code> names the device, the compute capability, the SMs and the architectures the binary carries; the receipt writes the artefacts instead of asking anyone to trust a summary.</p>
+    <div class="code">
+      <div class="code-head"><span>shell</span><span>Hopper · sm_90</span></div>
+<pre><code>./scripts/build.sh
+
+scripts/gpu_receipt.sh 90</code></pre>
+    </div>
+
+    <div class="page-next">
+      <a href="bench-b200.html">Next: B200 · GB200 →</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-H100.md" target="_blank" rel="noopener noreferrer">Full file in the engine repo →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">
+      <img src="media/tinycoder.jpg" alt="" width="26" height="26">
+      <span>Tiny<b>Coder</b></span>
+    </div>
+    <div class="foot-links">
+      <a href="engine.html">Engine</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
+      <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="LICENSE.html">MIT License</a>
+    </div>
+    <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>
+    <p>Static HTML. No trackers, no external requests — every page works offline.</p>
+  </div>
+</footer>
+
+</body>
+</html>
