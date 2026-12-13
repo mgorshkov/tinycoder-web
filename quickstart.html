@@ -32,6 +32,8 @@
     </a>
     <div class="nav-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html">What's new</a>
@@ -41,11 +43,13 @@
       <summary>Menu</summary>
       <div class="nav-more-panel">
         <a href="index.html">Home</a>
-      <a href="engine.html">Engine</a>
-      <a href="api.html">API</a>
-      <a href="benchmarks.html">Benchmarks</a>
-      <a href="whats-new.html">What's new</a>
-      <a href="quickstart.html" aria-current="page">Quick start</a>
+        <a href="engine.html">Engine</a>
+        <a href="models.html">Models</a>
+        <a href="cards.html">Cards</a>
+        <a href="api.html">API</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="quickstart.html" aria-current="page">Quick start</a>
       </div>
     </details>
     <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -101,7 +105,7 @@ cd tinycoder-inference
 ./scripts/build.sh --arch='75;89;120'</code></pre>
     </div>
 
-    <p>On any supported box, <code>build.sh</code> detects the visible GPU and adds its architecture to the portable default list, so a 4090, a 5090 or an H100 gets native SASS instead of depending on PTX JIT. <code>--arch=datacenter</code> targets H100 / B200 / B300; the toolkit floors are CUDA ≥ 12.8 for <code>sm_100</code> and <code>sm_120</code>, and ≥ 12.9 for <code>sm_103</code>.</p>
+    <p>On any supported box, <code>build.sh</code> detects the visible GPU and adds its architecture to the portable default list, so a 4090, a 5090 or an H100 gets native SASS instead of depending on PTX JIT. <code>--arch=datacenter</code> targets H100 / B200 / B300 / RTX PRO 6000; the toolkit floors are CUDA ≥ 12.8 for <code>sm_100</code> and <code>sm_120</code>, and ≥ 12.9 for <code>sm_103</code>.</p>
 
     <div class="notice"><strong>If the build has no code for your card</strong>, the engine now says so at upload time: a kernel self-test runs before any weights are transferred, and the message names the device, driver, runtime and architectures. A CUDA build may still fall back to the CPU — but it will say <code>compute path: CPU</code>, and <code>tinycoder_bench --gpu</code> refuses to print CPU numbers.</div>
 
@@ -139,7 +143,7 @@ TINYCODER_MODEL_PATH=/path/to/model.gguf \
     </div>
 
     <h2 class="sub-h" style="margin-top:34px">Formats and models</h2>
-    <p><strong>GGUF v3</strong> — K-quants (Q2_K to Q6_K), Q5_0/Q5_1/Q8_0, the IQ series, NVFP4/Q2_0 and Prism <code>pq2_0</code> ternary. <strong>EXL3</strong> — exllamav3's trellis format, loaded directly from a Hugging Face checkpoint directory. Supported model families include Qwen2.5, Qwen3.5/3.6/3.8 (dense and MoE), Ornith, Gemma 4, Inkling-2-Mini and Prism Ternary-Bonsai.</p>
+    <p><strong>GGUF v3</strong> — K-quants (Q2_K to Q6_K), Q5_0/Q5_1/Q8_0, the IQ series, NVFP4/Q2_0 and Prism <code>pq2_0</code> ternary. <strong>EXL3</strong> — exllamav3's trellis format, loaded directly from a Hugging Face checkpoint directory. Supported model families include Qwen2.5, Qwen3.5/3.6/3.8 (dense and MoE), Qwen4-35B-A3B, Ornith, Gemma 4, GigaChat3.1, Inkling-2-Mini, GLM-5.3-Flash (CPU path) and Prism Ternary-Bonsai. Each family and the exact checkpoint files are on <a href="models.html">Models</a>.</p>
 
     <div class="page-next">
       <a href="engine.html">How the kernels work →</a>
@@ -158,6 +162,8 @@ TINYCODER_MODEL_PATH=/path/to/model.gguf \
     </div>
     <div class="foot-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html">What's new</a>

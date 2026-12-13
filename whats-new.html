@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>What's new in TinyCoder 1.0.10</title>
-<meta name="description" content="TinyCoder 1.0.10: native datacenter targets from the T4 to the B300, the gpu_receipt evidence script, GigaChat3.1 and Nemotron-3.5-Bolt, and eleven per-card benchmark pages.">
+<title>What's new in TinyCoder 1.0.12</title>
+<meta name="description" content="TinyCoder 1.0.11 and 1.0.12: text support for GLM-5.3-Flash on the CPU, Qwen4-35B-A3B on a split GGUF, a Contributing section, and a twelfth benchmark page for the RTX 5060.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -32,6 +32,8 @@
     </a>
     <div class="nav-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html" aria-current="page">What's new</a>
@@ -41,11 +43,13 @@
       <summary>Menu</summary>
       <div class="nav-more-panel">
         <a href="index.html">Home</a>
-      <a href="engine.html">Engine</a>
-      <a href="api.html">API</a>
-      <a href="benchmarks.html">Benchmarks</a>
-      <a href="whats-new.html" aria-current="page">What's new</a>
-      <a href="quickstart.html">Quick start</a>
+        <a href="engine.html">Engine</a>
+        <a href="models.html">Models</a>
+        <a href="cards.html">Cards</a>
+        <a href="api.html">API</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="whats-new.html" aria-current="page">What's new</a>
+        <a href="quickstart.html">Quick start</a>
       </div>
     </details>
     <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -81,9 +85,9 @@
 <header class="page-head">
   <div class="wrap">
     <div class="kicker">Release</div>
-    <h1>What's new in 1.0.10</h1>
-    <p class="lead">Native code from Turing through the datacenter Blackwells, with Rubin build-ready, a receipt that turns "supported" into evidence, and two model families the engine did not run before: GigaChat3.1 and Nemotron-3.5-Bolt.</p>
-    <div class="status-row"><span class="status version">Version 1.0.10</span><span class="status published">Verified on RTX 2080 Ti</span></div>
+    <h1>What's new in 1.0.12</h1>
+    <p class="lead">Text support for a 320B-A18B model on the CPU, a 30 GB mixture-of-experts checkpoint running on an 11 GB card from a two-part file, and a twelfth card page. The datacenter targets, the receipt script and the fail-loud GPU path from 1.0.10 are unchanged.</p>
+    <div class="status-row"><span class="status version">Version 1.0.12</span><span class="status published">Rows published on RTX 2080 Ti and RTX 3090</span></div>
   </div>
 </header>
 
@@ -92,43 +96,47 @@
     <div class="updates">
 
       <article class="update">
-        <div class="kicker">GPU support</div>
-        <h2>The datacenter cards are native targets</h2>
-        <p>The build now emits native SASS from <code>sm_75</code> to <code>sm_121</code>: the T4, A100/A800/A30, A10/A10G/A16/A2/A40, L4/L20/L40/L40S, H100/H200/H800/H20/GH200, B100/B200/GB200, B300/GB300, the RTX PRO 6000 and the GB10 — with Rubin build-ready behind a CUDA 13.4+ toolkit.</p>
-        <ul>
-          <li><code>./scripts/build.sh</code> adds the GPU it is building on; <code>--arch=datacenter</code> targets H100 / B200 / B300 / RTX PRO 6000.</li>
-          <li>Toolkit floors: <code>sm_100</code> and <code>sm_120</code> need CUDA ≥ 12.8, <code>sm_103</code> ≥ 12.9 and Rubin's <code>sm_107</code> ≥ 13.4. A target the installed toolkit cannot produce is dropped, naming the toolkit that could.</li>
-          <li>The unsupported parts are named as plainly: the minimum is <code>sm_75</code>, so V100 is out, and CUDA 13 removed offline compilation for Pascal.</li>
-        </ul>
-        <a class="text-link" href="engine.html#gpus">The support matrix →</a>
-      </article>
-
-      <article class="update" id="issue-16">
-        <div class="kicker">Evidence</div>
-        <h2>A receipt, not a claim</h2>
-        <p>1.0.8 made a dead GPU path impossible to mistake for a fast one: a kernel self-test launches before any weights are uploaded, and a fatal launch error is latched for the whole process. 1.0.10 adds the script that writes the evidence down, for any card the binary carries.</p>
-        <div class="callout">
-          <h3>What <code>scripts/gpu_receipt.sh</code> does</h3>
-          <p>It refuses a binary that does not carry the card's cubin (checked with the toolkit's <code>cuobjdump</code>), audits the static kernel budgets, runs the kernel self-test, all four parity probes and the text gate, benches each gated row three times, and checks the implied decode GB/s and prefill TFLOPS against the card's own measured roofs.</p>
-          <p><code>tinycoder_bench --print-caps</code> answers "which card is this binary on" in one line — device, compute capability, SMs, driver, runtime, the architectures it carries, the memory roof and the int8 ceiling. A decode row more than twice above the roof exits <code>3</code>: that is the signature of a forward that skipped work, and no scripted session can record it as a result.</p>
-        </div>
-        <a class="text-link" href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/README.md" target="_blank" rel="noopener noreferrer">The per-card rules →</a>
+        <div class="kicker">Models · 1.0.11</div>
+        <h2>GLM-5.3-Flash answers, on the CPU</h2>
+        <p><strong>GLM-5.3-Flash</strong> (<code>glm5-next</code>) is a 320B-parameter model with 18B active parameters: 45 text blocks, a mix of linear and sparse attention, and a 288-expert MoE. The engine now loads it through <code>Model::load</code> and <code>Model::generate</code>, and its text gate passes — it answers "Paris".</p>
+        <p>It is a <strong>CPU path only</strong> today. The engine has no CUDA kernels for this model's linear-attention, sparse-indexer and hyper-connection layers, so the 101.8 GB checkpoint has no GPU row, and none is estimated. On the reference 2× Xeon E5-2686 v4, with a 16-token prompt and one decoded token, it measures 1.03 tok/s prefill and 0.46 tok/s decode against llama.cpp's CPU path at 2.17 / 0.72: it runs, and it is slower than the reference.</p>
+        <p>Its limits are stated with it: the context is effectively 2048 tokens, because the sparse indexer that selects which keys to attend to is not implemented, and the model's multi-token-prediction block and vision tower are ignored.</p>
+        <a class="text-link" href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/cpu/BENCHMARKS-2X-XEON-E5-2686-V4.md" target="_blank" rel="noopener noreferrer">The CPU benchmark file →</a>
       </article>
 
       <article class="update">
-        <div class="kicker">Models · 1.0.9 and 1.0.10</div>
-        <h2>Two architectures the engine did not run before</h2>
-        <p><strong>GigaChat3.1-10B-A1.8B</strong> is the first <code>deepseek2</code> checkpoint the engine loads: MLA attention with a 64-expert MoE, a persistent device KV cache and a resident GPU graph. It passes the text gate, and on the 2080 Ti it measures 2,506.3 tok/s pp512 and 178.7 tok/s tg128 against llama.cpp CUDA at 2,491.0 / 174.5.</p>
-        <p><strong>NVIDIA Nemotron-3.5-Bolt-E4B</strong> is the hardest <code>gemma4</code> shape yet — per-layer input embeddings, per-block sliding-window/full attention, shared-KV blocks and per-layer head widths. On the same card it measures 3,002 / 94.0 against llama.cpp's 5,602.2 / 108.4; its decode runs at a 512-token context while llama-bench runs short, so that column is not like-for-like.</p>
-        <p>Two smaller entries from 1.0.9: <strong>Inkling-2-Mini</strong>'s GPU path is now the default (1,201.7 / 48.0 on the 2080 Ti, +36% prefill over llama.cpp's 883.6; <code>TINYCODER_INKLING_GPU=0</code> forces the CPU path), and <strong>Qwen3.5-4B</strong> joined the table.</p>
+        <div class="kicker">Models · 1.0.12</div>
+        <h2>Qwen4-35B-A3B runs from a split file on an 11 GB card</h2>
+        <p><strong>Qwen4-35B-A3B</strong> (<code>qwen4exp</code>) is a 41-block hybrid of gated-delta-net and full-attention blocks with a 256-expert top-8 MoE in every block. Its checkpoint ships as a <strong>two-part split GGUF</strong> — 29.8 GB, with the second part holding an 11.5 GB embedding table — and the loader reads both parts.</p>
+        <p>The GPU path is <strong>hybrid and streamed</strong>: whole matrices stay resident on the card within a 7 GiB budget, and the routed experts' rows are staged through pinned memory as each layer needs them. That is what lets a 30 GB checkpoint use an 11 GB card. On the RTX 2080 Ti it measures <strong>43.8 tok/s</strong> prefill and <strong>5.2 tok/s</strong> decode against llama.cpp at 35.76 / 4.27, with the text gate passing.</p>
+        <p>The same checkpoint was reached in steps: prefill went from 4.2 to 13.0 when the experts were batched a layer at a time, to 25.2 when the recurrent kernels moved onto the CPU thread pool, and to 43.8 when the dense front projections were batched across the prompt. Prefill there is now ahead of the baseline; decode is limited by PCIe, because the expert slices still cross it every token.</p>
         <a class="text-link" href="bench-2080ti.html">The 2080 Ti table →</a>
       </article>
 
       <article class="update">
+        <div class="kicker">Engine · 1.0.12</div>
+        <h2>A failed graph capture no longer loses a token</h2>
+        <p>When the CUDA graph for a decode step could not be instantiated, the step left the key/value row for that token unwritten. The engine now runs the decode token eagerly in that case, so a failed capture costs speed and not correctness. The CPU path also gained a split SIMD implementation and prefill work on the gate and up projections.</p>
+        <p>The engine README has a <strong>Contributing</strong> section. It welcomes pull requests, including ones written with a coding agent, and asks for two things above all: a change to a compute path must be tested, not merely compiled, and it must never make a published benchmark row slower.</p>
+        <a class="text-link" href="https://github.com/mgorshkov/tinycoder-inference#contributing" target="_blank" rel="noopener noreferrer">Contributing, in the engine README →</a>
+      </article>
+
+      <article class="update">
         <div class="kicker">Benchmarks</div>
-        <h2>Eleven cards, one page each</h2>
-        <p>The hub is now eleven pages in two groups. The 2080 Ti table publishes 13 configurations — GigaChat3.1 and Nemotron-3.5-Bolt are new rows. The 3090 table is published from a rented stand, with the stand disclosed and the between-session spread kept visible. The 4090 and the seven datacenter pages carry specs, rules and the receipt command, and no numbers until a session runs on the card. The 5090 keeps its two reported rows, still labelled reported.</p>
+        <h2>Twelve cards, one page each</h2>
+        <p>The <strong>RTX 5060 (8 GB)</strong> has its own page, with four rows reported from one session on 2026-12-13. Three are full offload — Qwen2.5-Coder-1.5B in two quants and Qwen2.5-Coder-7B — and pass their text gate and parity probes. They are <strong>reported, not published</strong>: no baseline engine was run on the card, and one unit test of the suite fails on it. The page names both gaps.</p>
+        <p>The <strong>2080 Ti</strong> table now publishes 14 configurations, with Qwen4-35B-A3B as the newest row. The <strong>3090</strong> table was re-measured by a reporter and gained GigaChat3.1, Nemotron-3.5-Bolt and Qwen4-35B-A3B rows; its GigaChat3.1 row is behind llama.cpp on both columns on that card, and the page says so along with the caveats on its baselines. The RTX 5060 rows and the 3090 table's current GigaChat3.1 and Qwen4-35B-A3B rows reached the engine's main branch after the 1.0.12 tag; the 5060 page names the engine tree its rows were measured on.</p>
         <a class="text-link" href="benchmarks.html">Benchmarks by GPU →</a>
+      </article>
+
+      <article class="update" id="receipt">
+        <div class="kicker">Earlier releases · unchanged</div>
+        <h2>What 1.0.8 to 1.0.10 added</h2>
+        <p>The build emits native SASS from <code>sm_75</code> to <code>sm_121</code>, from the T4 through the B300 and the GB10, with Rubin build-ready behind a CUDA 13.4+ toolkit. The minimum is <code>sm_75</code>, so V100 is out, and CUDA 13 removed offline compilation for Pascal.</p>
+        <p><code>scripts/gpu_receipt.sh &lt;arch&gt;</code> refuses a binary without the card's cubin, runs the kernel self-test, the parity probes and the text gate, benches three times, and checks the implied bandwidth and TFLOPS against the card's measured roof. A decode row more than twice above the roof is treated as skipped work, not as a result.</p>
+        <p><strong>Issue #16 is why the GPU path fails loudly.</strong> An RTX 5090 once reported 2,184 tok/s on a 15.7 GB checkpoint — about 19 times its memory roof — while no kernel ran. Since 1.0.8 a kernel self-test launches before any weights are uploaded, and a fatal launch error is latched for the whole process, so a dead GPU path becomes a reported CPU fallback rather than a fast but empty result.</p>
+        <p>Two model families from 1.0.9 and 1.0.10 stay in the tables. <strong>GigaChat3.1-10B-A1.8B</strong> is the first <code>deepseek2</code> checkpoint the engine loads: MLA attention with a 64-expert MoE. <strong>NVIDIA Nemotron-3.5-Bolt-E4B</strong> is the hardest <code>gemma4</code> shape yet, with per-layer inputs, sliding-window/full attention and shared-KV blocks. Both have measured rows on the 2080 Ti and the 3090.</p>
+        <a class="text-link" href="engine.html#gpus">The support matrix →</a>
       </article>
 
       <article class="update">
@@ -164,6 +172,8 @@ scripts/gpu_receipt.sh 103</code></pre>
     </div>
     <div class="foot-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html">What's new</a>

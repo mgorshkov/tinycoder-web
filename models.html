@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Models | TinyCoder</title>
+<meta name="description" content="Every model family TinyCoder loads: Qwen2.5, Qwen3.5 to Qwen3.8, Qwen4-35B-A3B, Ornith, Gemma 4, GigaChat3.1, Inkling-2-Mini, Prism Ternary-Bonsai and GLM-5.3-Flash, in GGUF and EXL3.">
+<link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="media/icon-color-180.png">
+<script>
+  (function () {
+    var key = "tc-theme";
+    try { if (localStorage.getItem(key) === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg"></div>
+<div class="grid-overlay"></div>
+<div class="aurora"></div>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="media/tinycoder.jpg" alt="TinyCoder logo" width="38" height="38">
+      <span>Tiny<b>Coder</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="engine.html">Engine</a>
+      <a href="models.html" aria-current="page">Models</a>
+      <a href="cards.html">Cards</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+    </div>
+    <details class="nav-more">
+      <summary>Menu</summary>
+      <div class="nav-more-panel">
+        <a href="index.html">Home</a>
+        <a href="engine.html">Engine</a>
+        <a href="models.html" aria-current="page">Models</a>
+        <a href="cards.html">Cards</a>
+        <a href="api.html">API</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="quickstart.html">Quick start</a>
+      </div>
+    </details>
+    <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <span class="theme">
+      <input class="theme-toggle" type="checkbox" id="theme-toggle" role="switch" aria-label="Dark theme">
+      <label class="theme-switch" for="theme-toggle" aria-hidden="true">
+        <span class="knob">
+          <svg class="theme-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.7v2.1M12 20.2v2.1M1.7 12h2.1M20.2 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M19.2 4.8l-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg>
+          <svg class="theme-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.8A8.8 8.8 0 0 1 9.2 3.5a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </span>
+      </label>
+    </span>
+<script>
+  (function () {
+    var box = document.getElementById("theme-toggle"), root = document.documentElement, key = "tc-theme";
+    if (!box) return;
+    box.checked = root.getAttribute("data-theme") === "dark";
+    box.addEventListener("change", function () {
+      if (box.checked) root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      try { localStorage.setItem(key, box.checked ? "dark" : "light"); } catch (e) {}
+    });
+  })();
+</script>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>Models</h1>
+    <p class="lead">Every model family the engine loads, the two checkpoint formats it reads, and the exact files behind the published benchmark rows. All of them run through the same kernels, KV cache and offload path.</p>
+    <div class="status-row"><span class="status published">GGUF v3</span><span class="status version">EXL3</span></div>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 class="sub-h">Two checkpoint formats</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="ico" aria-hidden="true">🧱</div>
+        <h3>GGUF v3</h3>
+        <p>One file holding quantised blocks, the tokenizer and the architecture metadata. The engine reads K-quants Q2_K to Q6_K, Q5_0/Q5_1/Q8_0, the IQ series, NVFP4/Q2_0 and Prism <code>pq2_0</code> ternary, and picks the model family from <code>general.architecture</code>. A checkpoint that ships in parts is read as a split file.</p>
+        <div class="tags"><span class="tag g">K-quants</span><span class="tag">IQ-series</span><span class="tag">NVFP4</span><span class="tag p">PQ2_0</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">🧩</div>
+        <h3>EXL3</h3>
+        <p>ExLlamaV3's trellis-quantised format: a Hugging Face directory of <code>config.json</code>, <code>*.safetensors</code> and <code>tokenizer.json</code>. There is no conversion step. At <code>1.60bpw</code> a 27B checkpoint is 8.6 GB.</p>
+        <div class="tags"><span class="tag g">trellis</span><span class="tag p">safetensors</span><span class="tag">1.60bpw</span></div>
+      </div>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><span>shell</span><span>point the engine at a checkpoint</span></div>
+<pre><code># GGUF: the model file, or the first part of a split checkpoint
+./build/benchmarks/tinycoder_bench --model /path/to/model.gguf --n-prompts 512 --n-gen 128 --threads 36
+
+# EXL3: the checkpoint directory (config.json + *.safetensors + tokenizer.json)
+TINYCODER_EXL3_CHECKPOINT=~/qwen3.8-27B-exl3-1.60bpw ./build/unit_tests/tinycoder_test --gtest_filter='EXL3*'</code></pre>
+    </div>
+    <p class="table-note"><code>Model::load</code> detects the format itself. The same C++ call loads either one, and both formats then share the GPU kernels, the KV cache and the offload path. How to build the engine is on <a href="quickstart.html">Quick start</a>.</p>
+
+    <h2 class="sub-h">Model families</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="ico" aria-hidden="true">⚙️</div>
+        <h3>Qwen2.5 <code>qwen2</code></h3>
+        <p>Qwen2.5-Coder at 1.5B and 7B, in quants from <code>q2_k</code> to <code>iq3_xxs</code>. They are the first rows of every published GPU table: on the RTX 2080 Ti the 1.5B <code>q2_k</code> file measures 12,268.2 tok/s prefill and 348.10 tok/s decode against llama.cpp's 7,708.6 / 321.5.</p>
+        <div class="tags"><span class="tag g">Qwen</span><span class="tag">GGUF</span><span class="tag">dense</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">⚙️</div>
+        <h3>Qwen3.5, Qwen3.6 and Qwen3.8 <code>qwen35</code> / <code>qwen35moe</code></h3>
+        <p>Dense and mixture-of-experts checkpoints in either format. Qwen3.5-4B <code>Q4_K_M</code> is a GGUF row, and Qwen3.8-27B EXL3 at <code>1.60bpw</code> is the engine's EXL3 row: 727.9 / 30.1 on the RTX 2080 Ti against exllamav3's 716.8 / 23.67.</p>
+        <div class="tags"><span class="tag g">Qwen</span><span class="tag">GGUF</span><span class="tag p">EXL3</span><span class="tag">MoE</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">⚙️</div>
+        <h3>Qwen4-35B-A3B <code>qwen4exp</code></h3>
+        <p>A 41-block hybrid of gated-delta-net and full-attention blocks, with a 256-expert top-8 MoE in every block. The checkpoint ships as a two-part split GGUF of 29.8 GB, and a hybrid streamed path runs it on the 11 GB reference card: 43.8 tok/s prefill against llama.cpp's 35.76 there.</p>
+        <div class="tags"><span class="tag g">Qwen</span><span class="tag">split GGUF</span><span class="tag">MoE</span><span class="tag">hybrid</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">🐦</div>
+        <h3>Ornith</h3>
+        <p>Ornith-1.5-9B <code>q4_k_m</code> runs fully offloaded. Ornith-1.5-35B-A3B <code>q8_0</code> is 34.4 GB, so it runs in a hybrid mode that keeps the experts in RAM and mirrors a staged slice of each layer to the GPU; on the RTX 2080 Ti it decodes at 22.50 tok/s against llama.cpp's 21.9.</p>
+        <div class="tags"><span class="tag">Ornith</span><span class="tag">GGUF</span><span class="tag">MoE</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">🧠</div>
+        <h3>Gemma 4, including Nemotron-3.5-Bolt</h3>
+        <p>NVIDIA's Nemotron-3.5-Bolt-E4B is the hardest <code>gemma4</code> shape the engine loads: per-layer input embeddings, per-block sliding-window or full attention, and shared-KV blocks. On the RTX 2080 Ti it measures 2,988.9 / 96.33 against llama.cpp's 5,602.18 / 108.35, so it is behind on both columns.</p>
+        <div class="tags"><span class="tag">Gemma 4</span><span class="tag">Nemotron</span><span class="tag">GGUF</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">🧠</div>
+        <h3>GigaChat3.1 <code>deepseek2</code></h3>
+        <p>GigaChat3.1-10B-A1.8B <code>q6_K</code> is the engine's <code>deepseek2</code> row: multi-head latent attention with a 64-expert MoE, on a resident GPU path that is opt-in. It measures 2,508.8 / 178.91 on the RTX 2080 Ti against llama.cpp's 2,491.0 / 174.54, and is behind llama.cpp on the RTX 3090.</p>
+        <div class="tags"><span class="tag">GigaChat3.1</span><span class="tag">deepseek2</span><span class="tag">MoE</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">🔁</div>
+        <h3>Inkling-2-Mini <code>inkling2</code> / <code>inkling2_loop</code></h3>
+        <p>A 26.4B-parameter looped mixture-of-experts model: 24 physical blocks, of which blocks 6 to 17 run three times with shared weights. Both GGUF layouts are accepted. The <code>iq2_xxs</code> file measures 1,201.7 / 47.98 on the RTX 2080 Ti against llama.cpp CUDA at 883.6 / 44.3.</p>
+        <div class="tags"><span class="tag">Inkling</span><span class="tag">looped MoE</span><span class="tag">GGUF</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">Ξ</div>
+        <h3>Prism Ternary-Bonsai</h3>
+        <p>Ternary-Bonsai-2-27B in Prism's <code>pq2_0</code> and <code>ptq1_0</code> packings, which upstream llama.cpp cannot load. The <code>ptq1_0</code> file is transcoded losslessly to the <code>pq2_0</code> layout at load time. On the RTX 2080 Ti the <code>pq2_0</code> row decodes at 54.30 tok/s against Prism's own llama.cpp fork at 50.56.</p>
+        <div class="tags"><span class="tag p">Prism</span><span class="tag">ternary</span><span class="tag">GGUF</span></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">🖥️</div>
+        <h3>GLM-5.3-Flash <code>glm5-next</code></h3>
+        <p>A 320B-parameter model with 18B active: 45 text blocks and a 288-expert MoE. It loads and answers on the CPU path, which passes the text gate. There is no GPU row for it: the engine has no CUDA kernels for its attention and hyper-connection layers, and the checkpoint is 101.8 GB.</p>
+        <div class="tags"><span class="tag">GLM-5.3</span><span class="tag">CPU only</span><span class="tag">MoE</span></div>
+      </div>
+    </div>
+
+    <h2 class="sub-h">Checkpoints behind the published rows</h2>
+    <p>Each link is the exact file a benchmark row was measured on, so a row can be reproduced rather than approximated. The figures themselves are on the card pages, starting with <a href="bench-2080ti.html">RTX 2080 Ti</a>.</p>
+    <div class="table-scroll">
+      <table class="bench endpoint">
+<caption>GGUF files unless marked EXL3. The EXL3 row is a branch of a multi-checkpoint repository: download it as a directory and point the engine at that directory.</caption>
+<thead>
+<tr><th scope="col">Model</th><th scope="col">Quantisation</th><th scope="col">Download</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Qwen2.5-Coder-1.5B-Instruct</th><td class="path">q2_k</td><td class="desc"><a href="https://huggingface.co/unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-1.5B-Instruct-Q2_K.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-1.5B-Instruct-Q2_K.gguf</a></td></tr>
+<tr><th scope="row">Qwen2.5-Coder-1.5B-Instruct</th><td class="path">iq3_xxs</td><td class="desc"><a href="https://huggingface.co/ggml-org/Qwen2.5-Coder-1.5B-IQ3_XXS-GGUF/resolve/main/qwen2.5-coder-1.5b-iq3_xxs-imat.gguf" target="_blank" rel="noopener noreferrer">qwen2.5-coder-1.5b-iq3_xxs-imat.gguf</a></td></tr>
+<tr><th scope="row">Qwen3.5-4B</th><td class="path">Q4_K_M</td><td class="desc"><a href="https://huggingface.co/LocalScribe/Qwen3.5-4B-Q4_K_M.gguf/resolve/main/Qwen3.5-4B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">Qwen3.5-4B-Q4_K_M.gguf</a></td></tr>
+<tr><th scope="row">Qwen2.5-Coder-7B-Instruct</th><td class="path">iq2_s</td><td class="desc"><a href="https://huggingface.co/ThomasBaruzier/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-IQ2_S.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-7B-Instruct-IQ2_S.gguf</a></td></tr>
+<tr><th scope="row">Qwen2.5-Coder-7B-Instruct</th><td class="path">iq3_xxs</td><td class="desc"><a href="https://huggingface.co/ThomasBaruzier/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-IQ3_XXS.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-7B-Instruct-IQ3_XXS.gguf</a></td></tr>
+<tr><th scope="row">Ternary-Bonsai-2-27B (Prism)</th><td class="path">pq2_0</td><td class="desc"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/main/Ternary-Bonsai-2-27B-PQ2_0.gguf" target="_blank" rel="noopener noreferrer">Ternary-Bonsai-2-27B-PQ2_0.gguf</a></td></tr>
+<tr><th scope="row">Ternary-Bonsai-2-27B (Prism)</th><td class="path">ptq1_0</td><td class="desc"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/main/Ternary-Bonsai-2-27B-PTQ1_0.gguf" target="_blank" rel="noopener noreferrer">Ternary-Bonsai-2-27B-PTQ1_0.gguf</a></td></tr>
+<tr><th scope="row">Ornith-1.5-9B</th><td class="path">q4_k_m</td><td class="desc"><a href="https://huggingface.co/bartowski/Ornith-1.5-9B-GGUF/resolve/main/Ornith-1.5-9B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">Ornith-1.5-9B-Q4_K_M.gguf</a></td></tr>
+<tr><th scope="row">Ornith-1.5-35B-A3B</th><td class="path">q8_0</td><td class="desc"><a href="https://huggingface.co/AtomicChat/Ornith-1.5-35B-A3B-GGUF/resolve/main/Ornith-1.5-35B-A3B-Q8_0.gguf" target="_blank" rel="noopener noreferrer">Ornith-1.5-35B-A3B-Q8_0.gguf</a></td></tr>
+<tr><th scope="row">Qwen4-35B-A3B, two-part split</th><td class="path">UD-IQ4_XS</td><td class="desc"><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" target="_blank" rel="noopener noreferrer">part 1</a> · <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf" target="_blank" rel="noopener noreferrer">part 2</a></td></tr>
+<tr><th scope="row">Inkling-2-Mini</th><td class="path">iq2_xxs</td><td class="desc"><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-UD-IQ2_XXS.gguf" target="_blank" rel="noopener noreferrer">Inkling-2-Mini-UD-IQ2_XXS.gguf</a></td></tr>
+<tr><th scope="row">Qwen3.8-27B (EXL3 directory)</th><td class="path">1.60bpw</td><td class="desc"><a href="https://huggingface.co/turboderp/Qwen3.8-27B-exl3/tree/SC_1.60bpw_H3" target="_blank" rel="noopener noreferrer">turboderp/Qwen3.8-27B-exl3, branch SC_1.60bpw_H3</a></td></tr>
+<tr><th scope="row">GigaChat3.1-10B-A1.8B</th><td class="path">q6_K</td><td class="desc"><a href="https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B-GGUF" target="_blank" rel="noopener noreferrer">ai-sage/GigaChat3.1-10B-A1.8B-GGUF</a></td></tr>
+<tr><th scope="row">NVIDIA-Nemotron-3.5-Bolt-E4B</th><td class="path">Q4_K_M</td><td class="desc"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF" target="_blank" rel="noopener noreferrer">nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF</a></td></tr>
+<tr><th scope="row">GLM-5.3-Flash (CPU only)</th><td class="path">UD-IQ2_XXS</td><td class="desc"><a href="https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF" target="_blank" rel="noopener noreferrer">unsloth/GLM-5.3-Flash-GGUF</a></td></tr>
+</tbody>
+      </table>
+    </div>
+
+    <h2 class="sub-h">Limits that are stated with the model</h2>
+    <div class="callout">
+      <h3>What a family does not do yet</h3>
+      <p><strong>GLM-5.3-Flash</strong> has an effective context of 2048 tokens, because the sparse indexer that selects which keys to attend to is not implemented. Its multi-token-prediction block and vision tower are ignored, and it has no GPU path for the full checkpoint.</p>
+      <p><strong>Inkling-2-Mini</strong> is text only: the vision tower, its speculative decoder and the 1M-token context are not implemented. The 13.6 GB <code>q3_k_xl</code> file does not fit the 11 GB reference card and is CPU-only there.</p>
+      <p><strong>Qwen4-35B-A3B</strong> runs its sparse attention as dense attention, which is exact inside the granted 2048-token window and would diverge beyond it. Its multi-token-prediction block is loaded but not executed.</p>
+      <p><strong>Qwen3.8-27B <code>UD-IQ1_M</code></strong> fits in 8 GB, but the engine refuses the GPU for it: the checkpoint's main weight type, <code>IQ1_S</code>, is not implemented by the GPU kernels. That is an engine limitation on every card.</p>
+    </div>
+
+    <div class="page-next">
+      <a href="cards.html">Which cards run it →</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/MODELS.md" target="_blank" rel="noopener noreferrer">MODELS.md in the engine repo →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">
+      <img src="media/tinycoder.jpg" alt="" width="26" height="26">
+      <span>Tiny<b>Coder</b></span>
+    </div>
+    <div class="foot-links">
+      <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
+      <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="https://t.me/tinycoder_news" target="_blank" rel="noopener noreferrer">Telegram news (RU)</a>
+      <a href="https://t.me/tinycoder_support" target="_blank" rel="noopener noreferrer">Telegram support (RU)</a>
+      <a href="LICENSE.html">MIT License</a>
+    </div>
+    <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>
+    <p>Static HTML. No trackers, no external requests — every page works offline.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -32,6 +32,8 @@
     </a>
     <div class="nav-links">
       <a href="engine.html" aria-current="page">Engine</a>
+            <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html">What's new</a>
@@ -41,11 +43,13 @@
       <summary>Menu</summary>
       <div class="nav-more-panel">
         <a href="index.html">Home</a>
-      <a href="engine.html" aria-current="page">Engine</a>
-      <a href="api.html">API</a>
-      <a href="benchmarks.html">Benchmarks</a>
-      <a href="whats-new.html">What's new</a>
-      <a href="quickstart.html">Quick start</a>
+        <a href="engine.html" aria-current="page">Engine</a>
+        <a href="models.html">Models</a>
+        <a href="cards.html">Cards</a>
+        <a href="api.html">API</a>
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="quickstart.html">Quick start</a>
       </div>
     </details>
     <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -119,9 +123,9 @@
 <div class="card">
 <div aria-hidden="true" class="ico">🧠</div>
 <h3>Model families</h3>
-<p>Qwen2.5, Qwen3.5, Qwen3.6 and Qwen3.8 — dense <code>qwen35</code> and mixture-of-experts <code>qwen35moe</code> — plus Ornith, Gemma 4 (including NVIDIA <strong>Nemotron-3.5-Bolt</strong>, with per-layer inputs, sliding-window/full attention and shared-KV blocks), <strong>GigaChat3.1</strong> (<code>deepseek2</code>: MLA attention and a 64-expert MoE), Inkling-2-Mini (looped MoE, <code>inkling2_loop</code>) and Prism Ternary-Bonsai.</p>
+<p>Qwen2.5, Qwen3.5, Qwen3.6 and Qwen3.8 — dense <code>qwen35</code> and mixture-of-experts <code>qwen35moe</code> — plus Ornith, Gemma 4 (including NVIDIA <strong>Nemotron-3.5-Bolt</strong>, with per-layer inputs, sliding-window/full attention and shared-KV blocks), <strong>GigaChat3.1</strong> (<code>deepseek2</code>: MLA attention and a 64-expert MoE), Inkling-2-Mini (looped MoE, <code>inkling2_loop</code>), Prism Ternary-Bonsai, <strong>Qwen4-35B-A3B</strong> (<code>qwen4exp</code>: a 256-expert top-8 MoE loaded from a two-part split GGUF) and <strong>GLM-5.3-Flash</strong> (<code>glm5-next</code>: a text-only CPU path, with no CUDA kernels for it yet).</p>
 <div class="tags">
-<span class="tag">Qwen</span><span class="tag">Ornith</span><span class="tag">Gemma 4</span><span class="tag">Nemotron</span><span class="tag">GigaChat3.1</span><span class="tag">Inkling</span><span class="tag p">Prism</span>
+<span class="tag">Qwen</span><span class="tag">Ornith</span><span class="tag">Gemma 4</span><span class="tag">Nemotron</span><span class="tag">GigaChat3.1</span><span class="tag">Inkling</span><span class="tag p">Prism</span><span class="tag">Qwen4</span><span class="tag">GLM-5.3</span>
 </div>
 </div>
 <div class="card">
@@ -167,7 +171,7 @@
 <div class="wrap">
 <div class="section-head">
 <div class="kicker">Native SASS</div>
-<h2>Eleven card pages, one engine</h2>
+<h2>Twelve card pages, one engine</h2>
 <p>Compute capability is compiled, not assumed. The build targets the card it runs on, and a binary without the device's code says so before any weights are uploaded — the kernel self-test is the first thing that runs.</p>
 </div>
 <div class="table-scroll">
@@ -193,6 +197,7 @@
 <tr><th scope="row">B100 / B200 / GB200</th><td class="path">sm_100</td><td class="desc">Native · receipt pending</td></tr>
 <tr><th scope="row">B300 / GB300</th><td class="path">sm_103</td><td class="desc">Native · receipt pending</td></tr>
 <tr><th scope="row">RTX 5090</th><td class="path">sm_120</td><td class="desc">Two reported rows</td></tr>
+<tr><th scope="row">RTX 5060 (8 GB)</th><td class="path">sm_120</td><td class="desc">Native · four reported rows</td></tr>
 <tr><th scope="row">RTX PRO 6000 Blackwell / B40</th><td class="path">sm_120</td><td class="desc">Native · no page yet</td></tr>
 <tr><th scope="row">GB10 (DGX Spark)</th><td class="path">sm_121</td><td class="desc">Native · receipt pending</td></tr>
 <tr><th scope="row">Rubin</th><td class="path">sm_107</td><td class="desc">Build-ready · needs CUDA ≥ 13.4</td></tr>
@@ -279,6 +284,8 @@
     </div>
     <div class="foot-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html">What's new</a>

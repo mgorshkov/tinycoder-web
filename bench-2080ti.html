@@ -32,6 +32,8 @@
     </a>
     <div class="nav-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html" aria-current="page">Benchmarks</a>
       <a href="whats-new.html">What's new</a>
@@ -41,11 +43,13 @@
       <summary>Menu</summary>
       <div class="nav-more-panel">
         <a href="index.html">Home</a>
-      <a href="engine.html">Engine</a>
-      <a href="api.html">API</a>
-      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
-      <a href="whats-new.html">What's new</a>
-      <a href="quickstart.html">Quick start</a>
+        <a href="engine.html">Engine</a>
+        <a href="models.html">Models</a>
+        <a href="cards.html">Cards</a>
+        <a href="api.html">API</a>
+        <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="quickstart.html">Quick start</a>
       </div>
     </details>
     <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -167,7 +171,7 @@
   <td class="base">879.7</td>
   <td class="win">880.7</td>
   <td class="win">54.3</td>
-  <td class="base">50.6</td>
+  <td class="base">50.56</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/main/Ternary-Bonsai-2-27B-PTQ1_0.gguf" target="_blank" rel="noopener noreferrer">Ternary-Bonsai-2-27B (Prism)</a> <code>ptq1_0</code>
@@ -177,7 +181,7 @@
   <td class="win">881.9</td>
   <td class="base">859.2</td>
   <td class="base">54.4</td>
-  <td class="win">65.0</td>
+  <td class="win">65.02</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://huggingface.co/bartowski/Ornith-1.5-9B-GGUF/resolve/main/Ornith-1.5-9B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">Ornith-1.5-9B</a> <code>q4_k_m</code>
@@ -206,7 +210,7 @@
   <td class="engine">llama.cpp CUDA (<code>-ngl 99</code>, ctx 2048)</td>
   <td class="win">1,201.7</td>
   <td class="base">883.6</td>
-  <td class="win">48.0</td>
+  <td class="win">47.98</td>
   <td class="base">44.3</td>
 </tr>
 <tr>
@@ -217,27 +221,37 @@
   <td class="win">727.9</td>
   <td class="base">716.8</td>
   <td class="win">30.1</td>
-  <td class="base">23.7</td>
+  <td class="base">23.67</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B-GGUF" target="_blank" rel="noopener noreferrer">GigaChat3.1-10B-A1.8B</a> <code>q6_K</code>
-    <span class="model-sub">8.17 GB · full offload (resident graph)</span>
+    <span class="model-sub">8.17 GB · resident GPU path (deepseek2, opt-in; graph capture off on sm_75)</span>
   </th>
   <td class="engine">llama.cpp CUDA</td>
-  <td class="win">2,506.3</td>
+  <td class="win">2,508.8</td>
   <td class="base">2,491.0</td>
-  <td class="win">178.7</td>
-  <td class="base">174.5</td>
+  <td class="win">178.91</td>
+  <td class="base">174.54</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB" target="_blank" rel="noopener noreferrer">NVIDIA-Nemotron-3.5-Bolt-E4B</a> <code>Q4_K_M</code>
     <span class="model-sub">5.8 GB · resident GPU path (gemma4)</span>
   </th>
   <td class="engine">llama.cpp CUDA</td>
-  <td class="base">3,002</td>
-  <td class="win">5,602.2</td>
-  <td class="base">94.0</td>
-  <td class="win">108.4</td>
+  <td class="base">2,988.9</td>
+  <td class="win">5,602.18</td>
+  <td class="base">96.33</td>
+  <td class="win">108.35</td>
+</tr>
+<tr>
+  <th scope="row"><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B (2-part split)</a> <code>UD-IQ4_XS</code>
+    <span class="model-sub">29.8 GB · hybrid streamed (layer-major batched prefill; experts staged per layer)</span>
+  </th>
+  <td class="engine">llama.cpp <code>-ncmoe 99</code></td>
+  <td class="win">43.8</td>
+  <td class="base">35.76</td>
+  <td class="win">5.2</td>
+  <td class="base">4.27</td>
 </tr>
 </tbody>
 </table>
@@ -246,7 +260,9 @@
 The <strong>TinyCoder column was re-measured on 2026-12-03</strong> from a clean build (three runs per row,
 spread ≤1%; the 35B row is one run) — the baselines were not re-measured in that session and remain from the
 earlier interleaved runs, so the deltas are indicative rather than a same-session comparison.</p>
-    <p class="table-note"><strong>Nemotron-3.5-Bolt is not like-for-like in decode.</strong> Its <code>tg128</code> is measured at a 512-token context — the gemma4 path's per-block sliding-window/full attention and shared KV make context length part of the number — while llama-bench runs <code>-n 128</code> at a short context. Its prefill is int8-GEMM-bound rather than bandwidth-bound, which is why it trails the baseline there. GigaChat3.1 is the first <code>deepseek2</code> row: MLA attention with a 64-expert MoE, on the resident GPU graph.</p>
+    <p class="table-note"><strong>Nemotron-3.5-Bolt is not like-for-like in decode.</strong> Its <code>tg128</code> is measured at a 512-token context — the gemma4 path's per-block sliding-window/full attention and shared KV make context length part of the number — while llama-bench runs <code>-n 128</code> at a short context. Its prefill is int8-GEMM-bound rather than bandwidth-bound, which is why it trails the baseline there: on these exact shapes the in-tree int8 GEMM measures 25–34 TFLOPS against llama.cpp's ~44 effective, so closing the gap needs a better kernel, not a setting.</p>
+    <p class="table-note"><strong>GigaChat3.1 is the first <code>deepseek2</code> row</strong>: MLA attention with a 64-expert MoE, on the resident GPU path, which is opt-in (<code>TINYCODER_DEEPSEEK2_RESIDENT=1</code>). Its figures here are the uncollected-graph path, because the captured-graph launch still faults on sm_75, so graph capture is disabled for this row (<code>TINYCODER_DS2_NOGRAPH=1</code>). The run passes <code>--active-gb 0.67</code>: a 64-expert MoE reads 4 experts per token rather than the whole 8.17 GB checkpoint, and the bench's physics guard charges the whole file without it.</p>
+    <p class="table-note"><strong>Qwen4-35B-A3B is a 29.8 GB checkpoint on an 11 GB card.</strong> It runs on the engine's hybrid streamed path: whole matrices are cached resident, and the routed experts' row slices are staged through pinned memory, so each expert's rows cross PCIe once per layer instead of once per token. That took pp512 from 4.2 to 43.8 on this card. The row is PCIe-bound in decode, and the engine and its baseline were measured sequentially rather than interleaved. The llama.cpp baseline keeps the experts on the CPU, because the checkpoint does not fit 11 GB there either.</p>
     <p class="table-note">The complete table — every configuration, including the rows where llama.cpp is faster and the one with no upstream baseline — lives in <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md" rel="noopener noreferrer" target="_blank">BENCHMARKS-2080TI.md in the engine repository</a>, under the same protocol.</p>
     <div class="format-card">
 <div>
@@ -281,6 +297,8 @@ earlier interleaved runs, so the deltas are indicative rather than a same-sessio
     </div>
     <div class="foot-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html">What's new</a>

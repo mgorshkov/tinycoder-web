@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>RTX 5060 benchmarks | TinyCoder</title>
+<meta name="description" content="TinyCoder RTX 5060 (8 GB, sm_120) benchmarks: the card as measured, publication rules, and four reported rows from a 2026-12-13 session. No published rows yet.">
+<link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="media/icon-color-180.png">
+<script>
+  (function () {
+    var key = "tc-theme";
+    try { if (localStorage.getItem(key) === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg"></div>
+<div class="grid-overlay"></div>
+<div class="aurora"></div>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="media/tinycoder.jpg" alt="TinyCoder logo" width="38" height="38">
+      <span>Tiny<b>Coder</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+    </div>
+    <details class="nav-more">
+      <summary>Menu</summary>
+      <div class="nav-more-panel">
+        <a href="index.html">Home</a>
+        <a href="engine.html">Engine</a>
+        <a href="models.html">Models</a>
+        <a href="cards.html">Cards</a>
+        <a href="api.html">API</a>
+        <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="quickstart.html">Quick start</a>
+      </div>
+    </details>
+    <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <span class="theme">
+      <input class="theme-toggle" type="checkbox" id="theme-toggle" role="switch" aria-label="Dark theme">
+      <label class="theme-switch" for="theme-toggle" aria-hidden="true">
+        <span class="knob">
+          <svg class="theme-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.7v2.1M12 20.2v2.1M1.7 12h2.1M20.2 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M19.2 4.8l-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg>
+          <svg class="theme-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.8A8.8 8.8 0 0 1 9.2 3.5a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </span>
+      </label>
+    </span>
+<script>
+  (function () {
+    var box = document.getElementById("theme-toggle"), root = document.documentElement, key = "tc-theme";
+    if (!box) return;
+    box.checked = root.getAttribute("data-theme") === "dark";
+    box.addEventListener("change", function () {
+      if (box.checked) root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      try { localStorage.setItem(key, box.checked ? "dark" : "light"); } catch (e) {}
+    });
+  })();
+</script>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back-link" href="benchmarks.html">← All benchmarks</a>
+    <h1>RTX 5060 (8 GB)</h1>
+    <p class="lead">8 GB · sm_120 · Blackwell. Native SASS needs CUDA ≥ 12.8. Four rows are reported from one session; none is published, because no baseline was measured on the card and one unit test fails on it.</p>
+    <div class="status-row"><span class="status reported">Reported rows, not published</span></div>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="spec-grid"><div class="spec"><span class="num">8 GB</span><span class="unit">8151 MiB · GB206</span></div><div class="spec"><span class="num">322.5 GB/s</span><span class="unit">memory roof, measured</span></div><div class="spec"><span class="num">33.27 TFLOPS</span><span class="unit">int8 roof, measured</span></div><div class="spec"><span class="num">26</span><span class="unit">SMs</span></div><div class="spec"><span class="num">sm_120</span><span class="unit">native SASS</span></div><div class="spec"><span class="num">CUDA 13.1</span><span class="unit">toolkit and runtime</span></div><div class="spec"><span class="num">595.112.07</span><span class="unit">driver · driver CUDA 13.2</span></div></div>
+
+    <div class="notice"><strong>No published rows yet.</strong> Four rows are reported from the session of 2026-12-13. Three are full-offload rows that pass their text gate, their kernel parity probes and the physics check, with clocks recorded. The fourth, Ternary-Bonsai, is a hybrid row whose decode path no probe compares against a reference. No baseline engine was installed on the machine, and one unit test of the suite fails on this card. A number from this page may be quoted as <em>reported</em> with those gaps named. There are no estimates here.</div>
+
+    <h2 class="sub-h" style="margin-top:34px">Reported rows</h2>
+    <p>Each value is the mean of three runs, and <code>±</code> is half the difference between the fastest and the slowest run. The baseline columns read <code>n/r</code> — not run on this card — because llama.cpp, the PrismML fork and exllamav3 were not installed on the machine.</p>
+    <div class="table-scroll">
+      <table class="bench">
+<caption>pp512 is prefill, tg128 is decode, values in tok/s: the mean of three runs, ± half the difference between the fastest and the slowest run. Session of 2026-12-13, 16 threads, serial, no other process on the GPU. No cell is bold, because with no baseline measured there is no faster engine to mark. Reported, not published.</caption>
+<thead>
+<tr>
+<th rowspan="2" scope="col">Model</th>
+<th rowspan="2" scope="col">Baseline engine</th>
+<th colspan="2" scope="colgroup">pp512 (tok/s)</th>
+<th colspan="2" scope="colgroup">tg128 (tok/s)</th>
+</tr>
+<tr>
+<th scope="col">TinyCoder</th>
+<th scope="col">Baseline</th>
+<th scope="col">TinyCoder</th>
+<th scope="col">Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="https://huggingface.co/unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-1.5B-Instruct-Q2_K.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-1.5B</a> <code>q2_k</code>
+<span class="model-sub">0.75 GB · full offload (28 of 28 layers)</span>
+</th>
+<td class="engine">llama.cpp</td>
+<td class="base">8,241.9 ± 5.9</td><td class="base">n/r</td>
+<td class="base">206.69 ± 0.33</td><td class="base">n/r</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://huggingface.co/ggml-org/Qwen2.5-Coder-1.5B-IQ3_XXS-GGUF/resolve/main/qwen2.5-coder-1.5b-iq3_xxs-imat.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-1.5B</a> <code>iq3_xxs</code>
+<span class="model-sub">0.67 GB · full offload (28 of 28 layers)</span>
+</th>
+<td class="engine">llama.cpp</td>
+<td class="base">8,104.6 ± 19.2</td><td class="base">n/r</td>
+<td class="base">228.28 ± 0.43</td><td class="base">n/r</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://huggingface.co/ThomasBaruzier/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-IQ2_S.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-7B</a> <code>iq2_s</code>
+<span class="model-sub">2.60 GB · full offload (28 of 28 layers)</span>
+</th>
+<td class="engine">llama.cpp</td>
+<td class="base">1,394.7 ± 4.2</td><td class="base">n/r</td>
+<td class="base">78.07 ± 0.06</td><td class="base">n/r</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/main/Ternary-Bonsai-2-27B-PQ2_0.gguf" target="_blank" rel="noopener noreferrer">Ternary-Bonsai-2-27B (Prism)</a> <code>pq2_0</code>
+<span class="model-sub">7.21 GB · hybrid: 58 of 64 layers on the GPU, 6 layers and the LM head on the CPU</span>
+</th>
+<td class="engine">PrismML llama.cpp (fork)</td>
+<td class="base">4.9 ± 0.6</td><td class="base">n/r</td>
+<td class="base">2.45 ± 0.14</td><td class="base">n/r</td>
+</tr>
+</tbody>
+</table>
+    </div>
+    <p class="table-note"><strong>The Bonsai row is a split configuration, not a full offload.</strong> The 7.21 GB file does not fit next to the 512-token context in 8151 MiB, so the engine offloads 58 of 64 layers, keeps the key/value cache for the remaining six on the host and puts the LM head on the CPU. The row is bound by those six CPU layers and the CPU LM head running on 16 threads: the card averaged about 815 MHz over a run, never drew more than 46 W and reached 65 °C. Its decode percentage of the card's bandwidth is left out, because a hybrid row's throughput is not a fraction of it. The same checkpoint is a full-offload row on the 11 GB reference card, where it decodes at 54.30 tok/s.</p>
+    <p class="table-note"><strong>What the three full-offload rows show.</strong> Decode uses at most 63% of the bandwidth the card delivers: the percentages divide the file size by tg128 against the measured 322 GB/s roof, which is an upper bound on the bytes a dense model touches per token (48.3%, 47.4% and 62.9% for the two 1.5B rows and the 7B). The 7B row ran at the card's power cap, 64–65 W against the 65 W <code>nvidia-smi</code> reports; the 1.5B rows drew up to 67 W, with the SM clock peaking between 2,025 and 2,325 MHz against a 3,090 MHz maximum. A second set of three runs per model, taken by <code>scripts/gpu_receipt.sh</code> without clock sampling, agrees with the table to within 1.5%.</p>
+    <p class="table-note"><strong>Measured on engine tree <code>d79ef6d</code></strong> (<code>ENABLE_AVX2=ON</code>, <code>ENABLE_AVX512=OFF</code>), with the binary carrying sm_120 SASS alongside sm_75, sm_80 and sm_86. Host: Intel Core Ultra 9 285H, 16 threads, 30 GB RAM, Ubuntu 26.04. The protocol is the reference <code>--n-prompts 512 --n-gen 128 --reps 1 --gpu</code> with one difference: <strong>16 threads, not 36</strong>, because the machine has 16 logical CPUs. A row on this page is therefore not comparable row for row with a 36-thread row on another page.</p>
+    <p class="table-note"><strong>Two roofs that are easy to get wrong on this card.</strong> <code>tinycoder_bench</code> prints a roof of 1792 GB/s for it, the figure for the fastest sm_120 product, because the engine's name table has no entry for this GPU; the receipt was therefore run with <code>TC_ROOF_GBPS=322</code>, the measured figure. The engine also has no int8 ceiling for sm_120, so the bench's own prefill check is skipped on this card, which is why the implied prefill rates were checked by hand: 25.4, 25.0 and 21.3 TFLOPS for the two 1.5B rows and the 7B, below the measured 33.27.</p>
+    <p class="table-note"><strong>What the checks found.</strong> The build was warning-free; the kernel self-test reported <code>compute path: GPU</code> with the sm_120 image present; the static kernel budgets matched; the text gate passed on all four measured checkpoints, each answering "Paris"; and the kernel parity probes reported 0 FAIL lines for the three full-offload rows. <strong>Bonsai's decode path is unchecked:</strong> <code>gemv_decode_parity</code> refuses the <code>PQ2_0</code> type by design, so it verified 0 shapes on that checkpoint. <strong>The unit test suite reports 132 passed, 1 failed:</strong> <code>Gemma4GpuTest.GeluMulMatchesCpu</code> fails with a maximum difference of 2.74e-5 against a tolerance of 1e-5, identically on every run. None of the measured rows uses the gemma4 path; whether the test also fails on other cards was not checked, and the cause was not found.</p>
+    <p class="table-note"><strong>Three checkpoints that produced no row.</strong> Qwen2.5-0.5B <code>q2_k</code> is measured but held back: its int8 prefill GEMM check fails at 128 tokens in the kernel parity probe, so its numbers describe a prefill path that fails its own parity check. Inkling-2-Mini <code>iq2_xxs</code> is 8.49 GB and does not fit: with the GPU path requested, the engine falls back to the CPU, and there is no GPU result for it on this card. Qwen3.8-27B <code>UD-IQ1_M</code> fits in 8 GB, but the engine refuses <code>--gpu</code> for it, because layer 0 uses quant type 19 (<code>IQ1_S</code>), which the GPU kernels do not implement — an engine limitation on every card, not a property of this one.</p>
+
+    <h2 class="sub-h" style="margin-top:34px">What a row must satisfy</h2>
+    <p>The rules are those of the <a href="bench-5090.html">5090 page</a> and the <a href="bench-4090.html">4090 page</a>, with sm_120 in place of their architecture.</p>
+    <ol class="rule-list">
+      <li><strong>The text gate passes</strong> on the same tree and checkpoint. A skipped question counts as a failure.</li>
+      <li><strong>The binary carries this card's native cubin</strong>, checked with the toolkit's <code>cuobjdump</code> — not a PTX-JIT path.</li>
+      <li><strong>The physics check passes</strong>: implied decode GB/s and prefill TFLOPS must sit under the card's <em>measured</em> roofs.</li>
+      <li><strong>Three serial interleaved runs</strong> with the baseline, clocks and spread recorded.</li>
+      <li><strong>No silent fallback</strong>: <code>compute path: GPU</code>, and no fallback line in the log.</li>
+      <li><strong>Toolkit and driver recorded</strong>, and the kernel self-test passed.</li>
+    </ol>
+    <p>For this page, publication additionally needs what the session did not have:</p>
+    <ol class="rule-list">
+      <li><strong>The unit test suite reports 0 failed</strong> on this card. It reports 1 today.</li>
+      <li><strong>A baseline engine measured on this card in the same session</strong>, for each row's baseline column: llama.cpp built for sm_120, the PrismML fork for the Bonsai packing, exllamav3 1.6.6 for an EXL3 row.</li>
+      <li><strong>A decode-path reference check for the Bonsai row</strong>, or a stated reason that none is needed.</li>
+    </ol>
+
+    <h2 class="sub-h" style="margin-top:34px">Produce the page</h2>
+    <p>Build for this card's architecture, confirm the SASS is in the binary, then run the card receipt. It writes the artefacts instead of asking anyone to trust a summary. Neither the bench nor the receipt records clocks by themselves, so each run is wrapped in <code>scripts/bench_with_clocks.sh</code>, which samples <code>nvidia-smi</code> once a second.</p>
+    <div class="code">
+      <div class="code-head"><span>shell</span><span>Blackwell · sm_120</span></div>
+<pre><code>export PATH=/usr/local/cuda/bin:$PATH
+TINYCODER_BUILD_DIR=build-5060 TINYCODER_JOBS=12 ./scripts/build.sh --no-avx512
+cuobjdump --list-elf build-5060/benchmarks/tinycoder_bench | grep -oE 'sm_[0-9]+' | sort -u
+
+TC_BUILD=build-5060 TC_THREADS=16 TC_ROOF_GBPS=322 \
+  TC_MODELS="&lt;checkpoint&gt; ..." scripts/gpu_receipt.sh 120 /tmp/tc-receipt-5060</code></pre>
+    </div>
+
+    <div class="page-next">
+      <a href="bench-t4.html">Next: T4 →</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-5060.md" target="_blank" rel="noopener noreferrer">Full file in the engine repo →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">
+      <img src="media/tinycoder.jpg" alt="" width="26" height="26">
+      <span>Tiny<b>Coder</b></span>
+    </div>
+    <div class="foot-links">
+      <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
+      <a href="api.html">API</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="whats-new.html">What's new</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="https://github.com/mgorshkov/tinycoder-inference" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/mgorshkov/tinycoder-openai" target="_blank" rel="noopener noreferrer">OpenAI provider</a>
+      <a href="https://github.com/mgorshkov/tinycoder" target="_blank" rel="noopener noreferrer">VS Code extension</a>
+      <a href="https://t.me/tinycoder_news" target="_blank" rel="noopener noreferrer">Telegram news (RU)</a>
+      <a href="https://t.me/tinycoder_support" target="_blank" rel="noopener noreferrer">Telegram support (RU)</a>
+      <a href="LICENSE.html">MIT License</a>
+    </div>
+    <p>© 2026 TinyCoder AI · MIT License · every benchmark figure on this site comes from the tinycoder-inference repository.</p>
+    <p>Static HTML. No trackers, no external requests — every page works offline.</p>
+  </div>
+</footer>
+
+</body>
+</html>

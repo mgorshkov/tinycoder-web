@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>RTX 3090 benchmarks | TinyCoder</title>
-<meta name="description" content="TinyCoder RTX 3090 benchmarks, published from a rented 2026-12-04 session: llama.cpp, the Prism fork and exllamav3 on the same card.">
+<meta name="description" content="TinyCoder RTX 3090 benchmarks: the rented 2026-12-04 session with llama.cpp, the Prism fork and exllamav3 on the same card, plus three rows from later reporter sessions.">
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -32,6 +32,8 @@
     </a>
     <div class="nav-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html" aria-current="page">Benchmarks</a>
       <a href="whats-new.html">What's new</a>
@@ -41,11 +43,13 @@
       <summary>Menu</summary>
       <div class="nav-more-panel">
         <a href="index.html">Home</a>
-      <a href="engine.html">Engine</a>
-      <a href="api.html">API</a>
-      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
-      <a href="whats-new.html">What's new</a>
-      <a href="quickstart.html">Quick start</a>
+        <a href="engine.html">Engine</a>
+        <a href="models.html">Models</a>
+        <a href="cards.html">Cards</a>
+        <a href="api.html">API</a>
+        <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="quickstart.html">Quick start</a>
       </div>
     </details>
     <a class="gh-link" href="https://github.com/mgorshkov/tinycoder-inference" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -82,8 +86,8 @@
   <div class="wrap">
     <a class="back-link" href="benchmarks.html">← All benchmarks</a>
     <h1>RTX 3090</h1>
-    <p class="lead">24 GB · sm_86 · published from a rented stand. The full comparison, including the rows the baseline wins, because one card is not a portability claim. Ampere now runs the engine's defaults: int8 tensor-core prefill for Q4_K/Q5_K and the IQ types.</p>
-    <div class="status-row"><span class="status published">Published · rented stand</span></div>
+    <p class="lead">24 GB · sm_86 · published from a rented stand and from later reporter sessions. The full comparison, including the rows the baseline wins, because one card is not a portability claim. Ampere now runs the engine's defaults: int8 tensor-core prefill for Q4_K/Q5_K and the IQ types.</p>
+    <div class="status-row"><span class="status published">Published · sessions disclosed</span></div>
   </div>
 </header>
 
@@ -93,7 +97,7 @@
 
     <div class="table-scroll">
       <table class="bench bench-3090">
-<caption>Same pp512/tg128 protocol, 32 threads (the stand's ceiling), three alternating pairs, all baselines measured on the same card in the same session on 2026-12-04, except the two Bonsai baselines, which are from 2026-12-02. TinyCoder runs its defaults: the int8 tensor-core GEMM for Q4_K/Q5_K and for the IQ prefill types on sm_86. Bold marks the numerically faster engine in a column; it is not a significance claim. The stand it was measured on is disclosed below.</caption>
+<caption>Same pp512/tg128 protocol, 32 threads (the stand's ceiling), three alternating pairs. Most baselines were measured on the same card in the same session on 2026-12-04; the two Bonsai baselines are from 2026-12-02, and the GigaChat3.1, Nemotron-3.5-Bolt and Qwen4-35B-A3B rows come from later sessions, detailed below. TinyCoder runs its defaults: the int8 tensor-core GEMM for Q4_K/Q5_K and for the IQ prefill types on sm_86. Bold marks the numerically faster engine in a column; it is not a significance claim. The stand it was measured on is disclosed below.</caption>
 <thead>
 <tr>
 <th rowspan="2" scope="col">Model</th>
@@ -114,72 +118,72 @@
 <span class="model-sub">0.68 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="win">14,901</td><td class="base">14,054</td>
-<td class="win">451.4</td><td class="base">397.4</td>
+<td class="win">14,886</td><td class="base">13,654</td>
+<td class="win">450.2</td><td class="base">397.4</td>
 </tr>
 <tr>
 <th scope="row">Qwen2.5-Coder-1.5B <code>iq3_xxs</code>
 <span class="model-sub">0.67 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">14,871</td><td class="win">17,256</td>
-<td class="win">433.4</td><td class="base">362.1</td>
+<td class="win">16,866</td><td class="base">15,722</td>
+<td class="win">430.5</td><td class="base">361.7</td>
 </tr>
 <tr>
 <th scope="row">Qwen3.5-4B <code>Q4_K_M</code>
 <span class="model-sub">2.6 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">6,548</td><td class="win">8,024</td>
-<td class="win">198.5</td><td class="base">191.1</td>
+<td class="base">6,250</td><td class="win">8,024</td>
+<td class="win">203.7</td><td class="base">191.0</td>
 </tr>
 <tr>
 <th scope="row">Qwen2.5-Coder-7B <code>iq2_s</code>
 <span class="model-sub">2.6 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">4,821</td><td class="win">5,072</td>
-<td class="win">189.1</td><td class="base">180.4</td>
+<td class="win">4,821</td><td class="base">4,702</td>
+<td class="win">188.0</td><td class="base">180.1</td>
 </tr>
 <tr>
 <th scope="row">Qwen2.5-Coder-7B <code>iq3_xxs</code>
 <span class="model-sub">3.1 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">5,539</td><td class="win">5,922</td>
-<td class="win">177.4</td><td class="base">174.4</td>
+<td class="win">5,537</td><td class="base">5,263</td>
+<td class="win">176.2</td><td class="base">173.7</td>
 </tr>
 <tr>
 <th scope="row">Ternary-Bonsai-2-27B <code>pq2_0</code>
 <span class="model-sub">7.2 GB · full offload</span>
 </th>
 <td class="engine">PrismML llama.cpp (fork)</td>
-<td class="base">1,406</td><td class="win">1,646</td>
-<td class="base">77.4</td><td class="win">86.0</td>
+<td class="base">1,430</td><td class="win">1,646</td>
+<td class="base">77.2</td><td class="win">85.8</td>
 </tr>
 <tr>
 <th scope="row">Ternary-Bonsai-2-27B <code>ptq1_0</code>
 <span class="model-sub">5.9 GB · full offload · 7.2 GB resident PQ2 layout</span>
 </th>
 <td class="engine">PrismML llama.cpp (fork)</td>
-<td class="base">1,406</td><td class="win">1,719</td>
-<td class="base">77.5</td><td class="win">98.0</td>
+<td class="base">1,430</td><td class="win">1,720</td>
+<td class="base">77.2</td><td class="win">97.6</td>
 </tr>
 <tr>
 <th scope="row">Ornith-1.5-9B <code>q4_k_m</code>
 <span class="model-sub">5.9 GB · full offload</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td class="base">4,513</td><td class="win">5,145</td>
-<td class="base">125.0</td><td class="win">126.4</td>
+<td class="base">4,398</td><td class="win">4,934</td>
+<td class="win">128.3</td><td class="base">125.7</td>
 </tr>
 <tr>
 <th scope="row">Ornith-1.5-35B-A3B <code>q8_0</code>
 <span class="model-sub">36.9 GB · CPU experts + staged slice</span>
 </th>
 <td class="engine">llama.cpp <code>-ncmoe 99</code></td>
-<td class="base">144</td><td class="win">209</td>
-<td class="win">20.7</td><td class="base">20.2</td>
+<td class="base">147</td><td class="win">232</td>
+<td class="base">21.1</td><td class="win">21.9</td>
 </tr>
 <tr>
 <th scope="row">Inkling-2-Mini <code>iq2_xxs</code>
@@ -194,35 +198,44 @@
 <span class="model-sub">9.0 GB · full offload</span>
 </th>
 <td class="engine">exllamav3 1.6.6</td>
-<td class="base">924</td><td class="win">1,214</td>
-<td class="base">37.3</td><td class="win">59.5</td>
+<td class="base">934</td><td class="win">1,215</td>
+<td class="base">37.0</td><td class="win">59.2</td>
 </tr>
 <tr>
 <th scope="row">GigaChat3.1-10B-A1.8B <code>q6_K</code>
-<span class="model-sub">8.17 GB · open on this card</span>
+<span class="model-sub">8.17 GB · resident GPU path (graph off on sm_86; gate+up fused)</span>
 </th>
 <td class="engine">llama.cpp CUDA</td>
-<td>—</td><td>—</td>
-<td>—</td><td>—</td>
+<td class="base">2,698</td><td class="win">6,186</td>
+<td class="base">178.1</td><td class="win">247.2</td>
 </tr>
 <tr>
 <th scope="row">NVIDIA-Nemotron-3.5-Bolt-E4B <code>Q4_K_M</code>
-<span class="model-sub">5.8 GB · resident GPU path (gemma4), open on this card</span>
+<span class="model-sub">5.8 GB · resident GPU path (gemma4)</span>
 </th>
 <td class="engine">llama.cpp</td>
-<td>—</td><td>—</td>
-<td>—</td><td>—</td>
+<td class="win">4,940</td><td class="base">4,140</td>
+<td class="base">113.2</td><td class="win">137.3</td>
+</tr>
+<tr>
+<th scope="row">Qwen4-35B-A3B (2-part split) <code>UD-IQ4_XS</code>
+<span class="model-sub">29.8 GB · streamed GPU path</span>
+</th>
+<td class="engine">llama.cpp</td>
+<td class="base">77</td><td class="win">249</td>
+<td class="base">8.97</td><td class="win">27.1</td>
 </tr>
 </tbody>
 </table>
     </div>
     <p class="table-note"><strong>Published, with the stand disclosed.</strong> The rows are the engine's
 <code>BENCHMARKS-3090.md</code> table, measured on a rented stand rather than the reference box. Every row
-pairs its TinyCoder and baseline numbers from <strong>one session</strong>: the 2026-12-04 run on GPU1 with
-the SM clock locked at 1845 MHz, CUDA 13.0.88, driver 580.178.04, 32 threads and three alternating pairs,
-except the two Bonsai rows, whose baseline was not measured in that session and stays paired with its
-2026-12-02 run. The 7B rows, Qwen3.5-4B and Inkling passed the text gate in that session; the remaining rows
-are carried from the engine file unchanged. <strong>Bold</strong>
+pairs its TinyCoder and baseline numbers from <strong>one session</strong>: most rows are the 2026-12-04 run
+on GPU1 with the SM clock locked at 1845 MHz, CUDA 13.0.88, driver 580.178.04, 32 threads and three
+alternating pairs. The two Bonsai rows keep the baseline of their 2026-12-02 run, which was not re-measured
+on 2026-12-04. GigaChat3.1 (2026-12-13), Nemotron-3.5-Bolt (2026-12-11) and Qwen4-35B-A3B were added from
+later sessions by a 3090 reporter, not on the rented stand. The 7B rows, Qwen3.5-4B and Inkling passed the
+text gate in the 2026-12-04 session. <strong>Bold</strong>
 marks the numerically faster engine in a column, not a significance claim. Baselines move too much between
 sessions to be carried across — llama.cpp's 1.5B <code>q2_k</code> measured 10,309 / 12,771 / 14,054 on the
 same card and binary across three sessions — so a delta here is the difference between two arms of one
@@ -231,9 +244,11 @@ session and nothing more.</p>
 experts in RAM with a per-layer staged slice to the GPU, while llama.cpp <code>-ncmoe 99</code> keeps them on
 the CPU without the staged slice, so the two differ in the device half of the residency plan rather than in
 the quantisation. The Bonsai <code>ptq1_0</code> row reads the 7.2 GB transcoded PQ2 layout, not its 5.9 GB
-file. Qwen3.5-4B loses prefill by 18% and the int8 path is not the cause: the default, <code>DISPATCH=1</code>
+file. Qwen3.5-4B loses prefill by 22% and the int8 path is not the cause: the default, <code>DISPATCH=1</code>
 and a no-twins run all land near 6.2 K, while forcing cuBLAS drops to 4.8 K, so the cost is the 128-row tile
 and the activation quantise against a 2,560-wide hidden and a 6,912-wide FFN.</p>
+    <p class="table-note"><strong>Two of the reporter rows carry a caveat.</strong> GigaChat3.1 is a <strong>single-session result</strong>: the reporter's package carries the row only, with no per-run spread and no session log. It was measured on engine tree <code>3e75948</code> at 1590 MHz and 300 W over three pairs. On this card the engine skips CUDA graph capture for GigaChat3.1, because graph replay diverged from the eager token path, so the row describes the eager resident path with the expert gate and up projections fused into one GEMM. The Nemotron-3.5-Bolt <strong>baseline is the weakest number in this table</strong>: the same checkpoint measured 11,174 tok/s prefill in the 2026-12-09 session and 4,140 two days later, a 2.7× swing on the same card. Until a session measures llama.cpp three times and quotes the spread, treat that baseline as an order-of-magnitude reference, not a contract. The lesson holds for every baseline: one measured in a session is not a contract, and re-reading a row should include re-reading its baseline.</p>
+    <p class="table-note"><strong>Qwen4-35B-A3B is a 29.8 GB split checkpoint.</strong> On this card it runs through the engine's streamed GPU path, which keeps whole matrices resident and stages the routed experts' row slices per call. The row is behind its baseline on both columns on this card; on the 11 GB reference card the same path is ahead on prefill, which the <a href="bench-2080ti.html">2080 Ti page</a> shows.</p>
     <p class="table-note">The engine keeps a separate <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-3090.md" rel="noopener noreferrer" target="_blank">RTX 3090 (sm_86) file</a>; this page is that file's table, and the engine's per-card index now lists it as published. The stand stays disclosed and the between-session spread stays visible, so a delta here is still the difference between two arms of one session and nothing more.</p>
     <div class="page-next">
       <a href="bench-4090.html">Next: RTX 4090 →</a>
@@ -252,6 +267,8 @@ and the activation quantise against a 2,560-wide hidden and a 6,912-wide FFN.</p
     </div>
     <div class="foot-links">
       <a href="engine.html">Engine</a>
+      <a href="models.html">Models</a>
+      <a href="cards.html">Cards</a>
       <a href="api.html">API</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="whats-new.html">What's new</a>

@@ -23,16 +23,19 @@ on local assets.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: the short pitch, what is new in 1.0.10, engine highlights, benchmark card links, Community &amp; Support, CTA. |
+| `index.html` | Home: the short pitch, what is new in 1.0.12, engine highlights, benchmark card links, Community &amp; Support, CTA. |
+| `models.html` | Every model family, the two checkpoint formats, and the exact files behind the published benchmark rows. |
+| `cards.html` | Every GPU the engine builds for and what has been measured on each, with a link to each card page. |
 | `engine.html` | The engine deep dive: kernels, cuBLAS, formats, model families, native GPU support, EXL3, the VS Code embedding. |
 | `api.html` | Embedding `tinycoder_core` and the OpenAI-compatible TinyCoder OpenAI gateway. |
 | `quickstart.html` | Build (one-shot and CMake), GPU support, run commands, formats and the fail-loud GPU behaviour. |
-| `whats-new.html` | The 1.0.10 changes: native datacenter targets from the T4 to the B300, the `gpu_receipt.sh` evidence script, GigaChat3.1 and Nemotron-3.5-Bolt, eleven card pages. |
-| `benchmarks.html` | Benchmark hub: eleven cards in consumer and datacenter groups, the measurement method and the publication rules. |
-| `bench-2080ti.html` | The published RTX 2080 Ti table, 13 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
-| `bench-3090.html` | The RTX 3090 table from the 2026-12-04 rented session, **published** with the rent advertised on the page. |
+| `whats-new.html` | The 1.0.11 and 1.0.12 changes: GLM-5.3-Flash text support, Qwen4-35B-A3B, the Contributing section and the RTX 5060 page. |
+| `benchmarks.html` | Benchmark hub: twelve cards in consumer and datacenter groups, the measurement method and the publication rules. |
+| `bench-2080ti.html` | The published RTX 2080 Ti table, 14 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
+| `bench-3090.html` | The RTX 3090 table: the 2026-12-04 rented session plus three reporter rows, **published** with every session disclosed on the page. |
 | `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
 | `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context, publication rules, and **two reported rows, not published**. |
+| `bench-5060.html` | RTX 5060 (8 GB): the card as measured, publication rules, and **four reported rows, not published** — no baseline, one failing unit test. |
 | `bench-t4.html` | T4 (sm_75) specifications, publication rules and receipt; **no rows** until a session on the card. |
 | `bench-a100.html` | A100 / A800 / A30 (sm_80) template, with the MIG caveat; **no rows**. |
 | `bench-ampere-pro.html` | A10 / A10G / A16 / A2 / A40 (sm_86) template; **no rows**. |
@@ -90,8 +93,9 @@ unreadable in the other.
   winners-only selection: bold marks the faster engine in each column, including the rows the baseline wins.
   Copy the figures verbatim from the engine file; do not retype or round them.
 - **RTX 3090** — the §1 table from `BENCHMARKS-3090.md`, **published**, measured on a rented stand with the
-  stand disclosed and the between-session spread kept visible. The current table is the 2026-12-04
-  locked-clock session; the engine's per-card index lists the file as published.
+  stand disclosed and the between-session spread kept visible. Most rows are the 2026-12-04 locked-clock
+  session; GigaChat3.1, Nemotron-3.5-Bolt and Qwen4-35B-A3B come from later 3090 reporter sessions and are
+  named as such on the page. The engine's per-card index lists the file as published.
 - **RTX 4090** — card specifications, the publication rules and the receipt command, with **no rows**. The
   page stays empty until a session on that card passes the text gate, checks the native cubin and clears the
   physics check. Do not add estimates.
@@ -103,6 +107,10 @@ unreadable in the other.
   contributor session (Ornith-1.5-9B and Qwen3.8-27B EXL3). They are explicitly **reported, not published**:
   no baseline was measured, and the missing clocks, measured roof and explicit self-test are named on the
   page. The remaining rows stay empty until a published session.
+- **RTX 5060 (8 GB)** — the same specification and rules page, plus **four reported rows** from a
+  2026-12-13 session (three full offload, one hybrid). They are explicitly **reported, not published**: no
+  baseline was measured on the card, the Bonsai decode path has no probe, and one unit test fails there.
+  The page was measured with 16 threads, not the reference 36, and says so.
 
 The per-card files in the engine repository are the source of truth — one file per card page, linked from
 the bottom of each page:
