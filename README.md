@@ -29,10 +29,10 @@ on local assets.
 | `engine.html` | The engine deep dive: kernels, cuBLAS, formats, model families, native GPU support, EXL3, the VS Code embedding. |
 | `api.html` | Embedding `tinycoder_core` and the OpenAI-compatible TinyCoder OpenAI gateway. |
 | `quickstart.html` | Build (one-shot and CMake), GPU support, run commands, formats and the fail-loud GPU behaviour. |
-| `whats-new.html` | The 1.0.11 and 1.0.12 changes: GLM-5.3-Flash text support, Qwen4-35B-A3B, the Contributing section and the RTX 5060 page. |
+| `whats-new.html` | The 1.0.11 and 1.0.12 changes: GLM-5.3-Flash text support, Qwen4-35B-A3B, the Contributing section and the RTX 5060 page, plus a post-tag article for the engine commits after 1.0.12. |
 | `benchmarks.html` | Benchmark hub: twelve cards in consumer and datacenter groups, the measurement method and the publication rules. |
-| `bench-2080ti.html` | The published RTX 2080 Ti table, 14 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
-| `bench-3090.html` | The RTX 3090 table: the 2026-12-04 rented session plus three reporter rows, **published** with every session disclosed on the page. |
+| `bench-2080ti.html` | The published RTX 2080 Ti table, 15 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
+| `bench-3090.html` | The RTX 3090 table: the 2026-12-14 reporter session (twelve rows), plus the 2026-12-04 Inkling row and the 2026-12-11 Nemotron-3.5-Bolt row, **published** with every session disclosed on the page. |
 | `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
 | `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context, publication rules, and **two reported rows, not published**. |
 | `bench-5060.html` | RTX 5060 (8 GB): the card as measured, publication rules, and **four reported rows, not published** — no baseline, one failing unit test. |
@@ -145,9 +145,10 @@ given a Published badge.
   engine README, the per-card files or the source, not from memory.
 - **No self-link.** The site links the engine, the OpenAI gateway and the VS Code extension; it does not
   advertise its own repository.
-- **Community links.** The two Telegram groups (`t.me/tinycoder_news`, `t.me/tinycoder_support`) live in every
-  footer and on the home page, both labelled as Russian-speaking. Keep the footer copies identical on every
-  page when adding one.
+- **Community links.** The two Telegram channels (`t.me/tinycoder_news`, `t.me/tinycoder_support`) live in every
+  footer, in a Community & support section at the bottom of every page except the license, and the home page
+  carries the full section; both are labelled as Russian-speaking. Keep the copies identical on every page
+  when adding one.
 
 ## External links
 

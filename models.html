@@ -129,19 +129,19 @@ TINYCODER_EXL3_CHECKPOINT=~/qwen3.8-27B-exl3-1.60bpw ./build/unit_tests/tinycode
       <div class="card">
         <div class="ico" aria-hidden="true">⚙️</div>
         <h3>Qwen3.5, Qwen3.6 and Qwen3.8 <code>qwen35</code> / <code>qwen35moe</code></h3>
-        <p>Dense and mixture-of-experts checkpoints in either format. Qwen3.5-4B <code>Q4_K_M</code> is a GGUF row, and Qwen3.8-27B EXL3 at <code>1.60bpw</code> is the engine's EXL3 row: 727.9 / 30.1 on the RTX 2080 Ti against exllamav3's 716.8 / 23.67.</p>
+        <p>Dense and mixture-of-experts checkpoints in either format. Qwen3.5-4B <code>Q4_K_M</code> is a GGUF row, and Qwen3.8-27B EXL3 at <code>1.60bpw</code> is the engine's EXL3 row: 737.2 / 37.85 on the RTX 2080 Ti against exllamav3's 716.8 / 23.67.</p>
         <div class="tags"><span class="tag g">Qwen</span><span class="tag">GGUF</span><span class="tag p">EXL3</span><span class="tag">MoE</span></div>
       </div>
       <div class="card">
         <div class="ico" aria-hidden="true">⚙️</div>
         <h3>Qwen4-35B-A3B <code>qwen4exp</code></h3>
-        <p>A 41-block hybrid of gated-delta-net and full-attention blocks, with a 256-expert top-8 MoE in every block. The checkpoint ships as a two-part split GGUF of 29.8 GB, and a hybrid streamed path runs it on the 11 GB reference card: 43.8 tok/s prefill against llama.cpp's 35.76 there.</p>
+        <p>A 41-block hybrid of gated-delta-net and full-attention blocks, with a 256-expert top-8 MoE in every block. The checkpoint ships as a two-part split GGUF of 29.8 GB, and a hybrid streamed path runs it on the 11 GB reference card: 203.5 tok/s prefill against llama.cpp's 31.86 there. On a 3090, where the whole expert set fits, a reporter session measures 396 / 35.6.</p>
         <div class="tags"><span class="tag g">Qwen</span><span class="tag">split GGUF</span><span class="tag">MoE</span><span class="tag">hybrid</span></div>
       </div>
       <div class="card">
         <div class="ico" aria-hidden="true">🐦</div>
         <h3>Ornith</h3>
-        <p>Ornith-1.5-9B <code>q4_k_m</code> runs fully offloaded. Ornith-1.5-35B-A3B <code>q8_0</code> is 34.4 GB, so it runs in a hybrid mode that keeps the experts in RAM and mirrors a staged slice of each layer to the GPU; on the RTX 2080 Ti it decodes at 22.50 tok/s against llama.cpp's 21.9.</p>
+        <p>Ornith-1.5-9B <code>q4_k_m</code> runs fully offloaded. Ornith-1.5-35B-A3B <code>q8_0</code> is 34.4 GB, so it runs in a hybrid mode that keeps the experts in RAM and mirrors a staged slice of each layer to the GPU; on the RTX 2080 Ti it decodes at 22.50 tok/s against llama.cpp's 21.9, and on the RTX 3090 a static resident expert slice plus an overlapped CPU non-resident stream measure 394 / 29.5 against llama.cpp's 220 / 18.0.</p>
         <div class="tags"><span class="tag">Ornith</span><span class="tag">GGUF</span><span class="tag">MoE</span></div>
       </div>
       <div class="card">
@@ -153,7 +153,7 @@ TINYCODER_EXL3_CHECKPOINT=~/qwen3.8-27B-exl3-1.60bpw ./build/unit_tests/tinycode
       <div class="card">
         <div class="ico" aria-hidden="true">🧠</div>
         <h3>GigaChat3.1 <code>deepseek2</code></h3>
-        <p>GigaChat3.1-10B-A1.8B <code>q6_K</code> is the engine's <code>deepseek2</code> row: multi-head latent attention with a 64-expert MoE, on a resident GPU path that is opt-in. It measures 2,508.8 / 178.91 on the RTX 2080 Ti against llama.cpp's 2,491.0 / 174.54, and is behind llama.cpp on the RTX 3090.</p>
+        <p>GigaChat3.1-10B-A1.8B <code>q6_K</code> is the engine's <code>deepseek2</code> row: multi-head latent attention with a 64-expert MoE, on a resident GPU path that is opt-in. It measures 2,508.8 / 178.91 on the RTX 2080 Ti against llama.cpp's 2,491.0 / 174.54, and is behind llama.cpp on the RTX 3090. The <code>q4_K_M</code> file now runs on the same resident path with typed Q4_K/Q5_0 weights: 1,225.6 / 197.8 on the 2080 Ti, though its GPU and CPU logits diverge past 38 tokens and that is an open question.</p>
         <div class="tags"><span class="tag">GigaChat3.1</span><span class="tag">deepseek2</span><span class="tag">MoE</span></div>
       </div>
       <div class="card">
@@ -216,6 +216,32 @@ TINYCODER_EXL3_CHECKPOINT=~/qwen3.8-27B-exl3-1.60bpw ./build/unit_tests/tinycode
     <div class="page-next">
       <a href="cards.html">Which cards run it →</a>
       <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/MODELS.md" target="_blank" rel="noopener noreferrer">MODELS.md in the engine repo →</a>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Community & support</div>
+      <h2>Two Telegram channels</h2>
+      <p>Project updates land in the news channel; questions, bug reports and hardware troubleshooting get answered in the support group. The channels are Russian-speaking, mirroring the engine repository's Community & Support section.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico" aria-hidden="true">📣</div>
+        <h3>Telegram news</h3>
+        <p>Project updates, releases and benchmarks.</p>
+        <div class="tags"><span class="tag">Telegram</span><span class="tag">Russian-speaking</span></div>
+        <a class="text-link" href="https://t.me/tinycoder_news" target="_blank" rel="noopener noreferrer">Join the news channel →</a>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">💬</div>
+        <h3>Telegram support</h3>
+        <p>Q&A, feedback and hardware troubleshooting.</p>
+        <div class="tags"><span class="tag">Telegram</span><span class="tag">Russian-speaking</span></div>
+        <a class="text-link" href="https://t.me/tinycoder_support" target="_blank" rel="noopener noreferrer">Ask in the support group →</a>
+      </div>
     </div>
   </div>
 </section>

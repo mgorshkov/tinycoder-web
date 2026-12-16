@@ -218,9 +218,9 @@
     <span class="model-sub">8.6 GB · full offload</span>
   </th>
   <td class="engine">exllamav3 1.6.6</td>
-  <td class="win">727.9</td>
+  <td class="win">737.2</td>
   <td class="base">716.8</td>
-  <td class="win">30.1</td>
+  <td class="win">37.85</td>
   <td class="base">23.67</td>
 </tr>
 <tr>
@@ -234,6 +234,16 @@
   <td class="base">174.54</td>
 </tr>
 <tr>
+  <th scope="row"><a href="https://huggingface.co/ai-sage/GigaChat3.1-10B-A1.8B-GGUF" target="_blank" rel="noopener noreferrer">GigaChat3.1-10B-A1.8B</a> <code>q4_K_M</code>
+    <span class="model-sub">6.03 GB · resident GPU path (typed Q4_K/Q5_0 weights; opt-in, chunk 128)</span>
+  </th>
+  <td class="engine">llama.cpp CUDA</td>
+  <td class="base">1,225.6</td>
+  <td class="win">2,647.2</td>
+  <td class="win">197.8</td>
+  <td class="base">188.1</td>
+</tr>
+<tr>
   <th scope="row"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB" target="_blank" rel="noopener noreferrer">NVIDIA-Nemotron-3.5-Bolt-E4B</a> <code>Q4_K_M</code>
     <span class="model-sub">5.8 GB · resident GPU path (gemma4)</span>
   </th>
@@ -245,13 +255,13 @@
 </tr>
 <tr>
   <th scope="row"><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B (2-part split)</a> <code>UD-IQ4_XS</code>
-    <span class="model-sub">29.8 GB · hybrid streamed (layer-major batched prefill; experts staged per layer)</span>
+    <span class="model-sub">29.8 GB · hybrid streamed (device front, GDN recurrence and experts; decode with a resident expert-slice cache)</span>
   </th>
   <td class="engine">llama.cpp <code>-ncmoe 99</code></td>
-  <td class="win">43.8</td>
-  <td class="base">35.76</td>
-  <td class="win">5.2</td>
-  <td class="base">4.27</td>
+  <td class="win">203.5</td>
+  <td class="base">31.86</td>
+  <td class="win">6.0</td>
+  <td class="base">2.02</td>
 </tr>
 </tbody>
 </table>
@@ -262,7 +272,8 @@ spread ≤1%; the 35B row is one run) — the baselines were not re-measured in 
 earlier interleaved runs, so the deltas are indicative rather than a same-session comparison.</p>
     <p class="table-note"><strong>Nemotron-3.5-Bolt is not like-for-like in decode.</strong> Its <code>tg128</code> is measured at a 512-token context — the gemma4 path's per-block sliding-window/full attention and shared KV make context length part of the number — while llama-bench runs <code>-n 128</code> at a short context. Its prefill is int8-GEMM-bound rather than bandwidth-bound, which is why it trails the baseline there: on these exact shapes the in-tree int8 GEMM measures 25–34 TFLOPS against llama.cpp's ~44 effective, so closing the gap needs a better kernel, not a setting.</p>
     <p class="table-note"><strong>GigaChat3.1 is the first <code>deepseek2</code> row</strong>: MLA attention with a 64-expert MoE, on the resident GPU path, which is opt-in (<code>TINYCODER_DEEPSEEK2_RESIDENT=1</code>). Its figures here are the uncollected-graph path, because the captured-graph launch still faults on sm_75, so graph capture is disabled for this row (<code>TINYCODER_DS2_NOGRAPH=1</code>). The run passes <code>--active-gb 0.67</code>: a 64-expert MoE reads 4 experts per token rather than the whole 8.17 GB checkpoint, and the bench's physics guard charges the whole file without it.</p>
-    <p class="table-note"><strong>Qwen4-35B-A3B is a 29.8 GB checkpoint on an 11 GB card.</strong> It runs on the engine's hybrid streamed path: whole matrices are cached resident, and the routed experts' row slices are staged through pinned memory, so each expert's rows cross PCIe once per layer instead of once per token. That took pp512 from 4.2 to 43.8 on this card. The row is PCIe-bound in decode, and the engine and its baseline were measured sequentially rather than interleaved. The llama.cpp baseline keeps the experts on the CPU, because the checkpoint does not fit 11 GB there either.</p>
+    <p class="table-note"><strong>GigaChat3.1 <code>q4_K_M</code> is the resident path's second weight type</strong>: every projection passes its own weight type (Q4_K for <code>attn_q</code>, <code>attn_output</code> and the gate/up experts) and the Q5_0 <code>attn_k_b</code> is re-encoded to Q8_0 at upload. It needs <code>TINYCODER_DS2_CHUNK=128</code> — the default chunk's prefill buffers do not fit the card's 10.8 GB — and the text gate passes on the GPU path. But the GPU path and the CPU loop disagree on logits, and the disagreement grows with the prompt: past 38 tokens the top token differs on every position checked. Which path is right has not been established; the throughput row stands as a measurement, the numerics are open.</p>
+    <p class="table-note"><strong>Qwen4-35B-A3B is a 29.8 GB checkpoint on an 11 GB card.</strong> It runs on the engine's hybrid streamed path: whole matrices are cached resident, and the routed experts' row slices are staged through pinned memory, so each expert's rows cross PCIe once per layer instead of once per token. The device front, the device GDN recurrence and the device experts took pp512 from 43.8 to 204.5 on this card (three interleaved pairs against the tree without them), ahead of llama.cpp's 32.56. Decode runs dense GEMV groups with a resident expert-slice cache. The row is PCIe-bound in decode, and the engine and its baseline were measured sequentially rather than interleaved. The llama.cpp baseline keeps the experts on the CPU, because the checkpoint does not fit 11 GB there either.</p>
     <p class="table-note">The complete table — every configuration, including the rows where llama.cpp is faster and the one with no upstream baseline — lives in <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md" rel="noopener noreferrer" target="_blank">BENCHMARKS-2080TI.md in the engine repository</a>, under the same protocol.</p>
     <div class="format-card">
 <div>
@@ -278,11 +289,37 @@ earlier interleaved runs, so the deltas are indicative rather than a same-sessio
 </div>
 </div>
     <div class="note">
-<strong>EXL3 is not in this category.</strong> It is also a format llama.cpp does not load, but it does have a baseline — exllamav3 1.6.6 — and TinyCoder leads it on both columns: 727.9 / 30.1 against 716.8 / 23.7. Prefill is +1.5% and decode +27.2%, measured over interleaved pairs; the between-session spread on this row is about 3%, so the decode lead is far outside it. That is kept separate from an unmeasured capability.
+<strong>EXL3 is not in this category.</strong> It is also a format llama.cpp does not load, but it does have a baseline — exllamav3 1.6.6 — and TinyCoder leads it on both columns: 737.2 / 37.85 against 716.8 / 23.67. Prefill is +2.8% and decode +59.9%; the decode figure is the new default int8 DP4A GEMV (<code>TINYCODER_EXL3_INT8=2</code>), three serial runs (pp512 737.2 ± 2.2, tg128 37.85 ± 0.05), and the exllamav3 column was not re-run in that session. That is kept separate from an unmeasured capability.
     </div>
     <div class="page-next">
       <a href="bench-3090.html">Next: RTX 3090 →</a>
       <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md" target="_blank" rel="noopener noreferrer">Full file in the engine repo →</a>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Community & support</div>
+      <h2>Two Telegram channels</h2>
+      <p>Project updates land in the news channel; questions, bug reports and hardware troubleshooting get answered in the support group. The channels are Russian-speaking, mirroring the engine repository's Community & Support section.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico" aria-hidden="true">📣</div>
+        <h3>Telegram news</h3>
+        <p>Project updates, releases and benchmarks.</p>
+        <div class="tags"><span class="tag">Telegram</span><span class="tag">Russian-speaking</span></div>
+        <a class="text-link" href="https://t.me/tinycoder_news" target="_blank" rel="noopener noreferrer">Join the news channel →</a>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true">💬</div>
+        <h3>Telegram support</h3>
+        <p>Q&A, feedback and hardware troubleshooting.</p>
+        <div class="tags"><span class="tag">Telegram</span><span class="tag">Russian-speaking</span></div>
+        <a class="text-link" href="https://t.me/tinycoder_support" target="_blank" rel="noopener noreferrer">Ask in the support group →</a>
+      </div>
     </div>
   </div>
 </section>
