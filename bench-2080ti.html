@@ -118,9 +118,9 @@
     <span class="model-sub">0.7 GB · full offload</span>
   </th>
   <td class="engine">llama.cpp</td>
-  <td class="win">12,268.2</td>
+  <td class="win">12,379.6</td>
   <td class="base">7,708.6</td>
-  <td class="win">348.1</td>
+  <td class="win">793.95</td>
   <td class="base">321.5</td>
 </tr>
 <tr>
@@ -128,9 +128,9 @@
     <span class="model-sub">0.9 GB · full offload</span>
   </th>
   <td class="engine">llama.cpp</td>
-  <td class="win">12,360.5</td>
+  <td class="win">12,466.1</td>
   <td class="base">10,007.0</td>
-  <td class="win">289.8</td>
+  <td class="win">778.45</td>
   <td class="base">262.2</td>
 </tr>
 <tr>
@@ -148,20 +148,20 @@
     <span class="model-sub">2.4 GB · full offload</span>
   </th>
   <td class="engine">llama.cpp</td>
-  <td class="win">2,748.5</td>
+  <td class="win">2,747.6</td>
   <td class="base">2,482.0</td>
-  <td class="base">89.1</td>
-  <td class="win">96.5</td>
+  <td class="win">209.38</td>
+  <td class="base">96.5</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://huggingface.co/ThomasBaruzier/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-IQ3_XXS.gguf" target="_blank" rel="noopener noreferrer">Qwen2.5-Coder-7B</a> <code>iq3_xxs</code>
     <span class="model-sub">2.9 GB · full offload</span>
   </th>
   <td class="engine">llama.cpp</td>
-  <td class="win">3,076.9</td>
+  <td class="win">3,206.5</td>
   <td class="base">2,938.0</td>
-  <td class="base">95.2</td>
-  <td class="win">97.4</td>
+  <td class="win">101.23</td>
+  <td class="base">97.4</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/main/Ternary-Bonsai-2-27B-PQ2_0.gguf" target="_blank" rel="noopener noreferrer">Ternary-Bonsai-2-27B (Prism)</a> <code>pq2_0</code>
@@ -267,13 +267,12 @@
 </table>
     </div>
     <p class="table-note">TinyCoder: <code>tinycoder_bench --n-prompts 512 --n-gen 128 --threads 36</code>. Baselines: <code>llama-bench -p 512 -n 128 -t 36 -r 1</code>, interleaved with the TinyCoder run — three alternating pairs, means reported — and exllamav3 1.6.6 measured with the same pp512/tg128 protocol. The 35B row adds <code>-ncmoe 99</code>. The Inkling row's baseline is <strong>llama.cpp CUDA</strong> from the Unsloth <code>inkling2-loop-legacy-layout</code> tree — stock llama.cpp mainline cannot load this checkpoint — run with <code>-ngl 99</code> and a 2048-token context, interleaved by <code>./scripts/inkling_ab.sh</code> over the same three pairs. The Bonsai row's baseline is <strong>PrismML's llama.cpp fork</strong>, the only engine with a loader for the Prism ternary format: same interleaved protocol, same <code>llama-bench -p 512 -n 128 -t 36 -r 1</code> flags. A TinyCoder figure is printed only if that checkpoint passes the text gate (<code>./scripts/text_gate.sh</code>).
-The <strong>TinyCoder column was re-measured on 2026-12-03</strong> from a clean build (three runs per row,
-spread ≤1%; the 35B row is one run) — the baselines were not re-measured in that session and remain from the
-earlier interleaved runs, so the deltas are indicative rather than a same-session comparison.</p>
+The <strong>1.5B and 7B rows were re-measured after the 1.0.13 tag</strong> with speculative decoding enabled: an N-gram suffix drafter proposes tokens, exact sampling verification accepts or rejects each, and the greedy token stream is identical to the tree without it. Decode on the 1.5B <code>q2_k</code> went from 354.0 to 793.95 tok/s and the 7B <code>iq3_xxs</code> from 95.3 to 101.23; prefill is flat. The baselines were not re-measured in that session.</p>
     <p class="table-note"><strong>Nemotron-3.5-Bolt is not like-for-like in decode.</strong> Its <code>tg128</code> is measured at a 512-token context — the gemma4 path's per-block sliding-window/full attention and shared KV make context length part of the number — while llama-bench runs <code>-n 128</code> at a short context. Its prefill is int8-GEMM-bound rather than bandwidth-bound, which is why it trails the baseline there: on these exact shapes the in-tree int8 GEMM measures 25–34 TFLOPS against llama.cpp's ~44 effective, so closing the gap needs a better kernel, not a setting.</p>
     <p class="table-note"><strong>GigaChat3.1 is the first <code>deepseek2</code> row</strong>: MLA attention with a 64-expert MoE, on the resident GPU path, which is opt-in (<code>TINYCODER_DEEPSEEK2_RESIDENT=1</code>). Its figures here are the uncollected-graph path, because the captured-graph launch still faults on sm_75, so graph capture is disabled for this row (<code>TINYCODER_DS2_NOGRAPH=1</code>). The run passes <code>--active-gb 0.67</code>: a 64-expert MoE reads 4 experts per token rather than the whole 8.17 GB checkpoint, and the bench's physics guard charges the whole file without it.</p>
     <p class="table-note"><strong>GigaChat3.1 <code>q4_K_M</code> is the resident path's second weight type</strong>: every projection passes its own weight type (Q4_K for <code>attn_q</code>, <code>attn_output</code> and the gate/up experts) and the Q5_0 <code>attn_k_b</code> is re-encoded to Q8_0 at upload. It needs <code>TINYCODER_DS2_CHUNK=128</code> — the default chunk's prefill buffers do not fit the card's 10.8 GB — and the text gate passes on the GPU path. But the GPU path and the CPU loop disagree on logits, and the disagreement grows with the prompt: past 38 tokens the top token differs on every position checked. Which path is right has not been established; the throughput row stands as a measurement, the numerics are open.</p>
     <p class="table-note"><strong>Qwen4-35B-A3B is a 29.8 GB checkpoint on an 11 GB card.</strong> It runs on the engine's hybrid streamed path: whole matrices are cached resident, and the routed experts' row slices are staged through pinned memory, so each expert's rows cross PCIe once per layer instead of once per token. The device front, the device GDN recurrence and the device experts took pp512 from 43.8 to 204.5 on this card (three interleaved pairs against the tree without them), ahead of llama.cpp's 32.56. Decode runs dense GEMV groups with a resident expert-slice cache. The row is PCIe-bound in decode, and the engine and its baseline were measured sequentially rather than interleaved. The llama.cpp baseline keeps the experts on the CPU, because the checkpoint does not fit 11 GB there either.</p>
+    <p class="table-note"><strong>Speculative decoding is on by default since 1.0.13.</strong> The bench measures the drafter&#8217;s proposals against exact verification, so the decode figures on the four re-measured rows include drafting; the greedy output is byte-identical to the no-drafter tree, and the gates are green. The other rows keep their earlier sessions&#8217; plain-decode figures.</p>
     <p class="table-note">The complete table — every configuration, including the rows where llama.cpp is faster and the one with no upstream baseline — lives in <a href="https://github.com/mgorshkov/tinycoder-inference/blob/main/benchmarks/gpu/BENCHMARKS-2080TI.md" rel="noopener noreferrer" target="_blank">BENCHMARKS-2080TI.md in the engine repository</a>, under the same protocol.</p>
     <div class="format-card">
 <div>

@@ -123,7 +123,7 @@ TINYCODER_EXL3_CHECKPOINT=~/qwen3.8-27B-exl3-1.60bpw ./build/unit_tests/tinycode
       <div class="card">
         <div class="ico" aria-hidden="true">⚙️</div>
         <h3>Qwen2.5 <code>qwen2</code></h3>
-        <p>Qwen2.5-Coder at 1.5B and 7B, in quants from <code>q2_k</code> to <code>iq3_xxs</code>. They are the first rows of every published GPU table: on the RTX 2080 Ti the 1.5B <code>q2_k</code> file measures 12,268.2 tok/s prefill and 348.10 tok/s decode against llama.cpp's 7,708.6 / 321.5.</p>
+        <p>Qwen2.5-Coder at 1.5B and 7B, in quants from <code>q2_k</code> to <code>iq3_xxs</code>. They are the first rows of every published GPU table: on the RTX 2080 Ti the 1.5B <code>q2_k</code> file measures 12,379.6 tok/s prefill and 793.95 tok/s decode — with speculative decoding on since 1.0.13 — against llama.cpp's 7,708.6 / 321.5.</p>
         <div class="tags"><span class="tag g">Qwen</span><span class="tag">GGUF</span><span class="tag">dense</span></div>
       </div>
       <div class="card">
@@ -165,7 +165,7 @@ TINYCODER_EXL3_CHECKPOINT=~/qwen3.8-27B-exl3-1.60bpw ./build/unit_tests/tinycode
       <div class="card">
         <div class="ico" aria-hidden="true">Ξ</div>
         <h3>Prism Ternary-Bonsai</h3>
-        <p>Ternary-Bonsai-2-27B in Prism's <code>pq2_0</code> and <code>ptq1_0</code> packings, which upstream llama.cpp cannot load. The <code>ptq1_0</code> file is transcoded losslessly to the <code>pq2_0</code> layout at load time. On the RTX 2080 Ti the <code>pq2_0</code> row decodes at 54.30 tok/s against Prism's own llama.cpp fork at 50.56.</p>
+        <p>Ternary-Bonsai-2-27B in Prism's <code>pq2_0</code> and <code>ptq1_0</code> packings, which upstream llama.cpp cannot load. The <code>ptq1_0</code> file is transcoded losslessly to the <code>pq2_0</code> layout at load time. On the RTX 2080 Ti the <code>pq2_0</code> row decodes at 54.30 tok/s against Prism's own llama.cpp fork at 50.56, and on the RTX 3090 both rows are now ahead of the fork: <code>pq2_0</code> 83.8 against 75.3, <code>ptq1_0</code> 93.8 against 92.5.</p>
         <div class="tags"><span class="tag p">Prism</span><span class="tag">ternary</span><span class="tag">GGUF</span></div>
       </div>
       <div class="card">

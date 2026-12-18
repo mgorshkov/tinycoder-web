@@ -23,19 +23,19 @@ on local assets.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: the short pitch, what is new in 1.0.12, engine highlights, benchmark card links, Community &amp; Support, CTA. |
+| `index.html` | Home: the short pitch, what is new in 1.0.13, engine highlights, benchmark card links, Community &amp; Support, CTA. |
 | `models.html` | Every model family, the two checkpoint formats, and the exact files behind the published benchmark rows. |
 | `cards.html` | Every GPU the engine builds for and what has been measured on each, with a link to each card page. |
 | `engine.html` | The engine deep dive: kernels, cuBLAS, formats, model families, native GPU support, EXL3, the VS Code embedding. |
 | `api.html` | Embedding `tinycoder_core` and the OpenAI-compatible TinyCoder OpenAI gateway. |
 | `quickstart.html` | Build (one-shot and CMake), GPU support, run commands, formats and the fail-loud GPU behaviour. |
-| `whats-new.html` | The 1.0.11 and 1.0.12 changes: GLM-5.3-Flash text support, Qwen4-35B-A3B, the Contributing section and the RTX 5060 page, plus a post-tag article for the engine commits after 1.0.12. |
+| `whats-new.html` | The 1.0.13 release: speculative decoding, the Bonsai/Nemotron 3090 rows and the user-reported 5060 Qwen4 row; plus the 1.0.11/1.0.12 changes and a between-the-tags article. |
 | `benchmarks.html` | Benchmark hub: twelve cards in consumer and datacenter groups, the measurement method and the publication rules. |
-| `bench-2080ti.html` | The published RTX 2080 Ti table, 15 configurations, with the llama.cpp / Prism / exllamav3 baselines. |
-| `bench-3090.html` | The RTX 3090 table: the 2026-12-14 reporter session (twelve rows), plus the 2026-12-04 Inkling row and the 2026-12-11 Nemotron-3.5-Bolt row, **published** with every session disclosed on the page. |
+| `bench-2080ti.html` | The published RTX 2080 Ti table, 15 configurations — four re-measured with speculative decoding — with the llama.cpp / Prism / exllamav3 baselines. |
+| `bench-3090.html` | The RTX 3090 table: the 2026-12-14 reporter session, the re-measured Bonsai rows, the Nemotron-3.5-Bolt decode-graph row and the 2026-12-04 Inkling row, **published** with every session disclosed on the page. |
 | `bench-4090.html` | Ada (sm_89) specifications and publication rules; **no numbers until the first published session**. |
 | `bench-5090.html` | Blackwell (sm_120) specifications, the issue-16 context, publication rules, and **two reported rows, not published**. |
-| `bench-5060.html` | RTX 5060 (8 GB): the card as measured, publication rules, and **four reported rows, not published** — no baseline, one failing unit test. |
+| `bench-5060.html` | RTX 5060 (8 GB): the card as measured, publication rules, **four reported rows from one session plus a user-reported Qwen4-35B-A3B row, none published** — no session baseline, one failing unit test. |
 | `bench-t4.html` | T4 (sm_75) specifications, publication rules and receipt; **no rows** until a session on the card. |
 | `bench-a100.html` | A100 / A800 / A30 (sm_80) template, with the MIG caveat; **no rows**. |
 | `bench-ampere-pro.html` | A10 / A10G / A16 / A2 / A40 (sm_86) template; **no rows**. |
@@ -108,7 +108,8 @@ unreadable in the other.
   no baseline was measured, and the missing clocks, measured roof and explicit self-test are named on the
   page. The remaining rows stay empty until a published session.
 - **RTX 5060 (8 GB)** — the same specification and rules page, plus **four reported rows** from a
-  2026-12-13 session (three full offload, one hybrid). They are explicitly **reported, not published**: no
+  2026-12-13 session (three full offload, one hybrid) and a **user-reported Qwen4-35B-A3B row** with the
+  reporting user’s own llama.cpp baseline. They are explicitly **reported, not published**: no
   baseline was measured on the card, the Bonsai decode path has no probe, and one unit test fails there.
   The page was measured with 16 threads, not the reference 36, and says so.
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>RTX 5060 benchmarks | TinyCoder</title>
-<meta name="description" content="TinyCoder RTX 5060 (8 GB, sm_120) benchmarks: the card as measured, publication rules, and four reported rows from a 2026-12-13 session. No published rows yet.">
+<meta name="description" content="TinyCoder RTX 5060 (8 GB, sm_120) benchmarks: the card as measured, publication rules, and five reported>
 <link rel="icon" href="media/icon-color-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="media/icon-color-180.png">
 <script>
@@ -86,7 +86,7 @@
   <div class="wrap">
     <a class="back-link" href="benchmarks.html">← All benchmarks</a>
     <h1>RTX 5060 (8 GB)</h1>
-    <p class="lead">8 GB · sm_120 · Blackwell. Native SASS needs CUDA ≥ 12.8. Four rows are reported from one session; none is published, because no baseline was measured on the card and one unit test fails on it.</p>
+    <p class="lead">8 GB · sm_120 · Blackwell. Native SASS needs CUDA ≥ 12.8. Five rows are reported — four from one session, plus a user-reported Qwen4-35B-A3B row with a llama.cpp baseline from the same user&#8217;s machine; none is published, and one unit test fails on the card.</p>
     <div class="status-row"><span class="status reported">Reported rows, not published</span></div>
   </div>
 </header>
@@ -95,13 +95,13 @@
   <div class="wrap">
     <div class="spec-grid"><div class="spec"><span class="num">8 GB</span><span class="unit">8151 MiB · GB206</span></div><div class="spec"><span class="num">322.5 GB/s</span><span class="unit">memory roof, measured</span></div><div class="spec"><span class="num">33.27 TFLOPS</span><span class="unit">int8 roof, measured</span></div><div class="spec"><span class="num">26</span><span class="unit">SMs</span></div><div class="spec"><span class="num">sm_120</span><span class="unit">native SASS</span></div><div class="spec"><span class="num">CUDA 13.1</span><span class="unit">toolkit and runtime</span></div><div class="spec"><span class="num">595.112.07</span><span class="unit">driver · driver CUDA 13.2</span></div></div>
 
-    <div class="notice"><strong>No published rows yet.</strong> Four rows are reported from the session of 2026-12-13. Three are full-offload rows that pass their text gate, their kernel parity probes and the physics check, with clocks recorded. The fourth, Ternary-Bonsai, is a hybrid row whose decode path no probe compares against a reference. No baseline engine was installed on the machine, and one unit test of the suite fails on this card. A number from this page may be quoted as <em>reported</em> with those gaps named. There are no estimates here.</div>
+    <div class="notice"><strong>No published rows yet.</strong> Four rows are reported from the session of 2026-12-13, and a fifth — Qwen4-35B-A3B — is user-reported from a 5060 owner's machine with a llama.cpp baseline (687 / 38.3 tok/s) from the same machine. Three of the session rows are full-offload and pass their text gate, their kernel parity probes and the physics check; the Bonsai row is a hybrid whose decode path no probe compares against a reference. No baseline engine was measured in the session, and one unit test of the suite fails on this card.</div>
 
     <h2 class="sub-h" style="margin-top:34px">Reported rows</h2>
-    <p>Each value is the mean of three runs, and <code>±</code> is half the difference between the fastest and the slowest run. The baseline columns read <code>n/r</code> — not run on this card — because llama.cpp, the PrismML fork and exllamav3 were not installed on the machine.</p>
+    <p>Each value is the mean of three runs, and <code>±</code> is half the difference between the fastest and the slowest run. The session rows&#8217; baseline columns read <code>n/r</code> — not run on this card — because llama.cpp, the PrismML fork and exllamav3 were not installed on the machine. The Qwen4-35B-A3B row carries a baseline measured by the reporting user on their own machine, which the page discloses as such.</p>
     <div class="table-scroll">
       <table class="bench">
-<caption>pp512 is prefill, tg128 is decode, values in tok/s: the mean of three runs, ± half the difference between the fastest and the slowest run. Session of 2026-12-13, 16 threads, serial, no other process on the GPU. No cell is bold, because with no baseline measured there is no faster engine to mark. Reported, not published.</caption>
+<caption>pp512 is prefill, tg128 is decode, values in tok/s: the mean of three runs, ± half the difference between the fastest and the slowest run. Session of 2026-12-13, 16 threads, serial, no other process on the GPU; the Qwen4-35B-A3B row is user-reported from another machine. Bold marks the faster engine where a baseline exists. Reported, not published.</caption>
 <thead>
 <tr>
 <th rowspan="2" scope="col">Model</th>
@@ -149,10 +149,19 @@
 <td class="base">4.9 ± 0.6</td><td class="base">n/r</td>
 <td class="base">2.45 ± 0.14</td><td class="base">n/r</td>
 </tr>
+<tr>
+<th scope="row"><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B (2-part split)</a> <code>UD-IQ4_XS</code>
+<span class="model-sub">29.8 GB · hybrid streamed (device front, GDN recurrence and experts) · user-reported, 16 threads</span>
+</th>
+<td class="engine">llama.cpp</td>
+<td class="base">353.8 ± 0.0</td><td class="win">687</td>
+<td class="base">9.66 ± 0.02</td><td class="win">38.3</td>
+</tr>
 </tbody>
 </table>
     </div>
     <p class="table-note"><strong>The Bonsai row is a split configuration, not a full offload.</strong> The 7.21 GB file does not fit next to the 512-token context in 8151 MiB, so the engine offloads 58 of 64 layers, keeps the key/value cache for the remaining six on the host and puts the LM head on the CPU. The row is bound by those six CPU layers and the CPU LM head running on 16 threads: the card averaged about 815 MHz over a run, never drew more than 46 W and reached 65 °C. Its decode percentage of the card's bandwidth is left out, because a hybrid row's throughput is not a fraction of it. The same checkpoint is a full-offload row on the 11 GB reference card, where it decodes at 54.30 tok/s.</p>
+    <p class="table-note"><strong>The Qwen4-35B-A3B row is user-reported, not measured in this session.</strong> The figures (pp512 353.8 ± 0.0, tg128 9.66 ± 0.02) come from a 5060 owner's benchmarks of <code>main 45b7d76 CACHE=4000</code> with <code>--threads 16</code> on a 16C/32T CPU — physical cores beat the bench's default logical count: 1.0.12 measured 75.0 / 9.97 at 16 threads against 74.9 / 8.66 at 32, and the current tree 353.8 / 9.66 at 16 against 350.8 / 8.52 at 32. Their llama.cpp baseline (<code>llama-bench -fitt 512</code>: 687 / 38.3 tok/s) is from the same machine, so the row compares within one machine but not within one session. Between 1.0.12 and the current tree the prefill improved 4.7× (75.0 → 353.8) with decode essentially unchanged.</p>
     <p class="table-note"><strong>What the three full-offload rows show.</strong> Decode uses at most 63% of the bandwidth the card delivers: the percentages divide the file size by tg128 against the measured 322 GB/s roof, which is an upper bound on the bytes a dense model touches per token (48.3%, 47.4% and 62.9% for the two 1.5B rows and the 7B). The 7B row ran at the card's power cap, 64–65 W against the 65 W <code>nvidia-smi</code> reports; the 1.5B rows drew up to 67 W, with the SM clock peaking between 2,025 and 2,325 MHz against a 3,090 MHz maximum. A second set of three runs per model, taken by <code>scripts/gpu_receipt.sh</code> without clock sampling, agrees with the table to within 1.5%.</p>
     <p class="table-note"><strong>Measured on engine tree <code>d79ef6d</code></strong> (<code>ENABLE_AVX2=ON</code>, <code>ENABLE_AVX512=OFF</code>), with the binary carrying sm_120 SASS alongside sm_75, sm_80 and sm_86. Host: Intel Core Ultra 9 285H, 16 threads, 30 GB RAM, Ubuntu 26.04. The protocol is the reference <code>--n-prompts 512 --n-gen 128 --reps 1 --gpu</code> with one difference: <strong>16 threads, not 36</strong>, because the machine has 16 logical CPUs. A row on this page is therefore not comparable row for row with a 36-thread row on another page.</p>
     <p class="table-note"><strong>Two roofs that are easy to get wrong on this card.</strong> <code>tinycoder_bench</code> prints a roof of 1792 GB/s for it, the figure for the fastest sm_120 product, because the engine's name table has no entry for this GPU; the receipt was therefore run with <code>TC_ROOF_GBPS=322</code>, the measured figure. The engine also has no int8 ceiling for sm_120, so the bench's own prefill check is skipped on this card, which is why the implied prefill rates were checked by hand: 25.4, 25.0 and 21.3 TFLOPS for the two 1.5B rows and the 7B, below the measured 33.27.</p>
